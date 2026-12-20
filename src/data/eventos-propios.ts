@@ -6,7 +6,9 @@ import { empezarYaCurso } from '@data/cursoEstrategiaAgi';
 // para que no salga dos veces.
 //
 // - `porFechas`: se muestra el intervalo de días, sin hora.
-// - `visibleHasta`: hasta cuándo se anuncia (por defecto, hasta que termina). Para un curso, hasta que cierra la inscripción.
+// - `visibleHasta`: hasta cuándo se anuncia (por defecto, hasta que termina). Para un curso, hasta que empieza.
+// - `inscripcionHasta` y `trasCierre`: cerrada la inscripción, la tarjeta lleva a `trasCierre` en vez de «Apúntate»
+//   y el botón principal de la portada ya no lo ofrece.
 // - `sinDatosEstructurados`: no se publica como `Event` de schema.org (el curso ya tiene su `Course` en su página).
 export const eventosPropios: Evento[] = [
   // Preguntas y respuestas del curso AGI Strategy: lo presentan Osmani y Dani, pero está en el calendario de BlueDot Impact
@@ -46,8 +48,13 @@ export const eventosPropios: Evento[] = [
     url: 'https://form.jotform.com/262144003863046',
     inicio: '2027-01-11T00:00:00+01:00',
     fin: '2027-02-14T23:59:00+01:00',
-    // Se anuncia solo mientras se puede uno inscribir: cerrada la inscripción, ya no es un «próximo evento»
-    visibleHasta: '2026-12-14T12:00:00Z', // = CIERRE_INSCRIPCION_CURSO (AvisoUltimoDia.tsx)
+    // Se sigue anunciando hasta que empieza (transmite actividad); desde el cierre de la inscripción la tarjeta lleva a su página
+    visibleHasta: '2027-01-11T00:00:00+01:00',
+    inscripcionHasta: '2026-12-14T12:00:00Z', // = CIERRE_INSCRIPCION_CURSO (AvisoUltimoDia.tsx)
+    trasCierre: {
+      url: { es: '/curso-estrategia-agi/', en: '/en/curso-estrategia-agi/' },
+      texto: { es: 'Ver el curso', en: 'See the course' },
+    },
     porFechas: true,
     sinDatosEstructurados: true,
     extraEs: empezarYaCurso,
