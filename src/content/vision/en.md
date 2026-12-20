@@ -1,0 +1,54 @@
+---
+title: "iaS Vision"
+description: "Vision and summary of Inteligencia Artificial Segura (iaS): reference knowledge in Spanish on the most serious risks of advanced AI."
+---
+
+# iaS Vision
+
+---
+
+## Vision
+
+Advanced artificial intelligence is progressing faster than our ability to understand and govern it. The decisions that will determine whether its most serious risks, from loss of control to catastrophic harm, are kept in check are being made now, and almost all the knowledge needed to make them well is written in English.
+
+We believe that the Spanish-speaking world, with 650 million speakers and its own voice in Europe, Ibero-America, Africa and the United Nations, is essential to the global effort to prevent advanced AI from causing a catastrophe, and that it cannot take part in that effort on borrowed terms.
+
+<figure class="mapa-idioma">
+<img class="mapa-claro" src="/mapa-espanol-mundo-claro.webp" alt="World map showing Spanish as an official language in Spain, Latin America and Equatorial Guinea, and as an important or significant minority language in countries such as the United States, Canada, Brazil, Morocco and Australia." width="1600" height="821" loading="lazy" decoding="async">
+<img class="mapa-oscuro" src="/mapa-espanol-mundo-oscuro.webp" alt="" width="1600" height="821" loading="lazy" decoding="async">
+<div class="mapa-leyenda"><span class="mapa-oficial">Official or co-official language</span><span class="mapa-importante">Majority language or important minority (over 25%), not official</span><span class="mapa-significativa">Significant minority (under 25%, but more than 500,000 speakers)</span></div>
+<figcaption>Spanish in the world. Data: Instituto Cervantes yearbook, <em>El español en el mundo 2023</em>. Map: El Comandante, Wikimedia Commons (public domain, CC0), recolored by iaS.</figcaption>
+</figure>
+
+We imagine a near future in which:
+
+- someone preparing a decision in a ministry in Madrid, in the Spanish Parliament or in a delegation to the UN finds, in Spanish, complete and reviewed, the reference knowledge on the risks of advanced AI;
+- a journalist in Mexico City or a student in Malabo can train in AI safety without language being a barrier, and their talent joins the field;
+- whoever evaluates the most advanced models in Spain includes loss of control in their evaluations, and Spanish-speaking countries bring catastrophic risks into their positions in the European Union and at the UN;
+- public debate in Spanish treats these risks rigorously, without alarmism or science fiction.
+
+In that future, advanced AI safety is not someone else's conversation that reaches us late and in translation, but an effort in which the Spanish-speaking world takes part with its own knowledge, talent and institutions. We are working for it to begin becoming reality as soon as possible, because there may not be much time.
+
+---
+
+## Summary
+
+In July 2026, a panel of forty scientists convened by the UN reached a troubling conclusion: science cannot guarantee that advanced artificial intelligence will not cause catastrophic harm, because its capabilities are growing faster than our ability to understand and govern it. Like almost everything that matters in this field, the warning was written in English.
+
+Meanwhile, the decisions that affect us are made in Spanish. In May 2027, the UN will hold in New York the second session of its Global Dialogue on AI Governance, co-chaired by Saint Kitts and Nevis and the Republic of Korea. And from Mexico City to Madrid and Malabo, those preparing these decisions can barely find in their own language the knowledge they need to make them well: of the major international reports, only the summary exists in Spanish.
+
+[iaS](/en) was founded in February 2026 to change that. It started with no funding, no office and no paid staff, and with a simple idea: if the knowledge exists in Spanish and someone puts it in front of decision-makers, decisions improve. Since March 2026 it has organized 18 events, with 611 people registered from more than 20 countries, and brought together 70 people at its first in-person event, with BlueDot Impact, at Celonis's offices in Madrid. Attendees rate it 4.6 out of 5, and one in three comes back.
+
+We work along three paths at once, so that none depends on the others:
+
+- **Open knowledge in Spanish**, which we keep expanding whatever happens.
+- **Information, training and public debate**, with our weekly newsletter, Semana iaS, alongside universities, the press, our network in Buenos Aires, Mexico and Colombia, and courses in Spanish.
+- **Dialogue with the institutions that decide**: the Spanish Government, the Spanish Parliament and Spain's positions in the European Union and at the UN.
+
+iaS is independent and non-partisan: we engage with every parliamentary group.
+
+Today we do this with a volunteer team: Semana iaS every week, events, translations and a website with all the material openly available. The next step is to scale it up: informing more people in Spanish, faster, including the 44.9 million Spanish speakers in the United States, calling for the development of the most advanced AI to slow down until it can be shown to be safe, and bringing that support into government offices and newsrooms. That needs dedicated people, and that is why we are seeking support.
+
+Our goal is for this knowledge, before the end of 2027, to be used in Spanish and for at least one institution to build it into its decisions, as a Spanish-speaking contribution to the global effort to prevent advanced AI from causing a catastrophe.
+
+**Join us.** What is decided in the coming years will affect us all, and there is room for everyone: as a reader, translator, speaker or funder.

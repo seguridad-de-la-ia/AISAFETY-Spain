@@ -1,0 +1,29 @@
+name: Actualizar boletín en la portada
+
+on:
+  schedule:
+    # Semana iaS sale los jueves antes de mediodía (Madrid): se mira cada hora el jueves de 9:17 a 21:17 UTC.
+    # GitHub retrasa a veces estas ejecuciones; si hace falta, se puede lanzar a mano desde Actions.
+    - cron: '17 9-21 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/actualizar-boletin.mjs
+      - name: Publicar si hay una entrega nueva
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/ultimo-boletin.json
+          git commit -m "Portada: última entrega del boletín"
+          git push

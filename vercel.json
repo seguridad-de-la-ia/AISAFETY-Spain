@@ -1,0 +1,132 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://luma.com https://script.google.com https://script.googleusercontent.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://luma.com https://airtable.com; manifest-src 'self'; media-src 'self' https: data:; worker-src 'self' blob:; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "off"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Origin-Agent-Cluster",
+          "value": "?1"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "aisafetymadrid.es"
+        }
+      ],
+      "destination": "https://www.aisafety.es/delegaciones/madrid",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aisafetymadrid.es"
+        }
+      ],
+      "destination": "https://www.aisafety.es/delegaciones/madrid",
+      "permanent": true
+    },
+    {
+      "source": "/seminario-bluedot-spain/:path*",
+      "destination": "/seminario-bluedot-impact/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/en/seminario-bluedot-spain/:path*",
+      "destination": "/en/seminario-bluedot-impact/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/vacantes/redes-sociales",
+      "destination": "/vacantes",
+      "permanent": false
+    },
+    {
+      "source": "/en/open-positions/redes-sociales",
+      "destination": "/en/open-positions",
+      "permanent": false
+    },
+    {
+      "source": "/voluntariado",
+      "destination": "/vacantes",
+      "permanent": true
+    },
+    {
+      "source": "/en/voluntariado",
+      "destination": "/en/open-positions",
+      "permanent": true
+    },
+    {
+      "source": "/que_hacemos",
+      "destination": "/que-hacemos",
+      "permanent": true
+    },
+    {
+      "source": "/que_hacemos/",
+      "destination": "/que-hacemos",
+      "permanent": true
+    },
+    {
+      "source": "/en/que_hacemos",
+      "destination": "/en/que-hacemos",
+      "permanent": true
+    },
+    {
+      "source": "/en/que_hacemos/",
+      "destination": "/en/que-hacemos",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    }
+  ]
+}

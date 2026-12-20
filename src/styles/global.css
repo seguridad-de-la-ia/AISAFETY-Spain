@@ -1,0 +1,561 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* Ventanas bajas de escritorio (portátil sin pantalla completa): se compacta la cabecera y el hero de la portada
+   para que la franja de patrocinio entre en la primera pantalla */
+@custom-variant bajo (@media (min-width: 48rem) and (max-height: 54rem));
+
+@theme {
+  --font-sans: "Overpass", sans-serif;
+  --font-serif: "Alegreya", serif;
+
+  --color-principal: #ff4500;
+  --color-secundarios-dark: #333333;
+  --color-secundarios-light: #f2f2f2;
+  --color-secundarios-gray: #e3e5e5;
+  --color-terciarios-green: #aeef0f;
+  --color-terciarios-blue: #0b0bf4;
+  --color-cuartos-yellow: #ffc00b;
+  --color-cuartos-pink: #ff5fc2;
+  --color-cuartos-purple: #662d91;
+  /* Gris de etiquetas: más oscuro en modo claro para llegar a 4,5:1 (en oscuro se mantiene #9ca3af, ver .dark) */
+  --color-label-gray: #5f6673;
+  /* Naranja para texto pequeño: la marca (#ff4500) no llega a 4,5:1 como texto normal sobre los fondos del sitio;
+     este tono sí (modo claro; en oscuro se aclara, ver .dark). El texto grande (títulos, cifras), los fondos, los bordes
+     y los botones usan el naranja de iaS, --color-principal: al texto grande le basta 3:1 y #ff4500 lo cumple. */
+  --color-principal-texto: #ad2f00;
+
+  --radius-anthro: 16px;
+
+  --shadow-anthro-subtle: 0 2px 8px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  --shadow-anthro-card: 0 12px 24px -10px rgba(0,0,0,0.08), 0 4px 10px -5px rgba(0,0,0,0.03);
+  --shadow-anthro-elevated: 0 30px 60px -12px rgba(0,0,0,0.12), 0 18px 36px -18px rgba(0,0,0,0.08);
+}
+
+/* ==========================================================================
+   Estilos globales heredados del index.html original
+   ========================================================================== */
+
+html {
+  /* Esto hace que al hacer clic en el menú, la página se deslice suavemente */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Overpass', sans-serif;
+}
+
+/* Evita que el Navbar tape el inicio de la sección cuando llegas */
+[id] {
+  scroll-margin-top: 0px;
+}
+
+/* Modo oscuro: tonos de texto con contraste suficiente (WCAG AA, 4,5:1) también sobre las tarjetas,
+   que son más claras que el fondo (#474747): #ffa27f da 4,75:1 y #b4b9c2, 4,72:1 */
+.dark {
+  --color-principal-texto: #ffa27f;
+  --color-label-gray: #b4b9c2;
+}
+
+/* Los h4 van en el naranja de iaS, pero sobre una tarjeta oscura se queda en 2,7:1: en modo oscuro, el naranja de texto */
+.dark h4 {
+  color: var(--color-principal-texto) !important;
+}
+
+/* El nombre de la marca no se transforma nunca a mayúsculas ("iaS", no "IAS") */
+.marca-ias {
+  text-transform: none;
+}
+
+/* Secciones con barra de anclas: navbar + barra sticky no deben tapar el título */
+.scroll-mt-anchorbar {
+  scroll-margin-top: 9rem;
+}
+
+p {
+  font-family: 'Alegreya', serif !important;
+  line-height: 1.45 !important; 
+  font-size: 1.15rem !important;
+  margin-bottom: 1.5rem;
+  opacity: 0.95;
+  text-wrap: pretty; 
+}
+
+/* En pantallas grandes, la mancha de texto puede ser más grande */
+@media (min-width: 768px) {
+  p {
+    font-size: 1.25rem !important;
+    line-height: 1.5 !important;
+  }
+  body { 
+    font-size: 1.25rem; 
+  }
+}
+
+.bajada {
+  font-family: 'Alegreya', serif !important; 
+  font-size: clamp(1.2rem, 5vw, 2.0rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 400 !important; 
+  color: inherit; 
+  /* Reducimos un poco el margen en celular para que no flote tanto */
+  margin-bottom: 1.8rem; 
+  text-wrap: balance;
+  opacity: 0.9; 
+}
+
+.bajadapages {
+  font-family: 'Alegreya', serif !important; 
+  font-size: clamp(1.0rem, 4vw, 1.5rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 300 !important; 
+  color: inherit; 
+  margin-bottom: 1.8rem; 
+  text-wrap: balance;
+  opacity: 0.9; 
+}
+
+
+.texto-small {
+  font-family: 'Alegreya', serif !important;
+  font-size: 0.90rem !important;
+  line-height: 1.4 !important;
+  opacity: 0.7;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Overpass', sans-serif;
+}
+
+h1 {
+  font-family: 'Overpass', sans-serif !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  font-size: clamp(1.1rem, calc(7vw - 0.3rem), 4.8rem) !important;
+  letter-spacing: 0em !important;
+  text-wrap: balance !important;
+}
+
+h2 {
+  font-family: 'Overpass', sans-serif !important;
+  font-weight: 700 !important;   
+  line-height: 1.0 !important;   
+  font-size: clamp(1.8rem, 6vw, 3.8rem) !important; 
+  letter-spacing: 0em !important;
+}
+
+/* Título principal de la página (<h1>, para buscadores y lectores de pantalla) con el mismo aspecto que un h2 o un h4.
+   Evita que cambie el diseño al pasar a <h1> los títulos que antes eran h2 o h4. */
+h1.como-h2 {
+  font-weight: 700 !important;
+  line-height: 1.0 !important;
+  font-size: clamp(1.8rem, 6vw, 3.8rem) !important;
+}
+h1.como-h2:not(.text-balance) {
+  text-wrap: wrap !important;
+}
+h1.como-h4 {
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  font-size: clamp(1.0rem, 5vw, 1.5rem) !important;
+  color: var(--color-principal) !important;
+  margin-bottom: 1rem !important;
+}
+h1.como-h4:not(.text-balance) {
+  text-wrap: wrap !important;
+}
+
+h3 {
+  font-family: 'Overpass', sans-serif !important;
+  font-weight: 500 !important;   
+  line-height: 1.1 !important;   
+  font-size: clamp(1.4rem, 4vw, 2.4rem) !important; 
+  letter-spacing: 0em !important;
+}
+
+h4 {
+  font-family: 'Overpass', sans-serif !important;
+  font-weight: 700 !important;   
+  line-height: 1.1 !important;
+  font-size: clamp(1.0rem, 5vw, 1.5rem) !important; 
+  /* Naranja de iaS: los h4 son texto grande, que solo necesita 3:1 */
+  color: var(--color-principal) !important;
+  letter-spacing: 0.00em !important; 
+  margin-bottom: 1rem !important;
+}
+
+h5 {
+  font-family: 'Overpass', sans-serif !important;
+  font-weight: 400 !important;   
+  line-height: 1.5 !important;
+  font-size: clamp(0.9rem, 4vw, 1.1rem) !important; 
+  letter-spacing: 0.02em !important; 
+  margin-bottom: 0.8rem !important;
+}
+
+.scroll-mt-navbar {
+  scroll-margin-top: 100px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anthro-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.anthro-hover:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/* Custom scrollbar for a clean UI */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2f2f2;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #333333;
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4500;
+}
+
+.glass-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Documento (páginas Visión y Teoría del Cambio): Markdown renderizado con la estructura
+   de la página de visión de Safe AI Netherlands y solo tokens de iaS. Los !important
+   compiten con las reglas globales de h2, h3 y p, que también lo llevan.
+
+   Espaciado: columna de 35rem (unos 70 caracteres por línea), cuerpo de 17 a 18 px con
+   interlineado 1,7 y un ritmo vertical generoso entre bloques. Los hijos reales del
+   artículo están dentro de <astro-slot> (display: contents), por eso el ritmo apunta a ellos.
+   ========================================================================== */
+
+.doc-prose {
+  max-width: 35rem;
+  margin-inline: auto;
+  color: var(--color-secundarios-dark);
+}
+.dark .doc-prose {
+  color: var(--color-secundarios-light);
+}
+
+/* Ritmo vertical: 1,25 em entre bloques; los elementos concretos lo ajustan más abajo */
+.doc-prose > * + *,
+.doc-prose > astro-slot > * + * {
+  margin-top: 1.25em;
+}
+
+/* Cuerpo */
+.doc-prose p {
+  margin-bottom: 0;
+  font-size: 1.0625rem !important;
+  line-height: 1.7 !important;
+}
+.doc-prose li {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+@media (min-width: 768px) {
+  .doc-prose p {
+    font-size: 1.125rem !important;
+  }
+  .doc-prose li {
+    font-size: 1.125rem;
+  }
+}
+
+/* Título del documento (el "# ..." del Markdown, cuando lo hay: aquí es un h2, porque el h1 de la página va en la cabecera) */
+.doc-prose h2.doc-title {
+  font-size: 2.25rem !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  margin: 0;
+}
+
+/* Secciones: h2 separados por una regla horizontal, con aire por encima */
+.doc-prose h2:not(.doc-title) {
+  font-size: 1.5rem !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  margin-top: 3rem;
+  scroll-margin-top: 7rem;
+}
+.doc-prose h3 {
+  font-size: 1.25rem !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  margin-top: 2rem;
+  scroll-margin-top: 7rem;
+}
+
+@media (min-width: 768px) {
+  .doc-prose h2.doc-title {
+    font-size: 3rem !important;
+    line-height: 1.1 !important;
+  }
+  .doc-prose h2:not(.doc-title) {
+    font-size: 1.875rem !important;
+    line-height: 2.25rem !important;
+  }
+  .doc-prose h3 {
+    font-size: 1.5rem !important;
+    line-height: 2rem !important;
+  }
+}
+
+/* Lo que sigue a un encabezado queda cerca de él */
+.doc-prose h2 + *,
+.doc-prose h3 + * {
+  margin-top: 1rem;
+}
+
+.doc-prose hr {
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  margin-block: 2rem;
+}
+@media (min-width: 768px) {
+  .doc-prose hr {
+    margin-block: 2.5rem;
+  }
+}
+/* El aire de la sección lo da la regla: el h2 que la sigue no añade más */
+.doc-prose hr + h2:not(.doc-title) {
+  margin-top: 0;
+}
+
+.doc-prose strong {
+  font-weight: 700;
+}
+
+.doc-prose a {
+  color: var(--color-principal-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-principal) 30%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.doc-prose a:hover {
+  text-decoration-color: var(--color-principal);
+}
+
+/* Listas: mismo cuerpo de texto que los párrafos; más aire entre los elementos largos (los marca el plugin de compilación) */
+.doc-prose ul,
+.doc-prose ol {
+  padding-left: 1.5rem;
+}
+.doc-prose ul {
+  list-style: disc;
+}
+.doc-prose ol {
+  list-style: decimal;
+}
+.doc-prose li + li {
+  margin-top: 0.625em;
+}
+.doc-prose li.item-largo + li,
+.doc-prose li + li.item-largo {
+  margin-top: 1.25em;
+}
+
+/* Tabla: en pantallas estrechas se desplaza dentro de su contenedor, sin desbordar la página */
+.doc-prose .table-wrap {
+  margin-block: 1.75rem;
+  overflow-x: auto;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 1rem;
+}
+.doc-prose h2 + .table-wrap,
+.doc-prose h3 + .table-wrap {
+  margin-top: 1rem;
+}
+/* En escritorio la tabla es más ancha que la columna de texto (hasta 48rem), como el resto del sitio */
+@media (min-width: 55rem) {
+  .doc-prose .table-wrap {
+    margin-inline: -6.5rem;
+  }
+}
+.doc-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  text-align: left;
+}
+/* Con tres columnas o más hace falta más anchura: se desplaza dentro del contenedor */
+.doc-prose table:has(th:nth-child(3)) {
+  min-width: 40rem;
+}
+.doc-prose thead {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.doc-prose th {
+  padding: 0.75rem 0.75rem;
+  font-weight: 600;
+}
+.doc-prose td {
+  padding: 0.75rem 0.75rem;
+  vertical-align: top;
+  line-height: 1.5rem;
+}
+@media (min-width: 640px) {
+  .doc-prose th,
+  .doc-prose td {
+    padding-inline: 1rem;
+  }
+}
+.doc-prose tbody tr {
+  border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+
+/* Mapa del idioma (figura con dos versiones, según el tema): en escritorio es más ancho que la columna de texto, como las tablas */
+.doc-prose .mapa-idioma {
+  margin-block: 2rem;
+}
+.doc-prose .mapa-idioma img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.doc-prose .mapa-idioma img.mapa-oscuro {
+  display: none;
+}
+.dark .doc-prose .mapa-idioma img.mapa-oscuro {
+  display: block;
+}
+.dark .doc-prose .mapa-idioma img.mapa-claro {
+  display: none;
+}
+@media (min-width: 55rem) {
+  .doc-prose .mapa-idioma {
+    margin-inline: -6.5rem;
+  }
+}
+.doc-prose .mapa-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.doc-prose .mapa-leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.doc-prose .mapa-leyenda span::before {
+  content: '';
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.25rem;
+  background: var(--color-leyenda);
+}
+.doc-prose .mapa-oficial {
+  --color-leyenda: var(--color-principal);
+}
+.doc-prose .mapa-importante {
+  --color-leyenda: color-mix(in srgb, var(--color-principal) 55%, transparent);
+}
+.doc-prose .mapa-significativa {
+  --color-leyenda: color-mix(in srgb, var(--color-principal) 26%, transparent);
+}
+/* Foto dentro de un documento (Teoría del Cambio): alojada en la web, con su atribución en el pie; mismo ancho que el mapa */
+.doc-prose .foto-doc {
+  margin-block: 2rem;
+}
+.doc-prose .foto-doc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-anthro);
+}
+@media (min-width: 55rem) {
+  .doc-prose .foto-doc {
+    margin-inline: -6.5rem;
+  }
+}
+.doc-prose figcaption {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  /* Sin opacidad: al 70 % los enlaces del crédito bajaban a 3,44:1 (WCAG AA pide 4,5:1) */
+}
+
+/* Cinta de fotos (página de Madrid): cada foto aparece una sola vez. La pista va de un extremo al otro
+   y vuelve a velocidad constante, con una pausa breve en cada extremo; el recorrido (--cinta-recorrido)
+   y la duración los calcula el componente. Se para con el botón «Pausar fotos». */
+.cinta {
+  overflow: hidden;
+  padding-inline: 1.5rem;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.cinta-pista {
+  display: flex;
+  width: max-content;
+  animation: cinta var(--cinta-duracion, 40s) linear infinite;
+}
+
+.cinta.is-paused .cinta-pista {
+  animation-play-state: paused;
+}
+
+@keyframes cinta {
+  0%, 5% { transform: translateX(0); }
+  45%, 55% { transform: translateX(calc(-1 * var(--cinta-recorrido, 0px))); }
+  95%, 100% { transform: translateX(0); }
+}
+
+/* Franja de logos de los ponentes (Seminario y portada): cinta continua sin fin. La lista va dos veces
+   seguida, así que desplazar la pista la mitad de su ancho la deja igual que al empezar. Se para al pasar
+   el ratón y con el botón «Pausar logos»; la duración la fija el componente según el número de logos. */
+.franja-logos {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.franja-logos-pista {
+  display: flex;
+  width: max-content;
+  animation: franja-logos var(--franja-duracion, 80s) linear infinite;
+}
+
+.franja-logos:hover .franja-logos-pista,
+.franja-logos.is-paused .franja-logos-pista {
+  animation-play-state: paused;
+}
+
+@keyframes franja-logos {
+  to { transform: translateX(-50%); }
+}
+
+/* La cinta se mueve también con «reducir movimiento» activado (decisión de iaS): es un desplazamiento lento
+   y el botón «Pausar fotos» permite pararla. */

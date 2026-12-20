@@ -1,0 +1,42 @@
+---
+// src/pages/curso-estrategia-agi.astro
+import Layout from '../layouts/Layout.astro';
+import CursoEstrategiaAgi from '../components/pages/curso-estrategia-agi.tsx';
+// Datos estructurados del curso (fechas de la primera cohorte) para buscadores
+const cursoJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Curso de Estrategia ante la Inteligencia Artificial General",
+  "description": "Programa en español sobre estrategia ante la inteligencia artificial general (IAG), basado en el currículo de BlueDot Impact. Cinco semanas en línea, en cohortes, sin requisitos técnicos.",
+  "inLanguage": "es",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "EUR",
+    "category": "Free"
+  },
+  "url": "https://aisafety.es/curso-estrategia-agi",
+  "provider": {
+    "@type": "Organization",
+    "name": "iaS",
+    "url": "https://www.aisafety.es"
+  },
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "startDate": "2027-01-11",
+    "endDate": "2027-02-14",
+    "courseWorkload": "PT25H",
+    "location": {
+      "@type": "VirtualLocation",
+      "url": "https://aisafety.es/curso-estrategia-agi"
+    }
+  }
+};
+---
+
+<Layout lang="es" title="Curso Estrategia IAG | Seguridad de la IA España" description="Fórmate en el curso de estrategia ante la inteligencia artificial general (IAG) en español basado en el currículo de BlueDot Impact" ogTitle="Curso de Estrategia ante la IAG: gratis, en línea y en español" ogDescription="Cinco semanas, del 11 de enero al 14 de febrero de 2027, con una reunión de 2 h a la semana y sin requisitos técnicos. Con el currículo de BlueDot Impact." ogImage="/og/curso-estrategia-iag.jpg" ogImageAlt="Curso de Estrategia ante la IAG, con BlueDot Impact e iaS">
+  <CursoEstrategiaAgi lang="es" client:load />
+  <script type="application/ld+json" set:html={JSON.stringify(cursoJsonLd)} />
+</Layout>
