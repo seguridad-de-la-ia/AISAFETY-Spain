@@ -317,7 +317,9 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                             enlace={proximo
                                 ? { href: conUtm(proximo.url, 'portada-cifras'), texto: lang === 'es' ? 'Apúntate al próximo evento' : 'Register for the next event', externo: true }
                                 : { href: lang === 'es' ? '/eventos' : '/en/eventos', texto: lang === 'es' ? 'Ver la agenda' : 'See the agenda' }}
-                        />
+                        >
+                            {t.why.impactFigures.lema && <p className="bajada font-light">{t.why.impactFigures.lema}</p>}
+                        </EncabezadoSeccion>
                         <ImpactFigures key={lang} data={t.why.impactFigures} sinTitulo />
                     </>
                 )}

@@ -41,16 +41,17 @@ export const translations = {
       mapCaption: 'Los 21 países con el español como lengua oficial',
       impactFigures: {
         title: "Cifras que impactan",
-        item1: { target: 18, prefix: '', suffix: '', animate: true as const },
-        item1_1: "eventos de seguridad de la IA en español desde marzo de 2026",
-        item2: { target: 611, prefix: '', suffix: '', animate: true as const },
-        item2_1: "personas de más de 20 países se han inscrito",
+        lema: "En el mundo hispanohablante sobra talento para hacer la IA más segura; lo que faltaba era el camino.",
+        item1: { target: 21, prefix: '', suffix: '', animate: true as const },
+        item1_1: "eventos sobre seguridad de la IA en español desde febrero de 2026",
+        item2: { target: 1092, prefix: '', suffix: '', animate: true as const, locale: 'es-ES' },
+        item2_1: "personas de 22 países se han inscrito",
         item3: { display: "1 de cada 3", animate: false as const },
         item3_1: "asistentes vuelve",
-        item4: { display: "1 de cada 5", animate: false as const },
-        item4_1: "inscritos ya trabaja o investiga en seguridad o gobernanza de la IA",
+        item4: { display: "Más de 1 de cada 4", animate: false as const },
+        item4_1: "inscritos que responden ya trabajan o investigan en seguridad o gobernanza de la IA",
         item5: { display: "4,6/5", animate: false as const },
-        item5_1: "valoración media de quienes puntúan las sesiones"
+        item5_1: "de valoración media (94 valoraciones)"
       }
     },
     mission: {
@@ -228,16 +229,17 @@ export const translations = {
         mapCaption: "The 21 countries where Spanish is an official language",
     impactFigures: {
         title: "Impact Figures",
-        item1: { target: 18, prefix: '', suffix: '', animate: true as const },
-        item1_1: "AI safety events in Spanish since March 2026",
-        item2: { target: 611, prefix: '', suffix: '', animate: true as const },
-        item2_1: "people from more than 20 countries have registered",
+        lema: "The Spanish-speaking world has the talent to make AI safer. What it lacked was the path.",
+        item1: { target: 21, prefix: '', suffix: '', animate: true as const },
+        item1_1: "AI safety events in Spanish since February 2026",
+        item2: { target: 1092, prefix: '', suffix: '', animate: true as const, locale: 'en-GB' },
+        item2_1: "people from 22 countries have registered",
         item3: { display: "1 in 3", animate: false as const },
         item3_1: "attendees come back",
-        item4: { display: "1 in 5", animate: false as const },
-        item4_1: "registrants already work or do research in AI safety or governance",
+        item4: { display: "More than 1 in 4", animate: false as const },
+        item4_1: "registrants who answer already work or do research in AI safety or governance",
         item5: { display: "4.6/5", animate: false as const },
-        item5_1: "average rating from those who rate our sessions"
+        item5_1: "average rating (94 ratings)"
       }
     },
     mission: {

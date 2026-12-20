@@ -53,7 +53,7 @@ Without iaS, that knowledge would keep arriving late, summarised or badly transl
 
 ## What we know and what we have to prove
 
-We know there is demand: 18 events in Spanish since March 2026, 611 people registered from more than 20 countries, a rating of 4.6 out of 5 and one in three attendees coming back.
+We know there is demand: 21 events in Spanish since February 2026, 1,092 people registered from 22 countries, a rating of 4.6 out of 5 and one in three attendees coming back.
 
 There are also signs that the path exists. Spain has signed the Call and endorsed it at the UN, so we are not trying to convince a hostile Government, but to have the new one keep and build on what has already been signed; and the forums where decisions are made have dates, such as the UN Global Dialogue on 3 and 4 May 2027.
 

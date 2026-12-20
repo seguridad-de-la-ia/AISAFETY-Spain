@@ -53,7 +53,7 @@ Sin iaS, ese conocimiento seguiría llegando tarde, resumido o mal traducido, y 
 
 ## Lo que ya sabemos y lo que tenemos que demostrar
 
-Sabemos que hay demanda: 18 eventos en español desde marzo de 2026, 611 inscritos de más de 20 países, una valoración de 4,6 sobre 5 y una de cada tres personas que repite.
+Sabemos que hay demanda: 21 eventos en español desde febrero de 2026, 1092 inscritos de 22 países, una valoración de 4,6 sobre 5 y una de cada tres personas que repite.
 
 También hay indicios de que la vía existe. España ha firmado el Llamamiento y lo ha respaldado en la ONU, así que no partimos de convencer a un Gobierno contrario, sino de que el nuevo mantenga y desarrolle lo que ya se ha firmado; y los foros donde se decide tienen fecha, como el Diálogo Global de la ONU del 3 y 4 de mayo de 2027.
 
