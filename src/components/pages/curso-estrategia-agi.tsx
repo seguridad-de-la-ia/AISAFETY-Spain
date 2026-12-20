@@ -106,8 +106,8 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
   // Desde el cierre, los tres botones de inscripción pasan a «Inscripciones cerradas», también con la pestaña abierta
   const cerrada = useInscripcionCerrada();
   const textoCerrada = lang === 'es'
-    ? { titulo: 'Inscripciones cerradas', detalle: 'Si te has inscrito, sabrás si tienes plaza antes del 21 de diciembre.', proxima: 'La próxima cohorte empezará después del 1 de marzo de 2027.', boton: 'Avísame cuando abra' }
-    : { titulo: 'Applications closed', detalle: 'If you applied, you will know whether you have a place before December 21.', proxima: 'The next cohort will start after March 1, 2027.', boton: 'Notify me when it opens' };
+    ? { titulo: 'Inscripciones cerradas', detalle: 'Si te has inscrito, sabrás si tienes plaza antes del 21 de diciembre.', proxima: 'La próxima cohorte empezará después del 1 de marzo de 2027.', boton: 'Avísame cuando abra la inscripción' }
+    : { titulo: 'Applications closed', detalle: 'If you applied, you will know whether you have a place before December 21.', proxima: 'The next cohort will start after March 1, 2027.', boton: 'Notify me when applications open' };
   const inscripcion = (texto: string, oscuro = true) =>
     cerrada ? <InscripcionCerrada texto={textoCerrada} oscuro={oscuro} /> : <BotonInscripcion texto={texto} />;
   const testimonios = cursoTestimonios.filter((t) => t.cita[lang]);

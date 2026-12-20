@@ -6,24 +6,9 @@ import { empezarYaCurso } from '@data/cursoEstrategiaAgi';
 // para que no salga dos veces.
 //
 // - `porFechas`: se muestra el intervalo de días, sin hora.
-// - `visibleHasta`: hasta cuándo se anuncia (por defecto, hasta que termina). Para un curso, hasta que empieza.
+// - `visibleHasta`: hasta cuándo se anuncia (por defecto, hasta que termina). Para un curso, hasta que cierra la inscripción.
 // - `sinDatosEstructurados`: no se publica como `Event` de schema.org (el curso ya tiene su `Course` en su página).
 export const eventosPropios: Evento[] = [
-  // Encuentro en español de diciembre (Juan Cadile): lo facilita Osmani, pero está en el calendario de BlueDot Impact
-  {
-    id: 'evt-6a0vDrPSAM9IGNt',
-    nombre: 'Spanish Speaking AI Safety Meet up',
-    url: 'https://luma.com/oe5vhw21',
-    distintivo: { es: 'Edición especial de fiestas', en: 'Holiday special edition' },
-    inicio: '2026-12-19T19:00:00+01:00',
-    fin: '2026-12-19T20:00:00+01:00',
-    zona: 'Europe/Madrid',
-    modalidad: 'en-linea',
-    ciudad: null,
-    lugar: null,
-    direccion: null,
-    imagen: 'https://images.lumacdn.com/uploads/8p/69b1feb0-eaeb-44f0-bb33-1faf85163cb8.png',
-  },
   // Preguntas y respuestas del curso AGI Strategy: lo presentan Osmani y Dani, pero está en el calendario de BlueDot Impact
   {
     id: 'evt-ioU95fxGqRjA9gd',
@@ -61,7 +46,8 @@ export const eventosPropios: Evento[] = [
     url: 'https://form.jotform.com/262144003863046',
     inicio: '2027-01-11T00:00:00+01:00',
     fin: '2027-02-14T23:59:00+01:00',
-    visibleHasta: '2027-01-11T00:00:00+01:00',
+    // Se anuncia solo mientras se puede uno inscribir: cerrada la inscripción, ya no es un «próximo evento»
+    visibleHasta: '2026-12-14T12:00:00Z', // = CIERRE_INSCRIPCION_CURSO (AvisoUltimoDia.tsx)
     porFechas: true,
     sinDatosEstructurados: true,
     extraEs: empezarYaCurso,
