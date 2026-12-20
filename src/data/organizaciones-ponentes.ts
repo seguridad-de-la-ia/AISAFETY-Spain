@@ -25,6 +25,7 @@ import logoColombia from '@assets/ponentes/colombia.webp';
 import logoBarcelona from '@assets/ponentes/barcelona.webp';
 import logoCEGIA from '@assets/ponentes/cegia.webp';
 import logoSAIN from '@assets/ponentes/sain.webp';
+import logoUpstateNY from '@assets/ponentes/upstate-ny.webp';
 import logoW4AIS from '@assets/ponentes/w4ais.webp';
 import logoMPG from '@assets/ponentes/mpg.webp';
 import logoIIT from '@assets/ponentes/iit.webp';
@@ -62,7 +63,10 @@ export const organizacionesPonentes: { nombre: string; logo: ImageMetadata; enPo
   { nombre: 'AI Safety Colombia', logo: logoColombia, enPortada: false },
   { nombre: 'AI Safety Barcelona', logo: logoBarcelona },
   { nombre: 'CEGIA', logo: logoCEGIA, enPortada: false },
-  { nombre: 'Safe AI Netherlands', logo: logoSAIN, enPortada: false },
+  // SAIN y Upstate New York AI Safety también salen en la franja de la Red de la portada, pero se quieren aquí:
+  // son las organizaciones de Ana Castillo y de Juan Cadile
+  { nombre: 'Safe AI Netherlands', logo: logoSAIN },
+  { nombre: 'Upstate New York AI Safety', logo: logoUpstateNY },
   { nombre: 'Women4AISafety', logo: logoW4AIS, enPortada: false },
   { nombre: 'Max Planck', logo: logoMPG },
   { nombre: 'IIT', logo: logoIIT },

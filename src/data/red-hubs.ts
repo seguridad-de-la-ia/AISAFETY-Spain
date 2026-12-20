@@ -23,6 +23,8 @@ import logoCeSIA from '@assets/logos__cesia.svg';
 import logoCeSIAWhite from '@assets/logos__cesia_white.svg';
 import logoCEGIA from '@assets/logos__cegia.svg';
 import logoCEGIAWhite from '@assets/logos__cegia_white.svg';
+import logoUpstateNY from '@assets/logos__upstate_ny_ai_safety.svg';
+import logoUpstateNYWhite from '@assets/logos__upstate_ny_ai_safety_white.svg';
 
 export type GrupoHub = 'espanol' | 'mundo';
 
@@ -42,4 +44,5 @@ export const hubs: { grupo: GrupoHub; href: string; text: string; logo: any; log
   { grupo: 'mundo', href: 'https://safeainetherlands.org/', text: 'SAIN (Safe AI Netherlands)', logo: logoSAIN, logoWhite: logoSAINWhite },
   { grupo: 'mundo', href: 'https://cesia.org/en/', text: "CeSIA (Centre pour la Sécurité de l'IA)", logo: logoCeSIA, logoWhite: logoCeSIAWhite },
   { grupo: 'mundo', href: 'https://cegia.org.br/', text: 'CEGIA (Centro de Estudos em Governança de IA)', logo: logoCEGIA, logoWhite: logoCEGIAWhite },
+  { grupo: 'mundo', href: 'https://unyaisafety.org/', text: 'Upstate New York AI Safety', logo: logoUpstateNY, logoWhite: logoUpstateNYWhite },
 ];
