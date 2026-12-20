@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Instrucciones locales de Claude Code (privadas, no se versionan)
+CLAUDE.local.md
