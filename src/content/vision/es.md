@@ -37,7 +37,7 @@ En julio de 2026, un panel de cuarenta científicos convocado por la ONU llegó 
 
 Mientras tanto, las decisiones que nos afectan se toman en español. La ONU celebrará en Nueva York, en mayo de 2027, la segunda sesión de su Diálogo Global sobre gobernanza de la IA, copresidido por San Cristóbal y Nieves y la República de Corea. Y de Ciudad de México a Madrid y Malabo, quienes preparan esas decisiones apenas encuentran en su lengua el conocimiento que necesitan para tomarlas bien: de los grandes informes internacionales solo existe en español el resumen.
 
-[iaS](/) nació en febrero de 2026 para cambiar eso. Empezó sin financiación, sin oficina y sin personal remunerado, con una idea sencilla: si el conocimiento existe en español y alguien lo pone delante de quien decide, las decisiones mejoran. Desde marzo de 2026 ha organizado 18 eventos, con 611 personas inscritas de más de 20 países, y reunió a 70 personas en su primer encuentro presencial, junto a BlueDot Impact, en la sede de Celonis en Madrid. Quienes asisten lo valoran con un 4,6 sobre 5, y una de cada tres personas vuelve.
+[iaS](/) nació en febrero de 2026 para cambiar eso. Empezó sin financiación, sin oficina y sin personal remunerado, con una idea sencilla: si el conocimiento existe en español y alguien lo pone delante de quien decide, las decisiones mejoran. Desde entonces ha organizado 21 eventos, con 1092 personas inscritas de 22 países, y reunió a 70 personas en su primer encuentro presencial, junto a BlueDot Impact, en la sede de Celonis en Madrid. Quienes asisten lo valoran con un 4,6 sobre 5, y una de cada tres personas vuelve.
 
 Trabajamos por tres caminos a la vez, para que ninguno dependa de los demás:
 

@@ -5,6 +5,8 @@ interface AnimatedFigure {
   target: number;
   prefix?: string;
   suffix?: string;
+  // Para el separador de miles: en inglés «1,092»; en español, «1092» (la RAE no separa los números de cuatro cifras)
+  locale?: string;
 }
 
 interface StaticFigure {
@@ -67,7 +69,7 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ figure, duration = 15
   return (
     <div ref={containerRef} className="text-4xl md:text-5xl font-black text-secundarios-dark dark:text-secundarios-light">
       {prefix}
-      {displayValue}
+      {figure.locale ? new Intl.NumberFormat(figure.locale).format(displayValue) : displayValue}
       {suffix && suffix !== 'M' && <sup>{suffix}</sup>}
       {suffix === 'M' && <span>{suffix}</span>}
     </div>
