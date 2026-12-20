@@ -20,7 +20,7 @@ import JoinModal from '@components/JoinModal';
 import FranjaPonentes from '@components/FranjaPonentes';
 import MapaHispanohablante from '@components/MapaHispanohablante';
 import { voluntariadoContent, rutaPuesto } from '@data/voluntariado';
-import ProximosEventos, { eventos, vigentes, nombreDe, conUtm, claseDistintivo } from '@components/ProximosEventos';
+import ProximosEventos, { eventos, vigentes, inscripcionAbierta, nombreDe, conUtm, claseDistintivo } from '@components/ProximosEventos';
 
 // --- Import assets (logo del patrocinador; los de la red están en src/data/red.ts) ---
 import logoBlueDot from '@assets/logos__bluedot_impact.svg';
@@ -78,7 +78,8 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
     // y se fija al cargar. Si empezara en 0, el HTML compilado enseñaría eventos ya pasados.
     const [ahora, setAhora] = useState(generado);
     useEffect(() => { setAhora(Date.now()); }, []);
-    const proximo = vigentes(eventos, ahora)[0];
+    // Solo eventos a los que aún se puede uno apuntar: el curso con la inscripción cerrada sale en la lista, pero no aquí
+    const proximo = vigentes(eventos, ahora).filter((e) => inscripcionAbierta(e, ahora))[0];
     const fechaProximo = proximo
         ? new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { timeZone: proximo.zona, weekday: 'short', day: 'numeric', month: 'short' })
             .format(new Date(proximo.inicio)).replace(/\./g, '').replace(',', '').replace(/^./, (c) => c.toUpperCase())

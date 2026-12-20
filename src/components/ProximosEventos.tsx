@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, MapPin, Monitor } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin, Monitor } from 'lucide-react';
 import eventosJson from '../data/eventos.json';
 import { eventosPropios } from '../data/eventos-propios';
 import { fotosEventos, fotoPorDefecto } from '../data/eventos-fotos';
@@ -31,6 +31,10 @@ export type Evento = {
   extraEs?: { antes: string; enlace: string; despues: string; url: string };
   // Distintivo destacado sobre el título (p. ej., «Edición especial de fiestas»), en Electric Blue como en las tarjetas de BlueDot
   distintivo?: { es: string; en: string };
+  // Fin de la inscripción (p. ej., la de un curso). Desde entonces el evento se sigue anunciando hasta `visibleHasta`,
+  // pero ya no se invita a apuntarse: la tarjeta lleva a `trasCierre` y el botón principal de la portada lo salta
+  inscripcionHasta?: string;
+  trasCierre?: { url: { es: string; en: string }; texto: { es: string; en: string } };
 };
 
 // Pastilla del distintivo: blanco sobre Electric Blue (8,87:1)
@@ -49,6 +53,10 @@ export const conUtm = (url: string, campana: string) =>
 
 export const vigentes = (lista: Evento[], ahora: number) =>
   lista.filter((e) => new Date(e.visibleHasta ?? e.fin ?? e.inicio).getTime() > ahora);
+
+// ¿Se puede apuntar uno todavía? (sin `inscripcionHasta`, mientras se anuncie)
+export const inscripcionAbierta = (e: Evento, ahora: number) =>
+  !e.inscripcionHasta || new Date(e.inscripcionHasta).getTime() > ahora;
 
 // Foto de la tarjeta: la del evento o, si es de iaS, la de Osmani hablando. Los de otros hubs, sin foto.
 const idsIaS = new Set(eventos.map((e) => e.id));
@@ -151,6 +159,12 @@ const ProximosEventos: React.FC<{
   });
   const visibles = limite ? filtrados.slice(0, limite) : filtrados;
 
+  // Adónde lleva la tarjeta y qué dice su botón: la inscripción o, si ya cerró, la página del evento
+  const enlaceDe = (e: Evento) =>
+    inscripcionAbierta(e, ahora) || !e.trasCierre
+      ? { href: conUtm(e.url, campana), externo: true, texto: tx.apuntate as string }
+      : { href: e.trasCierre.url[lang], externo: false, texto: e.trasCierre.texto[lang] };
+
   const formatear = (e: Evento) => {
     const local = !e.porFechas && e.modalidad !== 'presencial' && zonaVisitante;
     const zona = local ? zonaVisitante : e.zona;
@@ -233,14 +247,16 @@ const ProximosEventos: React.FC<{
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 list-none !p-0 !m-0">
           {visibles.map((e) => {
             const f = formatear(e);
+            const enlace = enlaceDe(e);
+            // ↗ si sale de la web; → si es una página de la propia web
+            const Flecha = enlace.externo ? ArrowUpRight : ArrowRight;
             const Icono = e.modalidad === 'en-linea' ? Monitor : MapPin;
             const donde = e.modalidad === 'en-linea' ? tx.enLinea : e.modalidad === 'hibrido' ? `${e.ciudad ?? ''} · ${tx.hibrido}` : (e.ciudad ?? '');
             return (
               <li key={e.id} className="!m-0">
                 <a
-                  href={conUtm(e.url, campana)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={enlace.href}
+                  {...(enlace.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="group h-full flex flex-col overflow-hidden rounded-anthro border border-secundarios-dark/15 dark:border-secundarios-light/15 bg-white dark:bg-white/5 no-underline text-secundarios-dark dark:text-secundarios-light hover:border-principal hover:shadow-anthro-card transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal"
                 >
                   {/* La portada repite el nombre y la fecha que van debajo: es decorativa */}
@@ -258,7 +274,7 @@ const ProximosEventos: React.FC<{
                       </span>
                     </span>
                     <span className="mt-auto self-start inline-flex items-center gap-1 py-2 px-4 rounded-xl bg-principal text-white font-sans font-bold text-[1.1875rem] shadow-md group-hover:-translate-y-0.5 transition-transform">
-                      {tx.apuntate} <ArrowUpRight size={16} aria-hidden="true" />
+                      {enlace.texto} <Flecha size={16} aria-hidden="true" />
                     </span>
                   </span>
                 </a>
@@ -270,15 +286,17 @@ const ProximosEventos: React.FC<{
         <ul className="grid gap-3 md:gap-4 list-none !p-0 !m-0">
           {visibles.map((e) => {
             const f = formatear(e);
+            const enlace = enlaceDe(e);
+            // ↗ si sale de la web; → si es una página de la propia web
+            const Flecha = enlace.externo ? ArrowUpRight : ArrowRight;
             const Icono = e.modalidad === 'en-linea' ? Monitor : MapPin;
             const foto = fotoDe(e);
             const donde = e.modalidad === 'en-linea' ? tx.enLinea : e.modalidad === 'hibrido' ? `${e.ciudad ?? ''} · ${tx.hibrido}` : (e.ciudad ?? '');
             return (
               <li key={e.id} className="!m-0">
                 <a
-                  href={conUtm(e.url, campana)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={enlace.href}
+                  {...(enlace.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="group flex items-center gap-3 md:gap-6 p-4 md:p-5 rounded-anthro border border-secundarios-dark/15 dark:border-secundarios-light/15 bg-white dark:bg-white/5 no-underline text-secundarios-dark dark:text-secundarios-light hover:border-principal hover:shadow-anthro-card transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal"
                 >
                   <span className="shrink-0 w-14 md:w-20 text-center rounded-xl bg-principal/10 py-2 md:py-3">
@@ -316,9 +334,9 @@ const ProximosEventos: React.FC<{
                     </span>
                   </span>
                   <span className="hidden sm:inline-flex shrink-0 items-center gap-1 py-2 px-4 rounded-xl bg-principal text-white font-sans font-bold text-[1.1875rem] shadow-md group-hover:-translate-y-0.5 transition-transform">
-                    {tx.apuntate} <ArrowUpRight size={16} aria-hidden="true" />
+                    {enlace.texto} <Flecha size={16} aria-hidden="true" />
                   </span>
-                  <ArrowUpRight size={20} aria-hidden="true" className="sm:hidden shrink-0 text-principal-texto" />
+                  <Flecha size={20} aria-hidden="true" className="sm:hidden shrink-0 text-principal-texto" />
                 </a>
                 {lang === 'es' && e.extraEs && (
                   <p className="!mt-2 !mb-0 px-4 md:px-5 !font-sans !text-sm text-secundarios-dark/80 dark:text-secundarios-light/80">
