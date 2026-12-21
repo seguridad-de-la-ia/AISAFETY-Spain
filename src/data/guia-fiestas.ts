@@ -36,6 +36,7 @@ export interface GuiaFiestasContent {
   whatsappTitulo: string;
   whatsapp: string;
   fuentesTitulo: string;
+  charla: { titulo: string; texto: string; enlace: string; tituloVideo: string };
   quienTitulo: string;
   patrocinio: string;
   quien: { titulo: string; texto: string }[];
@@ -173,6 +174,12 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     whatsappTitulo: 'Al día siguiente, por WhatsApp',
     whatsapp: '«Me gustó hablar ayer de la IA. Te dejo lo que te comenté. Si te apetece, iaS tiene charlas sobre seguridad de la IA en español: aisafety.es/seminario-bluedot-impact»',
     fuentesTitulo: 'Fuentes',
+    charla: {
+      titulo: 'Para saber más, una charla del seminario',
+      texto: 'Guillem Bas, director de proyectos del AI Risk Explorer, explica en el Seminario BlueDot Impact cómo se vigilan los riesgos de la IA a partir de evidencia pública y qué sabemos realmente. Es la respuesta larga a «todo es marketing».',
+      enlace: '[Ver la charla y su material en el seminario](/seminario-bluedot-impact/monitorear-riesgos-ia-evidencia-publica-guillem-bas)',
+      tituloVideo: 'Guillem Bas: monitorear los riesgos de la IA a través de evidencia pública (vídeo de YouTube)',
+    },
     quienTitulo: 'Quién está detrás de esta guía',
     patrocinio: 'Con el patrocinio de',
     quien: [
@@ -319,6 +326,12 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     whatsappTitulo: 'The next day, on WhatsApp',
     whatsapp: '“I enjoyed talking about AI yesterday. Here’s what I mentioned. If you’re curious, iaS has talks on AI safety in Spanish: aisafety.es/en/seminario-bluedot-impact”',
     fuentesTitulo: 'Sources',
+    charla: {
+      titulo: 'Want to go further? A talk from our seminar',
+      texto: 'Guillem Bas, Head of Projects at the AI Risk Explorer, explains at the BlueDot Impact Seminar how AI risks are monitored through public evidence and what we really know. It is the long answer to “it’s all marketing”. The talk is in Spanish.',
+      enlace: '[Watch the talk and its materials on the seminar page](/seminario-bluedot-impact/monitorear-riesgos-ia-evidencia-publica-guillem-bas)',
+      tituloVideo: 'Guillem Bas: monitoring AI risks through public evidence (YouTube video, in Spanish)',
+    },
     quienTitulo: 'Who is behind this guide',
     patrocinio: 'Sponsored by',
     quien: [

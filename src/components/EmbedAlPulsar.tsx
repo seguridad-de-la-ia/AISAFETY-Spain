@@ -43,7 +43,7 @@ const EmbedAlPulsar: React.FC<EmbedAlPulsarProps> = ({ lang, proveedor, src, tit
             type="button"
             data-embed={proveedor}
             onClick={() => setCargado(true)}
-            className="absolute inset-0 block w-full text-left group cursor-pointer"
+            className="absolute inset-0 block w-full text-left group cursor-pointer focus-visible:outline-none"
             aria-label={textos.boton}
           >
             {miniatura && (
@@ -57,6 +57,9 @@ const EmbedAlPulsar: React.FC<EmbedAlPulsarProps> = ({ lang, proveedor, src, tit
                 </svg>
               </span>
             </div>
+            {/* Foco de teclado: capa propia por encima de la miniatura (un contorno en el botón quedaría tapado por ella).
+                Blanco y negro, para que se vea sobre cualquier miniatura */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 group-focus-visible:shadow-[inset_0_0_0_3px_#fff,inset_0_0_0_6px_#000]" />
           </button>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center p-6">

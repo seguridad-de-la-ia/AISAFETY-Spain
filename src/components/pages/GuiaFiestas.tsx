@@ -3,6 +3,7 @@ import { Download } from 'lucide-react';
 import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import { ConEnlaces, tituloSeccion, textoBase } from '@components/pages/Voluntariado';
+import EmbedAlPulsar from '@components/EmbedAlPulsar';
 import { guiaFiestasContent, guiaFiestasVigente } from '@data/guia-fiestas';
 import logoBlueDot from '@assets/logos__bluedot_impact.svg';
 import logoBlueDotWhite from '@assets/logos__bluedot_impact_white.svg';
@@ -140,6 +141,25 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Una charla del seminario: rompe la página de solo texto y lleva visitas a la ficha de la charla.
+            El vídeo no se descarga hasta pulsar (EmbedAlPulsar), como en el resto de la web */}
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24">
+          <h2 className={`${tituloSeccion} mb-6`}>{c.charla.titulo}</h2>
+          <p className={`${textoBase} mb-8`}>{c.charla.texto}</p>
+          <EmbedAlPulsar
+            lang={lang}
+            proveedor="youtube"
+            src="https://www.youtube-nocookie.com/embed/J9xTbEmGFd0?rel=0&modestbranding=1"
+            title={c.charla.tituloVideo}
+            miniatura="https://img.youtube.com/vi/J9xTbEmGFd0/sddefault.jpg"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            className="w-full max-w-3xl aspect-video overflow-hidden rounded-anthro border border-secundarios-gray dark:border-white/10"
+          />
+          <p className={`${textoBase} mt-6 font-bold`}>
+            <ConEnlaces texto={c.charla.enlace} lang={lang} />
+          </p>
         </section>
 
         {/* Palabras */}
