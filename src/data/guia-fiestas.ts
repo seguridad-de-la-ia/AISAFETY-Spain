@@ -109,7 +109,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         ],
       },
     ],
-    fotoAlt: 'Una familia comparte la comida y la conversación alrededor de la mesa',
+    fotoAlt: 'Una mesa de fiesta con velas vista desde arriba, mientras varias personas reparten la comida',
     creditoFotos: 'Foto de los Tatras: Jakub Hałun, CC BY-SA 4.0, recortada, vía Wikimedia Commons.',
     respuestasTitulo: 'Si alguien en la mesa dice…',
     respuestas: [
@@ -273,7 +273,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         ],
       },
     ],
-    fotoAlt: 'A family sharing a meal and a conversation around the table',
+    fotoAlt: 'A festive table with candles seen from above, as several people share out the food',
     creditoFotos: 'Photo of the Tatras: Jakub Hałun, CC BY-SA 4.0, cropped, via Wikimedia Commons.',
     respuestasTitulo: 'If someone at the table says…',
     respuestas: [
