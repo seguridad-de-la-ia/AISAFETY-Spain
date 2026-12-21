@@ -10,6 +10,10 @@ import logoBlueDotWhite from '@assets/logos__bluedot_impact_white.svg';
 
 const src = (img: any) => (typeof img === 'string' ? img : img.src);
 
+// Fotos reales de src/assets/guia-fiestas, por nombre de archivo
+const archivos = import.meta.glob('../../assets/guia-fiestas/*.webp', { eager: true, import: 'default' }) as Record<string, any>;
+const foto = (nombre: string) => src(archivos[`../../assets/guia-fiestas/${nombre}.webp`]);
+
 type Language = 'es' | 'en';
 
 // Texto con notas {n}: cada nota es un superíndice que lleva a su fuente, al final de la página
@@ -81,11 +85,14 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
       <main className="pt-[72px] md:pt-[114px] bg-secundarios-light dark:bg-secundarios-dark min-h-screen transition-colors duration-300">
         {/* Portada en naranja: título grande y grueso (el blanco sobre naranja solo vale en letra grande) */}
         <section className="bg-principal text-white">
-          <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20 pb-14 md:pb-20">
+          <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 py-10 md:py-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
+            <div>
             {/* Etiqueta en blanco con texto naranja oscuro: en letra pequeña, el blanco sobre naranja no llega a 4,5:1 */}
             <p className="inline-block rounded-full bg-white px-3 pt-1.5 pb-1 !font-sans !text-sm !font-extrabold uppercase !tracking-widest !text-[#ad2f00] !mb-5">{c.etiqueta}</p>
             <h1 className="como-h2 mb-6 leading-tight tracking-tight text-balance !text-white">{c.titulo}</h1>
             <p className="font-sans text-xl md:text-2xl font-bold leading-snug text-white max-w-3xl">{c.bajada}</p>
+            </div>
+            <img src={foto('familia')} alt={c.fotoAlt} width={1200} height={900} fetchPriority="high" className="aspect-[16/10] md:aspect-[4/3] w-full rounded-anthro object-cover" />
           </div>
         </section>
 
@@ -153,14 +160,22 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
         {/* Respuestas */}
         <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
           <h2 className={`${tituloSeccion} mb-10`}>{c.respuestasTitulo}</h2>
-          <div className={listaPlegable}>
+          <div className="grid items-start gap-4 md:grid-cols-2 md:gap-5">
             {c.respuestas.map((r) => (
-              <Plegable
-                key={r.q}
-                titulo={<h3 className="rounded-md bg-cuartos-yellow px-3 pt-1.5 pb-1 !text-lg md:!text-xl !leading-snug !text-black !m-0">{r.q}</h3>}
-              >
-                <p className={textoBase}><ConNotas texto={r.a} lang={lang} /></p>
-              </Plegable>
+              <details key={r.q} className="group overflow-hidden rounded-anthro border border-secundarios-gray bg-white transition-shadow hover:shadow-lg open:shadow-lg dark:border-white/10 dark:bg-white/5">
+                <summary className="flex cursor-pointer list-none items-stretch [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-principal">
+                  <span className="relative w-28 shrink-0 overflow-hidden sm:w-44 md:w-28 lg:w-44">
+                    <img src={foto(r.foto)} alt="" width={640} height={480} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" />
+                  </span>
+                  <span className="flex min-h-28 flex-1 items-center justify-between gap-3 p-4 sm:min-h-32 sm:p-5 md:p-4 lg:p-5">
+                    <h3 className="!m-0 !text-lg lg:!text-xl !leading-snug text-balance text-secundarios-dark dark:text-secundarios-light">{r.q}</h3>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cuartos-yellow text-black">
+                      <ChevronDown size={22} aria-hidden="true" className="transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+                    </span>
+                  </span>
+                </summary>
+                <p className={`${textoBase} border-t-4 border-cuartos-yellow p-5`}><ConNotas texto={r.a} lang={lang} /></p>
+              </details>
             ))}
           </div>
         </section>
@@ -182,6 +197,31 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
           <p className={`${textoBase} mt-6 font-bold`}>
             <ConEnlaces texto={c.charla.enlace} lang={lang} />
           </p>
+        </section>
+
+        {/* Tecnicismos: la palabra técnica y, debajo, cómo decirla. En el móvil se pasan con el dedo; en pantallas grandes, cuadrícula */}
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
+          <h2 id="tecnicismos" className={`${tituloSeccion} mb-8`}>{c.palabrasTitulo}</h2>
+          <ul
+            tabIndex={0}
+            aria-labelledby="tecnicismos"
+            className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal"
+          >
+            {c.palabras.map(([antes, ahora], i) => {
+              const ultima = i === c.palabras.length - 1;
+              return (
+                <li
+                  key={antes}
+                  className={`w-[78%] shrink-0 snap-start rounded-anthro p-5 sm:w-[45%] md:w-auto ${ultima ? 'bg-terciarios-green !text-black md:col-span-2 lg:col-span-3' : 'border border-secundarios-gray bg-white text-secundarios-dark dark:border-white/10 dark:bg-white/5 dark:text-secundarios-light'}`}
+                >
+                  <p className={`!m-0 !mb-2 !font-sans !text-base !leading-snug ${ultima ? '!text-black' : ''}`}>
+                    {c.palabrasCabecera[0].replace('…', '')} {lang === 'es' ? `«${antes}»` : `“${antes}”`}
+                  </p>
+                  <p className={`!m-0 !font-sans !text-lg !font-extrabold !leading-snug ${ultima ? '!text-black' : ''}`}>{ahora}</p>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         {/* Si se tuerce y WhatsApp */}
@@ -223,9 +263,6 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
         {/* Material de consulta, plegado */}
         <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 py-14 md:py-20">
           <div className={listaPlegable}>
-            <Plegable titulo={<h2 className={tituloPlegable}>{c.palabrasTitulo}</h2>}>
-              <p className={textoBase}>{c.palabras}</p>
-            </Plegable>
             <Plegable titulo={<h2 className={tituloPlegable}>{c.fuentesTitulo}</h2>}>
               <ol className="list-decimal pl-6 space-y-2">
                 {c.fuentes.map((f, i) => (
@@ -241,6 +278,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
                   </li>
                 ))}
               </ol>
+              <p className="!m-0 !mt-4 !font-sans !text-sm text-secundarios-dark dark:text-secundarios-light">{c.creditoFotos}</p>
             </Plegable>
           </div>
         </section>

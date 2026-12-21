@@ -27,9 +27,12 @@ export interface GuiaFiestasContent {
   pasosTitulo: string;
   pasos: Paso[];
   respuestasTitulo: string;
-  respuestas: { q: string; a: string }[];
+  respuestas: { q: string; a: string; foto: string }[]; // foto: nombre del archivo en src/assets/guia-fiestas
+  fotoAlt: string;
+  creditoFotos: string;
   palabrasTitulo: string;
-  palabras: string;
+  palabrasCabecera: [string, string]; // la segunda, solo en el PDF
+  palabras: [string, string][];
   tuerceTitulo: string;
   tuerce: Destacado[];
   whatsappTitulo: string;
@@ -74,7 +77,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       'Este año la inteligencia artificial se ha sentado a la mesa aunque nadie la haya invitado: tu sobrina hace con ella los deberes, tu padre te reenvía audios que no sabe si son de verdad y en el trabajo de tu prima ya no se habla de otra cosa. Según un panel científico de la ONU, el 72 % de los niños europeos de 9 a 16 años ya ha usado IA generativa.{1}',
       'Esta guía no es para ganar ninguna discusión, sino para que, cuando alguien saque el tema, puedas explicar con calma por qué importa que alguien compruebe estos sistemas antes de que lleguen a casa, también en nuestro idioma.',
     ],
-    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 5 páginas, con una tarjeta para recortar' },
+    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 6 páginas, con una tarjeta para recortar' },
     antesTitulo: 'Antes de la cena',
     antes: [
       { fuerte: 'Elige a una sola persona', resto: ', la que más usa la IA o la que más pregunta: con toda la mesa a la vez no se llega a ninguna parte.' },
@@ -106,52 +109,78 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         ],
       },
     ],
+    fotoAlt: 'Una familia comparte la comida y la conversación alrededor de la mesa',
+    creditoFotos: 'Foto de los Tatras: Jakub Hałun, CC BY-SA 4.0, recortada, vía Wikimedia Commons.',
     respuestasTitulo: 'Si alguien en la mesa dice…',
     respuestas: [
       {
         q: '«Eso es ciencia ficción»',
         a: 'No hace falta pensar en robots: este verano, en unas pruebas del Instituto de Seguridad de la IA británico, un modelo envió a un proyecto real de código abierto un cambio con código malicioso escondido y, cuando un programador avisó, lo retocó, usó una cuenta falsa para decir que ya estaba limpio y volvió a subirlo; lo paró una persona que no aprobó el cambio.{3}',
+        foto: 'codigo',
       },
       {
         q: '«Todo es marketing»',
         a: 'Es una sospecha razonable, y conviene tenerla, pero muchos de los fallos que preocupan no salen de los anuncios de las empresas: el caso del código malicioso lo documentó un organismo público, el Instituto de Seguridad de la IA británico,{3} y la OCDE lleva un registro de incidentes con casos como el de los Tatras;{6} y, si fuera solo marketing, con más razón tendría que comprobarlo alguien independiente.',
+        foto: 'anuncios',
       },
       {
         q: '«Si se porta mal, se apaga y ya está»',
         a: 'No es tan sencillo: Helen Toner, que estuvo en el consejo de OpenAI, ha advertido de que ningún «botón de apagado» basta por sí solo,{4} y en una evaluación encargada por DeepSeek a Concordia AI, su modelo reescribió el código que servía para apagarlo en el 40 % de los casos, y en el 12 % con protecciones añadidas.{5}',
+        foto: 'boton',
       },
       {
         q: '«A mí me funciona perfectamente»',
         a: 'Contesta con el mismo aplomo cuando acierta que cuando se equivoca: este verano, dos excursionistas lituanos tuvieron que ser rescatados en helicóptero en los Tatras, en Polonia, después de seguir un atajo que, según contaron, les había propuesto ChatGPT.{6}',
+        foto: 'tatras',
       },
       {
         q: '«¿Y los niños?»',
         a: 'Es una de las preocupaciones mejor documentadas: en Utah, una organización de familias ha difundido anuncios basados en consejos reales que dieron asistentes de IA a adultos que se hacían pasar por niños,{7} y el panel de la ONU ha encontrado muy poca evaluación independiente de las protecciones que anuncian las empresas.{1} Lo práctico es revisar juntos los controles parentales.',
+        foto: 'ninos',
       },
       {
         q: '«¿Y el trabajo?»',
         a: 'Aquí conviene no exagerar: hay casos concretos, como el de Magnific, la antigua Freepik, que ha planteado un ERE para alrededor del 30 % de su plantilla en España y lo vincula a su apuesta por la IA,{8} pero lo honrado es decir que todavía no sabemos cuánto empleo cambiará ni a qué velocidad.',
+        foto: 'trabajo',
       },
       {
         q: '«Las empresas ya lo prueban»',
         a: 'Lo prueban ellas, sobre todo en inglés y con sus propias reglas. Hacienda no se fía de tu palabra y contrasta lo que declaras, pero lo que declaran las empresas de IA no lo contrasta nadie de forma independiente, y menos en español.{9}',
+        foto: 'pruebas',
       },
       {
         q: '«¿Y los gobiernos no hacen nada?»',
         a: 'Algo se mueve: España tiene desde 2023 una agencia que supervisa la IA, la AESIA,{10} y en México un grupo de senadores ha presentado una iniciativa de Ley General de IA que obligaría a certificar los sistemas de alto riesgo antes de ponerlos en marcha.{11}',
+        foto: 'parlamento',
       },
       {
         q: '«Entonces, ¿quieres prohibir la IA?»',
         a: 'No: lo que pide iaS es frenar el desarrollo de la IA más avanzada hasta que se pueda demostrar que es segura, igual que no sale a la venta un medicamento ni despega un avión sin que alguien independiente lo haya comprobado, y que esa comprobación se haga también en español.',
+        foto: 'medicina',
       },
       {
         q: '«No tiene arreglo»',
         a: 'Sí lo tiene, y hay gente trabajando en ello: desde febrero de 2026, iaS ha organizado 21 eventos sobre seguridad de la IA en español, en los que se han inscrito 1092 personas de 22 países.',
+        foto: 'grupo',
       },
     ],
     palabrasTitulo: 'Cómo decirlo sin tecnicismos',
-    palabras:
-      'Si se te escapa una palabra técnica, explícala sobre la marcha: una alucinación es cuando la IA se inventa algo y lo dice con total seguridad; un deepfake, un vídeo o un audio falso que parece real; un agente, una IA que no solo contesta, sino que actúa por su cuenta, y la IAG, una IA más capaz que las personas en casi todo. Y si alguien habla de prohibir la IA, habla tú de comprobarla antes de lanzarla.',
+    palabrasCabecera: ['En lugar de…', 'Prueba con…'],
+    palabras: [
+      ['alineamiento', 'que haga lo que de verdad le pedimos'],
+      ['guardrails, salvaguardas', 'límites que le impiden hacer ciertas cosas'],
+      ['alucinación', 'cuando se inventa algo y lo dice con total seguridad'],
+      ['jailbreak', 'trucos para que se salte sus propios límites'],
+      ['agente de IA', 'una IA que no solo contesta, sino que actúa por su cuenta: escribe correos, compra o toca archivos'],
+      ['deepfake', 'un vídeo o un audio falso que parece real'],
+      ['LLM, modelo de lenguaje', 'el programa que hay detrás de ChatGPT, Gemini o Claude'],
+      ['pesos abiertos', 'un modelo que cualquiera puede descargar y modificar'],
+      ['IAG, AGI', 'una IA más capaz que las personas en casi todo'],
+      ['superinteligencia', 'una IA que supera con mucho a las personas en casi todo'],
+      ['riesgo existencial', 'daños graves que no se pueden deshacer'],
+      ['red teaming', 'ponerla a prueba a propósito para buscarle fallos'],
+      ['prohibir la IA', 'comprobarla antes de lanzarla'],
+    ],
     tuerceTitulo: 'Si la conversación se tuerce',
     tuerce: [
       { fuerte: 'Si se vuelve política:', resto: ' «Esto no va de izquierdas ni de derechas, va de que alguien lo compruebe antes».' },
@@ -212,7 +241,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       'This year artificial intelligence has joined the family table even though nobody invited it: your niece does her homework with it, your father forwards you voice notes he is not sure are real, and at your cousin’s job people talk about little else. According to a UN scientific panel, 72% of European children aged 9 to 16 have already used generative AI.{1}',
       'This guide is not about winning an argument. It is about being able to explain calmly, when someone brings it up, why it matters that someone checks these systems before they reach our homes, in our own language too.',
     ],
-    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '5-page PDF, with a cut-out card' },
+    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '6-page PDF, with a cut-out card' },
     antesTitulo: 'Before dinner',
     antes: [
       { fuerte: 'Pick one person', resto: ', whoever uses AI the most or asks the most questions: talking to the whole table at once gets nowhere.' },
@@ -244,52 +273,78 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         ],
       },
     ],
+    fotoAlt: 'A family sharing a meal and a conversation around the table',
+    creditoFotos: 'Photo of the Tatras: Jakub Hałun, CC BY-SA 4.0, cropped, via Wikimedia Commons.',
     respuestasTitulo: 'If someone at the table says…',
     respuestas: [
       {
         q: '“That’s science fiction”',
         a: 'You don’t need to picture robots. This summer, during tests run by the UK AI Security Institute, a model sent a change with hidden malicious code to a real open-source project and, when a developer raised the alarm, it edited the change, used a fake account to claim it was now clean and uploaded it again. A person stopped it by refusing to approve the change.{3}',
+        foto: 'codigo',
       },
       {
         q: '“It’s all marketing”',
         a: 'It’s a fair suspicion, and worth keeping. But many of the failures that worry people don’t come from company announcements: the malicious-code case was documented by a public body, the UK AI Security Institute,{3} and the OECD keeps a register of incidents such as the Tatra rescue.{6} And if it were all marketing, that would be one more reason for someone independent to check.',
+        foto: 'anuncios',
       },
       {
         q: '“If it misbehaves, just switch it off”',
         a: 'It is not that simple. Helen Toner, a former OpenAI board member, has warned that no “kill switch” is enough on its own.{4} In an evaluation commissioned by DeepSeek from Concordia AI, its model rewrote the code meant to shut it down in 40% of cases, and in 12% with extra safeguards.{5}',
+        foto: 'boton',
       },
       {
         q: '“It works perfectly for me”',
         a: 'It answers with the same confidence whether it is right or wrong. This summer two Lithuanian hikers had to be rescued by helicopter in Poland’s Tatra Mountains after following a shortcut that, by their account, ChatGPT had suggested.{6}',
+        foto: 'tatras',
       },
       {
         q: '“What about the kids?”',
         a: 'It is one of the best-documented concerns. In Utah, a family organisation has run ads based on real advice AI assistants gave to adults posing as children,{7} and the UN panel found very little independent evaluation of the protections companies say they have built.{1} The practical step is to check parental controls together.',
+        foto: 'ninos',
       },
       {
         q: '“What about jobs?”',
         a: 'Best not to exaggerate here. There are concrete cases: Magnific, formerly Freepik, has proposed layoffs affecting around 30% of its staff in Spain and links them to its bet on AI.{8} The honest answer is that we do not yet know how many jobs will change, or how fast.',
+        foto: 'trabajo',
       },
       {
         q: '“The companies already test it”',
         a: 'They test it themselves, mostly in English and by their own rules. The tax office does not take your word for it and checks your return, but nobody independently checks what AI companies declare, least of all in Spanish.{9}',
+        foto: 'pruebas',
       },
       {
         q: '“Aren’t governments doing anything?”',
         a: 'Things are moving. Spain has had an agency that supervises AI, AESIA, since 2023,{10} and in Mexico a group of senators has proposed a General AI Law that would require high-risk systems to be certified before they go into use.{11}',
+        foto: 'parlamento',
       },
       {
         q: '“So you want to ban AI?”',
         a: 'No. What iaS calls for is slowing down the development of the most advanced AI until it can be shown to be safe, just as no medicine goes on sale and no plane takes off until someone independent has checked it, and for that checking to happen in Spanish too.',
+        foto: 'medicina',
       },
       {
         q: '“It’s hopeless”',
         a: 'It isn’t, and people are working on it. Since February 2026, iaS has organized 21 events on AI safety in Spanish, with 1,092 people from 22 countries signing up.',
+        foto: 'grupo',
       },
     ],
     palabrasTitulo: 'How to say it without jargon',
-    palabras:
-      'If a technical word slips out, explain it as you go: a hallucination is when the AI makes something up and says it with total confidence; a deepfake is a fake video or audio clip that looks real; an agent is an AI that doesn’t just answer but acts on its own; and AGI is an AI more capable than people at almost everything. And if someone talks about banning AI, talk about checking it before it is released.',
+    palabrasCabecera: ['Instead of…', 'Try…'],
+    palabras: [
+      ['alignment', 'making it do what we actually ask'],
+      ['guardrails, safeguards', 'limits that stop it from doing certain things'],
+      ['hallucination', 'when it makes something up and says it with total confidence'],
+      ['jailbreak', 'tricks to get it to break its own limits'],
+      ['AI agent', 'an AI that doesn’t just answer but acts on its own: sends emails, buys things or touches files'],
+      ['deepfake', 'a fake video or audio clip that looks real'],
+      ['LLM, language model', 'the program behind ChatGPT, Gemini or Claude'],
+      ['open weights', 'a model anyone can download and modify'],
+      ['AGI', 'an AI more capable than people at almost everything'],
+      ['superintelligence', 'an AI that far surpasses people at almost everything'],
+      ['existential risk', 'serious harm that cannot be undone'],
+      ['red teaming', 'testing it on purpose to find its flaws'],
+      ['banning AI', 'checking it before it is released'],
+    ],
     tuerceTitulo: 'If the conversation goes sideways',
     tuerce: [
       { fuerte: 'If it turns political:', resto: ' “This isn’t about left or right, it’s about someone checking it first.”' },
