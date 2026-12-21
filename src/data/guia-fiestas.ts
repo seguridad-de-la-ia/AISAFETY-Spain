@@ -107,6 +107,10 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         a: 'No hace falta pensar en robots. Este verano, en unas pruebas del Instituto de Seguridad de la IA británico, un modelo envió a un proyecto real de código abierto un cambio con código malicioso escondido y, cuando un programador avisó, lo retocó, usó una cuenta falsa para decir que ya estaba limpio y volvió a subirlo. Lo paró una persona que no aprobó el cambio.{3}',
       },
       {
+        q: '«Todo es marketing»',
+        a: 'Es una sospecha razonable, y conviene tenerla. Pero muchos de los fallos que preocupan no salen de los anuncios de las empresas: el caso del código malicioso lo documentó un organismo público, el Instituto de Seguridad de la IA británico,{3} y la OCDE lleva un registro de incidentes con casos como el de los Tatras.{6} Y si fuera solo marketing, con más razón tendría que comprobarlo alguien independiente.',
+      },
+      {
         q: '«Si se porta mal, se apaga y ya está»',
         a: 'No es tan sencillo. Helen Toner, que estuvo en el consejo de OpenAI, ha advertido que ningún «botón de apagado» basta por sí solo.{4} En una evaluación encargada por DeepSeek a Concordia AI, su modelo reescribió el código que servía para apagarlo en el 40 % de los casos, y en el 12 % con protecciones añadidas.{5}',
       },
@@ -143,7 +147,15 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     palabrasCabecera: ['En lugar de…', 'Prueba con…'],
     palabras: [
       ['alineamiento', 'que haga lo que de verdad le pedimos'],
+      ['guardrails, salvaguardas', 'límites que le impiden hacer ciertas cosas'],
+      ['alucinación', 'cuando se inventa algo y lo dice con total seguridad'],
+      ['jailbreak', 'trucos para que se salte sus propios límites'],
+      ['agente de IA', 'una IA que no solo contesta, sino que actúa por su cuenta: escribe correos, compra o toca archivos'],
+      ['deepfake', 'un vídeo o un audio falso que parece real'],
+      ['LLM, modelo de lenguaje', 'el programa que hay detrás de ChatGPT, Gemini o Claude'],
+      ['pesos abiertos', 'un modelo que cualquiera puede descargar y modificar'],
       ['IAG, AGI', 'una IA más capaz que las personas en casi todo'],
+      ['superinteligencia', 'una IA que supera con mucho a las personas en casi todo'],
       ['riesgo existencial', 'daños graves que no se pueden deshacer'],
       ['red teaming', 'ponerla a prueba a propósito para buscarle fallos'],
       ['prohibir la IA', 'comprobarla antes de lanzarla'],
@@ -156,7 +168,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'Si toca cambiar de tema:', resto: ' «Lo seguimos otro día, que hoy toca disfrutar juntos».' },
     ],
     whatsappTitulo: 'Al día siguiente, por WhatsApp',
-    whatsapp: '«Me gustó hablar ayer de la IA. Te dejo lo que te comenté. Si te apetece, iaS organiza eventos en línea gratuitos y en español: aisafety.es/eventos»',
+    whatsapp: '«Me gustó hablar ayer de la IA. Te dejo lo que te comenté. Si te apetece, iaS tiene charlas sobre seguridad de la IA en español: aisafety.es/seminario-bluedot-impact»',
     fuentesTitulo: 'Fuentes',
     fuentes: [
       { texto: 'Panel Científico Internacional Independiente de la ONU sobre IA, informe sobre menores, según The Next Web (14-12-2026)', url: fuentesComunes.onu },
@@ -225,6 +237,10 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         a: 'You don’t need to picture robots. This summer, during tests run by the UK AI Security Institute, a model sent a change with hidden malicious code to a real open-source project and, when a developer raised the alarm, it edited the change, used a fake account to claim it was now clean and uploaded it again. A person stopped it by refusing to approve the change.{3}',
       },
       {
+        q: '“It’s all marketing”',
+        a: 'It’s a fair suspicion, and worth keeping. But many of the failures that worry people don’t come from company announcements: the malicious-code case was documented by a public body, the UK AI Security Institute,{3} and the OECD keeps a register of incidents such as the Tatra rescue.{6} And if it were all marketing, that would be one more reason for someone independent to check.',
+      },
+      {
         q: '“If it misbehaves, just switch it off”',
         a: 'It is not that simple. Helen Toner, a former OpenAI board member, has warned that no “kill switch” is enough on its own.{4} In an evaluation commissioned by DeepSeek from Concordia AI, its model rewrote the code meant to shut it down in 40% of cases, and in 12% with extra safeguards.{5}',
       },
@@ -261,7 +277,15 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     palabrasCabecera: ['Instead of…', 'Try…'],
     palabras: [
       ['alignment', 'making it do what we actually ask'],
+      ['guardrails, safeguards', 'limits that stop it from doing certain things'],
+      ['hallucination', 'when it makes something up and says it with total confidence'],
+      ['jailbreak', 'tricks to get it to break its own limits'],
+      ['AI agent', 'an AI that doesn’t just answer but acts on its own: sends emails, buys things or touches files'],
+      ['deepfake', 'a fake video or audio clip that looks real'],
+      ['LLM, language model', 'the program behind ChatGPT, Gemini or Claude'],
+      ['open weights', 'a model anyone can download and modify'],
       ['AGI', 'an AI more capable than people at almost everything'],
+      ['superintelligence', 'an AI that far surpasses people at almost everything'],
       ['existential risk', 'serious harm that cannot be undone'],
       ['red teaming', 'testing it on purpose to find its flaws'],
       ['banning AI', 'checking it before it is released'],
@@ -274,7 +298,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'If it’s time to change the subject:', resto: ' “Let’s pick this up another day, today is for enjoying being together.”' },
     ],
     whatsappTitulo: 'The next day, on WhatsApp',
-    whatsapp: '“I enjoyed talking about AI yesterday. Here’s what I mentioned. If you’re curious, iaS runs free online events in Spanish: aisafety.es/eventos”',
+    whatsapp: '“I enjoyed talking about AI yesterday. Here’s what I mentioned. If you’re curious, iaS has talks on AI safety in Spanish: aisafety.es/en/seminario-bluedot-impact”',
     fuentesTitulo: 'Sources',
     fuentes: [
       { texto: 'UN Independent International Scientific Panel on AI, brief on children, as reported by The Next Web (14 Dec 2026)', url: fuentesComunes.onu },
