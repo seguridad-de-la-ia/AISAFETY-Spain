@@ -220,31 +220,16 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
           </div>
         </section>
 
-        {/* Material de consulta, plegado: glosario y fuentes */}
+        {/* Material de consulta, plegado */}
         <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 py-14 md:py-20">
           <div className={listaPlegable}>
             <Plegable titulo={<h2 className={tituloPlegable}>{c.palabrasTitulo}</h2>}>
-              <table className="w-full border-collapse text-left">
-                <thead>
-                  <tr className="bg-principal text-white">
-                    <th scope="col" className="px-4 py-3 font-sans text-lg font-extrabold">{c.palabrasCabecera[0]}</th>
-                    <th scope="col" className="px-4 py-3 font-sans text-lg font-extrabold">{c.palabrasCabecera[1]}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {c.palabras.map(([antes, ahora]) => (
-                    <tr key={antes} className="border-b border-secundarios-gray dark:border-white/15">
-                      <td className={`${textoBase} px-4 py-3 align-top`}>{antes}</td>
-                      <td className={`${textoBase} px-4 py-3 align-top`}>{ahora}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <p className={textoBase}>{c.palabras}</p>
             </Plegable>
             <Plegable titulo={<h2 className={tituloPlegable}>{c.fuentesTitulo}</h2>}>
               <ol className="list-decimal pl-6 space-y-2">
                 {c.fuentes.map((f, i) => (
-                  <li key={f.url + i} id={`fuente-${i + 1}`} className="scroll-mt-32 font-serif text-base leading-relaxed text-secundarios-dark dark:text-secundarios-light">
+                  <li key={f.url + i} id={`fuente-${i + 1}`} className="!scroll-mt-32 font-serif text-base leading-relaxed text-secundarios-dark dark:text-secundarios-light">
                     <a
                       href={f.url}
                       target="_blank"

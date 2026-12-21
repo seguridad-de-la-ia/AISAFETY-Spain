@@ -61,18 +61,14 @@ sup{font-family:Overpass;font-size:7pt;line-height:0;color:#ad2f00;font-weight:8
 .resp{margin-bottom:2.2mm;break-inside:avoid}
 .resp .q{font-family:Overpass;font-weight:800;font-size:12pt;background:#ffc00b;display:inline-block;padding:1.2mm 3mm .4mm;border-radius:1.5mm;margin-bottom:1.4mm}
 .resp p{font-size:11pt;line-height:1.33;margin:0}
-table{width:100%;border-collapse:collapse;margin:2mm 0 6mm;font-size:11.5pt}
-th{font-family:Overpass;font-weight:800;text-align:left;background:#ff4500;color:#fff;padding:2mm 3mm 1.2mm;font-size:14pt}
-td{padding:1.8mm 3mm;border-bottom:.3mm solid #e3e5e5}
-td:first-child{color:#555;width:27%}
 .tuerce li{margin:0 0 2mm 5mm}
-.wa{background:#e3e5e5;border-radius:3mm;padding:5mm 7mm;font-style:italic;margin-bottom:10mm}
-.tarjeta{border:1mm dashed #ff4500;border-radius:4mm;padding:9mm 10mm}
-.tarjeta h2{font-size:21pt}
+.wa{background:#e3e5e5;border-radius:3mm;padding:5mm 7mm;font-style:italic;margin-bottom:5mm}
+.tarjeta{border:1mm dashed #ff4500;border-radius:4mm;padding:6mm 9mm}
+.tarjeta h2{font-size:21pt;margin-bottom:3mm}
 .tarjeta ol{margin-left:6mm;font-size:13pt}
-.tarjeta li{margin-bottom:2mm}
-.tarjeta .fila{display:flex;gap:9mm;align-items:center;margin-top:5mm}
-.tarjeta .fila img{width:34mm}
+.tarjeta li{margin-bottom:1mm}
+.tarjeta .fila{display:flex;gap:9mm;align-items:center;margin-top:3mm}
+.tarjeta .fila img{width:28mm}
 .tarjeta .ov{font-weight:800;font-size:12pt;line-height:1.3}
 .tarjeta .ov a{color:#ad2f00;font-size:14pt}
 .patro{text-decoration:none;display:flex;align-items:center;gap:4mm;margin:-1mm 0 5mm}
@@ -127,14 +123,14 @@ ${c.pasos
   )
   .join('')}${pie(2)}</section>
 <section class="pag"><h2>${c.respuestasTitulo}</h2>${c.respuestas.slice(0, ultima).map(resp).join('')}${pie(3)}</section>
-<section class="pag">${resp(c.respuestas[ultima])}<h2 style="margin-top:8mm">${c.palabrasTitulo}</h2>
-<table><thead><tr>${c.palabrasCabecera.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${c.palabras.map((f) => `<tr>${f.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
-<h2>${c.tuerceTitulo}</h2><ul class="tuerce">${destacados(c.tuerce)}</ul>${pie(4)}</section>
-<section class="pag"><h2>${c.whatsappTitulo}</h2><div class="wa">${wa}</div>
-<div class="tarjeta"><h2>${t.tarjeta}</h2><ol>${lista(t.puntos)}</ol><div class="fila"><img src="${imagen(`scripts/guia-pdf/qr-${lang}.svg`)}" alt="${t.qr}"><div class="ov">${t.boletin}<br><a href="https://seguridaddelaia.substack.com/?utm_source=${utm}">seguridaddelaia.substack.com</a></div></div></div>${pie(5)}</section>
+<section class="pag">${resp(c.respuestas[ultima])}<h2 style="margin-top:6mm">${c.palabrasTitulo}</h2>
+<p>${c.palabras}</p>
+<h2 style="margin-top:6mm">${c.tuerceTitulo}</h2><ul class="tuerce">${destacados(c.tuerce)}</ul>
+<h2 style="margin-top:6mm">${c.whatsappTitulo}</h2><div class="wa">${wa}</div>
+<div class="tarjeta"><h2>${t.tarjeta}</h2><ol>${lista(t.puntos)}</ol><div class="fila"><img src="${imagen(`scripts/guia-pdf/qr-${lang}.svg`)}" alt="${t.qr}"><div class="ov">${t.boletin}<br><a href="https://seguridaddelaia.substack.com/?utm_source=${utm}">seguridaddelaia.substack.com</a></div></div></div>${pie(4)}</section>
 <section class="pag"><h2>${c.quienTitulo}</h2><a class="patro" href="${abrir('/seminario-bluedot-impact')}"><span>${c.patrocinio}</span><img src="${imagen('src/assets/logos__bluedot_impact.svg')}" alt="BlueDot Impact"></a>
 <div class="quien">${c.quien.map((q) => `<div><h3>${q.titulo}</h3><p>${txt(q.texto)}</p></div>`).join('')}</div>
-<div class="fuentes"><h3>${c.fuentesTitulo}</h3><ol>${lista(c.fuentes.map((f) => `<a href="${f.url}">${f.texto}</a>`))}</ol></div>${pie(6)}</section>
+<div class="fuentes"><h3>${c.fuentesTitulo}</h3><ol>${lista(c.fuentes.map((f) => `<a href="${f.url}">${f.texto}</a>`))}</ol></div>${pie(5)}</section>
 </body></html>`;
 };
 
