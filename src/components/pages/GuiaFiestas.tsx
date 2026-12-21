@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ChevronDown, Download } from 'lucide-react';
+import { ChevronDown, Download, Snowflake } from 'lucide-react';
 import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import { ConEnlaces, tituloSeccion, textoBase } from '@components/pages/Voluntariado';
@@ -13,6 +13,27 @@ const src = (img: any) => (typeof img === 'string' ? img : img.src);
 // Fotos reales de src/assets/guia-fiestas, por nombre de archivo
 const archivos = import.meta.glob('../../assets/guia-fiestas/*.webp', { eager: true, import: 'default' }) as Record<string, any>;
 const foto = (nombre: string) => src(archivos[`../../assets/guia-fiestas/${nombre}.webp`]);
+
+// Nieve de la cabecera: [izquierda %, arriba %, tamaño px, retraso s]. Cae una sola vez, en menos de
+// 5 s (WCAG 2.2.2), y se queda quieta. Nunca se posa sobre el texto: solo en los bordes.
+type Copo = [number, number, number, number];
+const copos: Copo[] = [
+  [3, 5, 10, 0.2], [11, 3, 22, 0.9], [21, 6, 8, 0.4], [33, 3, 12, 1.1], [45, 5, 24, 0.1], [57, 3, 9, 0.7], [70, 5, 14, 0.3], [83, 3, 20, 1.2], [94, 6, 11, 0.6],
+  [5, 95, 20, 0.5], [16, 97, 9, 1], [28, 94, 13, 0.2], [40, 96, 8, 0.8], [51, 95, 22, 0.4], [64, 97, 10, 1.1], [77, 95, 12, 0], [88, 96, 24, 0.9], [97, 94, 8, 0.3],
+];
+const Nieve = () => (
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-white">
+    {copos.map(([x, y, t, d], i) => (
+      <div key={i} className="copo absolute inset-0" style={{ animationDelay: `${d}s` }}>
+        {t >= 20 ? (
+          <Snowflake size={t} strokeWidth={2} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }} />
+        ) : (
+          <span className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" style={{ left: `${x}%`, top: `${y}%`, width: t, height: t }} />
+        )}
+      </div>
+    ))}
+  </div>
+);
 
 type Language = 'es' | 'en';
 
@@ -84,15 +105,19 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
 
       <main className="pt-[72px] md:pt-[114px] bg-secundarios-light dark:bg-secundarios-dark min-h-screen transition-colors duration-300">
         {/* Portada en naranja: título grande y grueso (el blanco sobre naranja solo vale en letra grande) */}
-        <section className="bg-principal text-white">
-          <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 py-10 md:py-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
-            <div>
+        <section className="relative overflow-hidden bg-principal text-white">
+          <style>{`@keyframes nevar{from{transform:translateY(-100%)}to{transform:none}}.copo{animation:nevar 3.6s cubic-bezier(.3,.6,.4,1) both}@media (prefers-reduced-motion:reduce){.copo{animation:none}}`}</style>
+          <Nieve />
+          <div className="relative max-w-5xl mx-auto px-6 md:px-12 lg:px-8 py-10 md:py-16 grid items-center gap-8 md:grid-cols-2 md:gap-12">
+            <div className="relative">
             {/* Etiqueta en blanco con texto naranja oscuro: en letra pequeña, el blanco sobre naranja no llega a 4,5:1 */}
             <p className="inline-block rounded-full bg-white px-3 pt-1.5 pb-1 !font-sans !text-sm !font-extrabold uppercase !tracking-widest !text-[#ad2f00] !mb-5">{c.etiqueta}</p>
             <h1 className="como-h2 mb-6 leading-tight tracking-tight text-balance !text-white">{c.titulo}</h1>
             <p className="font-sans text-xl md:text-2xl font-bold leading-snug text-white max-w-3xl">{c.bajada}</p>
             </div>
-            <img src={foto('familia')} alt={c.fotoAlt} width={1200} height={900} fetchPriority="high" className="aspect-[16/10] md:aspect-[4/3] w-full rounded-anthro object-cover" />
+            <div className="relative aspect-[16/10] overflow-hidden rounded-anthro md:aspect-[4/3]">
+              <img src={foto('familia')} alt={c.fotoAlt} width={1200} height={900} fetchPriority="high" className="h-full w-full object-cover" />
+            </div>
           </div>
         </section>
 
