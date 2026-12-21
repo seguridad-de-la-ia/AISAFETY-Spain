@@ -263,7 +263,16 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
 
           <h2 className={`${tituloSeccion} mt-14 md:mt-20 mb-8`}>{c.whatsappTitulo}</h2>
           <blockquote className="rounded-anthro bg-white dark:bg-white/5 border border-secundarios-gray dark:border-white/10 p-6 md:p-8 font-serif text-lg italic leading-relaxed text-secundarios-dark dark:text-secundarios-light">
-            {c.whatsapp}
+            {/* El texto se copia tal cual en WhatsApp; aquí además los enlaces se pueden pulsar */}
+            {c.whatsapp.split(/((?:aisafety\.es|discord\.gg)\/[^\s)]+)/).map((parte, i) =>
+              i % 2 === 1 ? (
+                <a key={i} href={`https://${parte}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-1 hover:decoration-2">
+                  {parte}
+                </a>
+              ) : (
+                parte
+              ),
+            )}
           </blockquote>
 
         </section>
