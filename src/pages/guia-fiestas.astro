@@ -1,0 +1,31 @@
+---
+// Guía temporal para las fiestas: se retira a las 00:00 del 7-1-2027 (ver src/data/guia-fiestas.ts)
+import Layout from '../layouts/Layout.astro';
+import GuiaFiestas from '../components/pages/GuiaFiestas.tsx';
+import { guiaFiestasContent, guiaFiestasVigente, FIN_GUIA_FIESTAS } from '../data/guia-fiestas';
+
+// Si la web se publica después de la fecha, la ruta ya no existe: lleva a la portada
+if (!guiaFiestasVigente()) return Astro.redirect('/');
+
+const c = guiaFiestasContent.es;
+const alternates = { es: guiaFiestasContent.es.canonical, en: guiaFiestasContent.en.canonical };
+const fin = Date.parse(FIN_GUIA_FIESTAS);
+---
+
+<Layout
+  lang="es"
+  title={c.metaTitle}
+  description={c.metaDescription}
+  ogTitle={c.titulo}
+  ogDescription={c.metaDescription}
+  ogImage={c.ogImage}
+  ogImageAlt={c.ogImageAlt}
+  canonicalUrl={c.canonical}
+  alternates={alternates}
+>
+  <!-- Pasada la fecha, aunque la web no se haya vuelto a publicar, se va a la portada antes de pintar nada -->
+  <script is:inline slot="head" define:vars={{ fin, inicio: '/' }}>
+    if (Date.now() >= fin) window.location.replace(inicio);
+  </script>
+  <GuiaFiestas lang="es" client:load />
+</Layout>
