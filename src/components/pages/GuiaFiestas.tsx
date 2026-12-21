@@ -116,7 +116,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
             <p className="font-sans text-xl md:text-2xl font-bold leading-snug text-white max-w-3xl">{c.bajada}</p>
             </div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-anthro md:aspect-[4/3]">
-              <img src={foto('familia')} alt={c.fotoAlt} width={1200} height={900} fetchPriority="high" className="h-full w-full object-cover" />
+              <img src={foto('familia')} alt={c.fotoAlt} width={900} height={675} fetchPriority="high" className="h-full w-full object-cover" />
             </div>
           </div>
         </section>
