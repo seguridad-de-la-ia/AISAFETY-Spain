@@ -36,6 +36,9 @@ export interface GuiaFiestasContent {
   whatsappTitulo: string;
   whatsapp: string;
   fuentesTitulo: string;
+  quienTitulo: string;
+  patrocinio: string;
+  quien: { titulo: string; texto: string }[];
   fuentes: { texto: string; url: string }[];
 }
 
@@ -68,7 +71,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       'Este año la inteligencia artificial se ha sentado a la mesa aunque nadie la haya invitado: tu sobrina hace con ella los deberes, tu padre te reenvía audios que no sabe si son de verdad y en el trabajo de tu prima ya no se habla de otra cosa. Según un panel científico de la ONU, el 72 % de los niños europeos de 9 a 16 años ya ha usado IA generativa.{1}',
       'Esta guía no es para ganar ninguna discusión, sino para que, cuando alguien saque el tema, puedas explicar con calma por qué importa que alguien compruebe estos sistemas antes de que lleguen a casa, también en nuestro idioma.',
     ],
-    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 5 páginas, con una tarjeta para recortar' },
+    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 6 páginas, con una tarjeta para recortar' },
     antesTitulo: 'Antes de la cena',
     antes: [
       { fuerte: 'Elige a una sola persona', resto: ', la que más usa la IA o la que más pregunta: con toda la mesa a la vez no se llega a ninguna parte.' },
@@ -170,6 +173,22 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     whatsappTitulo: 'Al día siguiente, por WhatsApp',
     whatsapp: '«Me gustó hablar ayer de la IA. Te dejo lo que te comenté. Si te apetece, iaS tiene charlas sobre seguridad de la IA en español: aisafety.es/seminario-bluedot-impact»',
     fuentesTitulo: 'Fuentes',
+    quienTitulo: 'Quién está detrás de esta guía',
+    patrocinio: 'Con el patrocinio de',
+    quien: [
+      {
+        titulo: 'Qué hacemos',
+        texto: 'iaS es el punto de encuentro en español sobre seguridad de la IA. Traducimos con revisión humana investigación de referencia y la publicamos en abierto en la [Biblioteca](/biblioteca-papers); cada semana explicamos lo que pasa en la IA en [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas); organizamos encuentros en línea y presenciales, y llevamos ese conocimiento a quienes deciden. [Más sobre lo que hacemos](/que-hacemos).',
+      },
+      {
+        titulo: 'Con quién trabajamos',
+        texto: 'Con el patrocinio de BlueDot Impact, iaS sostiene los únicos seminarios de BlueDot Impact en habla hispana: [Seminario BlueDot Impact](/seminario-bluedot-impact). En ellos han dado charlas personas con trayectoria en OpenAI, MIRI, Future of Life Institute, Center for AI Safety o Apart Research, y trabajamos estrechamente con [la red](/red) de México, Colombia, Perú, Chile y Buenos Aires.',
+      },
+      {
+        titulo: 'Por qué importa',
+        texto: 'La IA más avanzada puede llegar antes de lo previsto, y casi todo lo que se sabe sobre sus riesgos se escribe y se comprueba en inglés. Desde febrero de 2026, iaS ha organizado 21 eventos en español, en los que se han inscrito 1092 personas de 22 países, para que ese conocimiento llegue también a quienes forman, informan y deciden en el mundo hispanohablante, y a las familias que se sientan a la mesa estas fiestas.',
+      },
+    ],
     fuentes: [
       { texto: 'Panel Científico Internacional Independiente de la ONU sobre IA, informe sobre menores, según The Next Web (14-12-2026)', url: fuentesComunes.onu },
       { texto: 'Institute for Strategic Dialogue, «Chatbots and the Ballot Box» (3-9-2026)', url: fuentesComunes.isd },
@@ -198,7 +217,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       'This year artificial intelligence has joined the family table even though nobody invited it: your niece does her homework with it, your father forwards you voice notes he is not sure are real, and at your cousin’s job people talk about little else. According to a UN scientific panel, 72% of European children aged 9 to 16 have already used generative AI.{1}',
       'This guide is not about winning an argument. It is about being able to explain calmly, when someone brings it up, why it matters that someone checks these systems before they reach our homes, in our own language too.',
     ],
-    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '5-page PDF, with a cut-out card' },
+    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '6-page PDF, with a cut-out card' },
     antesTitulo: 'Before dinner',
     antes: [
       { fuerte: 'Pick one person', resto: ', whoever uses AI the most or asks the most questions: talking to the whole table at once gets nowhere.' },
@@ -300,6 +319,22 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     whatsappTitulo: 'The next day, on WhatsApp',
     whatsapp: '“I enjoyed talking about AI yesterday. Here’s what I mentioned. If you’re curious, iaS has talks on AI safety in Spanish: aisafety.es/en/seminario-bluedot-impact”',
     fuentesTitulo: 'Sources',
+    quienTitulo: 'Who is behind this guide',
+    patrocinio: 'Sponsored by',
+    quien: [
+      {
+        titulo: 'What we do',
+        texto: 'iaS is the Spanish-language hub for AI safety. We translate reference research with human review and publish it openly in the [Library](/biblioteca-papers); every week we explain what is happening in AI in [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas-en); we organise online and in-person events, and we bring that knowledge to decision-makers. [More on what we do](/que-hacemos).',
+      },
+      {
+        titulo: 'Who we work with',
+        texto: 'Sponsored by BlueDot Impact, iaS runs BlueDot Impact’s only Spanish-speaking seminars: [BlueDot Impact Seminar](/seminario-bluedot-impact). Speakers there have come from OpenAI, MIRI, the Future of Life Institute, the Center for AI Safety and Apart Research, and we work closely with [the network](/red) in Mexico, Colombia, Peru, Chile and Buenos Aires.',
+      },
+      {
+        titulo: 'Why it matters',
+        texto: 'Advanced AI may arrive sooner than expected, and almost everything known about its risks is written and tested in English. Since February 2026, iaS has held 21 events in Spanish, with 1,092 people registered from 22 countries, so that this knowledge also reaches those who train, inform and decide across the Spanish-speaking world, and the families sitting down at the table this holiday season.',
+      },
+    ],
     fuentes: [
       { texto: 'UN Independent International Scientific Panel on AI, brief on children, as reported by The Next Web (14 Dec 2026)', url: fuentesComunes.onu },
       { texto: 'Institute for Strategic Dialogue, “Chatbots and the Ballot Box” (3 Sep 2026)', url: fuentesComunes.isd },

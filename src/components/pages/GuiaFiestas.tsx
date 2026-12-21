@@ -4,6 +4,10 @@ import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import { ConEnlaces, tituloSeccion, textoBase } from '@components/pages/Voluntariado';
 import { guiaFiestasContent, guiaFiestasVigente } from '@data/guia-fiestas';
+import logoBlueDot from '@assets/logos__bluedot_impact.svg';
+import logoBlueDotWhite from '@assets/logos__bluedot_impact_white.svg';
+
+const src = (img: any) => (typeof img === 'string' ? img : img.src);
 
 type Language = 'es' | 'en';
 
@@ -178,6 +182,26 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
 
           <div className="mt-12">
             <BotonPdf href={c.pdf.href} texto={c.pdf.texto} detalle={c.pdf.detalle} />
+          </div>
+        </section>
+
+        {/* Quién está detrás: qué hace iaS, con quién trabaja (BlueDot como patrocinador, igual que en la portada) y por qué importa */}
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24">
+          <h2 className={`${tituloSeccion} mb-8`}>{c.quienTitulo}</h2>
+          <a href="https://bluedot.org/" target="_blank" rel="noopener noreferrer" className="inline-flex flex-col items-start gap-1 mb-8 text-secundarios-dark dark:text-secundarios-light no-underline hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal rounded">
+            <span className="text-xs font-bold uppercase tracking-[0.12em] opacity-70">{c.patrocinio}</span>
+            <img src={src(logoBlueDot)} alt="BlueDot Impact" width={261} height={101} loading="lazy" className="w-[260px] h-auto -my-[31px] -ml-[14px] dark:hidden" />
+            <img src={src(logoBlueDotWhite)} alt="BlueDot Impact" width={261} height={101} loading="lazy" className="w-[260px] h-auto -my-[31px] -ml-[14px] hidden dark:block" />
+          </a>
+          <div className="grid gap-6 md:grid-cols-3">
+            {c.quien.map((q) => (
+              <div key={q.titulo} className="rounded-anthro bg-white dark:bg-white/5 border border-secundarios-gray dark:border-white/10 p-6">
+                <h3 className="!text-xl !leading-tight !text-principal-texto mb-3">{q.titulo}</h3>
+                <p className="font-serif text-base leading-relaxed text-secundarios-dark dark:text-secundarios-light">
+                  <ConEnlaces texto={q.texto} lang={lang} />
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
