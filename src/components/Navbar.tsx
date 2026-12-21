@@ -6,6 +6,7 @@ import { rutaEnOtroIdioma } from '../data/rutas-traducidas';
 import logo from '../assets/logo-ias-color.svg';
 import logoWhite from '../assets/logo-ias-blanco.svg';
 import AvisoUltimoDia from './AvisoUltimoDia';
+import { guiaFiestasVigente, rutaGuiaFiestas } from '../data/guia-fiestas';
 
 
 
@@ -21,6 +22,10 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [targetLangPath, setTargetLangPath] = useState('#');
+  // Guía de las fiestas: se decide en el navegador (la web es estática) y el enlace desaparece solo el 7-1-2027.
+  // Empieza en false para que coincida con el HTML estático; el desplegable está cerrado al cargar, así que no salta nada.
+  const [conGuiaFiestas, setConGuiaFiestas] = useState(false);
+  useEffect(() => { setConGuiaFiestas(guiaFiestasVigente()); }, []);
 
   const t = translations[lang];
   const langPrefix = lang === 'es' ? '' : '/en';
@@ -95,6 +100,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
       href: "eventos",
       label: t.nav.events,
       sublinks: [
+        ...(conGuiaFiestas ? [{ label: lang === 'es' ? "Guía para hablar de IA estas fiestas" : "Holiday guide: talking about AI", path: rutaGuiaFiestas, highlight: true }] : []),
         // Artículo introductorio: solo existe en español
         ...(lang === 'es' ? [
           { label: "Qué es la seguridad de la IA", path: "/que-es-la-seguridad-de-la-ia", highlight: true },

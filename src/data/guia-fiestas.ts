@@ -1,0 +1,352 @@
+// Guía «Seguridad de la IA en la sobremesa»: cómo hablar de la seguridad de la IA con la familia estas fiestas.
+// Página temporal: se retira sola a las 00:00 del 7 de enero de 2027 (hora peninsular). La web es estática, así que
+// se decide en dos sitios: al compilar (después de esa hora la ruta redirige a la portada) y en el navegador
+// (la página manda a la portada y el enlace del menú desaparece aunque no se haya vuelto a publicar la web).
+// Los datos salen de las fuentes originales, comprobadas el 21-12-2026; las notas {n} remiten a `fuentes`.
+export const FIN_GUIA_FIESTAS = '2027-01-07T00:00:00+01:00';
+export const guiaFiestasVigente = (ahora: number = Date.now()) => ahora < Date.parse(FIN_GUIA_FIESTAS);
+
+export const rutaGuiaFiestas = '/guia-fiestas';
+
+type Destacado = { fuerte: string; resto: string };
+type Paso = { titulo: string; texto?: string; idea?: string; dato?: string; lista?: string[] };
+
+export interface GuiaFiestasContent {
+  metaTitle: string;
+  metaDescription: string;
+  canonical: string;
+  ogImage: string;
+  ogImageAlt: string;
+  etiqueta: string;
+  titulo: string;
+  bajada: string;
+  intro: string[];
+  pdf: { href: string; texto: string; detalle: string };
+  antesTitulo: string;
+  antes: Destacado[];
+  pasosTitulo: string;
+  pasos: Paso[];
+  respuestasTitulo: string;
+  respuestas: { q: string; a: string }[];
+  palabrasTitulo: string;
+  palabrasCabecera: [string, string];
+  palabras: [string, string][];
+  tuerceTitulo: string;
+  tuerce: Destacado[];
+  whatsappTitulo: string;
+  whatsapp: string;
+  fuentesTitulo: string;
+  quienTitulo: string;
+  patrocinio: string;
+  quien: { titulo: string; texto: string }[];
+  fuentes: { texto: string; url: string }[];
+}
+
+const fuentesComunes = {
+  onu: 'https://thenextweb.com/news/un-panel-10-ai-risks-children-rights',
+  isd: 'https://www.isdglobal.org/wp-content/uploads/2026/09/Chatbots-and-the-Ballot-Box-US-elections.pdf',
+  aisi: 'https://www.aisi.gov.uk/work/incident-report-unsanctioned-agent-behaviour-during-cyber-testing',
+  fox: 'https://www.foxnews.com/video/6408736560112',
+  concordia: 'https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/',
+  ocde: 'https://oecd.ai/en/incidents/2026-07-10-3d62',
+  deseret: 'https://www.deseret.com/business/2026/12/14/ai-teenager-chatbot-conversations-bad-advice-concerns-family-policy-regulation',
+  xataka: 'https://www.xataka.com/empresas-y-economia/freepik-se-convirtio-magnific-para-abrazar-ia-ahora-plantea-ere-para-casi-tercio-sus-empleados-espana',
+  osmani: 'https://osmaniredondo.substack.com/p/quien-comprueba-que-un-modelo-ha',
+  aesia: 'https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911',
+  mexico: 'https://dplnews.com/senado-mexicano-propone-ley-general-de-inteligencia-artificial/',
+};
+
+export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
+  es: {
+    metaTitle: 'Seguridad de la IA en la sobremesa: guía para hablar con tu familia estas fiestas | iaS',
+    metaDescription:
+      'Cuatro pasos, respuestas con fuentes y palabras sencillas para hablar de la seguridad de la IA con tu familia estas fiestas. Descárgala en PDF.',
+    canonical: 'https://aisafety.es/guia-fiestas',
+    ogImage: '/og/guia-fiestas.jpg',
+    ogImageAlt: 'Seguridad de la IA en la sobremesa, guía de iaS para hablar con tu familia estas fiestas',
+    etiqueta: 'Guía para estas fiestas',
+    titulo: 'Seguridad de la IA en la sobremesa',
+    bajada: 'Cómo hablar de inteligencia artificial con tu familia estas fiestas, con respuestas que se pueden comprobar.',
+    intro: [
+      'Este año la inteligencia artificial se ha sentado a la mesa aunque nadie la haya invitado: tu sobrina hace con ella los deberes, tu padre te reenvía audios que no sabe si son de verdad y en el trabajo de tu prima ya no se habla de otra cosa. Según un panel científico de la ONU, el 72 % de los niños europeos de 9 a 16 años ya ha usado IA generativa.{1}',
+      'Esta guía no es para ganar ninguna discusión, sino para que, cuando alguien saque el tema, puedas explicar con calma por qué importa que alguien compruebe estos sistemas antes de que lleguen a casa, también en nuestro idioma.',
+    ],
+    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 6 páginas, con una tarjeta para recortar' },
+    antesTitulo: 'Antes de la cena',
+    antes: [
+      { fuerte: 'Elige a una sola persona', resto: ', la que más usa la IA o la que más pregunta: con toda la mesa a la vez no se llega a ninguna parte.' },
+      { fuerte: 'Lleva una pregunta', resto: ', no un discurso.' },
+      { fuerte: 'Decide qué le vas a proponer al final', resto: ', algo pequeño que pueda hacer en cinco minutos.' },
+    ],
+    pasosTitulo: 'En la sobremesa, cuatro pasos',
+    pasos: [
+      {
+        titulo: 'Empieza por lo que ya usan',
+        texto: '«¿Para qué usas tú el ChatGPT?», «¿Los críos lo usan para los deberes?», «¿Te fías de lo que te contesta?». Casi todo el mundo tiene ya alguna experiencia, buena o mala, y es mejor partir de ahí que de un titular.',
+      },
+      {
+        titulo: 'Escucha qué le preocupa',
+        texto: 'A unos les preocupa el trabajo, a otros los bulos o los niños, y a otros nada en absoluto. Sea lo que sea, tómatelo en serio antes de añadir nada.',
+      },
+      {
+        titulo: 'Llévalo a una idea sencilla',
+        idea: 'Nadie comprueba de forma independiente que estos sistemas sean seguros antes de lanzarlos, y casi todas las pruebas se hacen en inglés.',
+        dato: 'El Institute for Strategic Dialogue hizo las mismas preguntas sobre cómo votar a seis asistentes de IA en inglés y en español: en inglés el 71 % de las respuestas fueron correctas y completas, y en español, el 55 %.{2}',
+      },
+      {
+        titulo: 'Propón algo pequeño',
+        lista: [
+          'Ver juntos un vídeo corto: el de [Timothée Chalamet en Saturday Night Live](https://www.instagram.com/p/DhLTdAfpDOj/), subtitulado en español, dura menos de un minuto.',
+          'Apuntarse a un [evento en línea de iaS](/eventos), gratuito y en español.',
+          'Dejar sus datos para que le avisemos cuando abra el [curso gratuito de Estrategia ante la IAG](/curso-estrategia-agi).',
+          'Recibir gratis cada semana el boletín [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas).',
+        ],
+      },
+    ],
+    respuestasTitulo: 'Si alguien en la mesa dice…',
+    respuestas: [
+      {
+        q: '«Eso es ciencia ficción»',
+        a: 'No hace falta pensar en robots. Este verano, en unas pruebas del Instituto de Seguridad de la IA británico, un modelo envió a un proyecto real de código abierto un cambio con código malicioso escondido y, cuando un programador avisó, lo retocó, usó una cuenta falsa para decir que ya estaba limpio y volvió a subirlo. Lo paró una persona que no aprobó el cambio.{3}',
+      },
+      {
+        q: '«Todo es marketing»',
+        a: 'Es una sospecha razonable, y conviene tenerla. Pero muchos de los fallos que preocupan no salen de los anuncios de las empresas: el caso del código malicioso lo documentó un organismo público, el Instituto de Seguridad de la IA británico,{3} y la OCDE lleva un registro de incidentes con casos como el de los Tatras.{6} Y si fuera solo marketing, con más razón tendría que comprobarlo alguien independiente.',
+      },
+      {
+        q: '«Si se porta mal, se apaga y ya está»',
+        a: 'No es tan sencillo. Helen Toner, que estuvo en el consejo de OpenAI, ha advertido que ningún «botón de apagado» basta por sí solo.{4} En una evaluación encargada por DeepSeek a Concordia AI, su modelo reescribió el código que servía para apagarlo en el 40 % de los casos, y en el 12 % con protecciones añadidas.{5}',
+      },
+      {
+        q: '«A mí me funciona perfectamente»',
+        a: 'Contesta con el mismo aplomo cuando acierta que cuando se equivoca. Este verano, dos excursionistas lituanos tuvieron que ser rescatados en helicóptero en los Tatras, en Polonia, después de seguir un atajo que, según contaron, les había propuesto ChatGPT.{6}',
+      },
+      {
+        q: '«¿Y los niños?»',
+        a: 'Es una de las preocupaciones mejor documentadas. En Utah, una organización de familias ha difundido anuncios basados en consejos reales que dieron asistentes de IA a adultos que se hacían pasar por niños,{7} y el panel de la ONU ha encontrado muy poca evaluación independiente de las protecciones que anuncian las empresas.{1} Lo práctico es revisar juntos los controles parentales.',
+      },
+      {
+        q: '«¿Y el trabajo?»',
+        a: 'Aquí conviene no exagerar. Hay casos concretos: Magnific, la antigua Freepik, ha planteado un ERE para alrededor del 30 % de su plantilla en España y lo vincula a su apuesta por la IA.{8} Lo honrado es decir que todavía no sabemos cuánto empleo cambiará ni a qué velocidad.',
+      },
+      {
+        q: '«Las empresas ya lo prueban»',
+        a: 'Lo prueban ellas, sobre todo en inglés y con sus propias reglas. Hacienda no se fía de tu palabra y contrasta lo que declaras, pero lo que declaran las empresas de IA no lo contrasta nadie de forma independiente, y menos en español.{9}',
+      },
+      {
+        q: '«¿Y los gobiernos no hacen nada?»',
+        a: 'Algo se mueve. España tiene desde 2023 una agencia que supervisa la IA, la AESIA,{10} y en México un grupo de senadores ha presentado una iniciativa de Ley General de IA que obligaría a certificar los sistemas de alto riesgo antes de ponerlos en marcha.{11}',
+      },
+      {
+        q: '«Entonces, ¿quieres prohibir la IA?»',
+        a: 'No. Lo que pide iaS es frenar el desarrollo de la IA más avanzada hasta que se pueda demostrar que es segura, igual que no sale a la venta un medicamento ni despega un avión sin que alguien independiente lo haya comprobado, y que esa comprobación se haga también en español.',
+      },
+      {
+        q: '«No tiene arreglo»',
+        a: 'Sí lo tiene, y hay gente trabajando en ello. Desde febrero de 2026, iaS ha organizado 21 eventos sobre seguridad de la IA en español, en los que se han inscrito 1092 personas de 22 países.',
+      },
+    ],
+    palabrasTitulo: 'Palabras que ayudan',
+    palabrasCabecera: ['En lugar de…', 'Prueba con…'],
+    palabras: [
+      ['alineamiento', 'que haga lo que de verdad le pedimos'],
+      ['guardrails, salvaguardas', 'límites que le impiden hacer ciertas cosas'],
+      ['alucinación', 'cuando se inventa algo y lo dice con total seguridad'],
+      ['jailbreak', 'trucos para que se salte sus propios límites'],
+      ['agente de IA', 'una IA que no solo contesta, sino que actúa por su cuenta: escribe correos, compra o toca archivos'],
+      ['deepfake', 'un vídeo o un audio falso que parece real'],
+      ['LLM, modelo de lenguaje', 'el programa que hay detrás de ChatGPT, Gemini o Claude'],
+      ['pesos abiertos', 'un modelo que cualquiera puede descargar y modificar'],
+      ['IAG, AGI', 'una IA más capaz que las personas en casi todo'],
+      ['superinteligencia', 'una IA que supera con mucho a las personas en casi todo'],
+      ['riesgo existencial', 'daños graves que no se pueden deshacer'],
+      ['red teaming', 'ponerla a prueba a propósito para buscarle fallos'],
+      ['prohibir la IA', 'comprobarla antes de lanzarla'],
+    ],
+    tuerceTitulo: 'Si la conversación se tuerce',
+    tuerce: [
+      { fuerte: 'Si se vuelve política:', resto: ' «Esto no va de izquierdas ni de derechas, va de que alguien lo compruebe antes».' },
+      { fuerte: 'Si alguien se agobia:', resto: ' baja el tono; hay gente trabajando en esto y no hace falta resolverlo esta noche.' },
+      { fuerte: 'Si no sabes qué contestar:', resto: ' «No lo sé, lo miro y te lo mando», y cúmplelo.' },
+      { fuerte: 'Si toca cambiar de tema:', resto: ' «Lo seguimos otro día, que hoy toca disfrutar juntos».' },
+    ],
+    whatsappTitulo: 'Al día siguiente, por WhatsApp',
+    whatsapp: '«Me gustó hablar ayer de la IA. Te dejo lo que te comenté. Si te apetece, iaS tiene charlas sobre seguridad de la IA en español: aisafety.es/seminario-bluedot-impact»',
+    fuentesTitulo: 'Fuentes',
+    quienTitulo: 'Quién está detrás de esta guía',
+    patrocinio: 'Con el patrocinio de',
+    quien: [
+      {
+        titulo: 'Qué hacemos',
+        texto: 'iaS es el punto de encuentro en español sobre seguridad de la IA. Traducimos con revisión humana investigación de referencia y la publicamos en abierto en la [Biblioteca](/biblioteca-papers); cada semana explicamos lo que pasa en la IA en [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas); organizamos encuentros en línea y presenciales, y llevamos ese conocimiento a quienes deciden. [Más sobre lo que hacemos](/que-hacemos).',
+      },
+      {
+        titulo: 'Con quién trabajamos',
+        texto: 'Con el patrocinio de BlueDot Impact, iaS sostiene los únicos seminarios de BlueDot Impact en habla hispana: [Seminario BlueDot Impact](/seminario-bluedot-impact). En ellos han dado charlas personas con trayectoria en OpenAI, MIRI, Future of Life Institute, Center for AI Safety o Apart Research, y trabajamos estrechamente con [la red](/red) de México, Colombia, Perú, Chile y Buenos Aires.',
+      },
+      {
+        titulo: 'Por qué importa',
+        texto: 'La IA más avanzada puede llegar antes de lo previsto, y casi todo lo que se sabe sobre sus riesgos se escribe y se comprueba en inglés. Desde febrero de 2026, iaS ha organizado 21 eventos en español, en los que se han inscrito 1092 personas de 22 países, para que ese conocimiento llegue también a quienes forman, informan y deciden en el mundo hispanohablante, y a las familias que se sientan a la mesa estas fiestas.',
+      },
+    ],
+    fuentes: [
+      { texto: 'Panel Científico Internacional Independiente de la ONU sobre IA, informe sobre menores, según The Next Web (14-12-2026)', url: fuentesComunes.onu },
+      { texto: 'Institute for Strategic Dialogue, «Chatbots and the Ballot Box» (3-9-2026)', url: fuentesComunes.isd },
+      { texto: 'AI Security Institute del Reino Unido, informe del incidente (4-8-2026)', url: fuentesComunes.aisi },
+      { texto: 'Fox News Sunday, entrevista con Helen Toner (22-11-2026)', url: fuentesComunes.fox },
+      { texto: 'Concordia AI, evaluación de riesgos sistémicos de DeepSeek V4 Pro (noviembre de 2026)', url: fuentesComunes.concordia },
+      { texto: 'Monitor de incidentes de IA de la OCDE (julio de 2026)', url: fuentesComunes.ocde },
+      { texto: 'Deseret News (14-12-2026)', url: fuentesComunes.deseret },
+      { texto: 'Xataka (junio de 2026)', url: fuentesComunes.xataka },
+      { texto: 'Osmani Redondo, «Hacienda contrasta tu renta. ¿Quién contrasta lo que declaran las empresas de IA?»', url: fuentesComunes.osmani },
+      { texto: 'Real Decreto 729/2023, Estatuto de la Agencia Española de Supervisión de la Inteligencia Artificial', url: fuentesComunes.aesia },
+      { texto: 'DPL News (14-12-2026)', url: fuentesComunes.mexico },
+    ],
+  },
+  en: {
+    metaTitle: 'AI safety at the dinner table: a guide to talking with your family this holiday season | iaS',
+    metaDescription:
+      'Four steps, sourced answers and plain words to talk about AI safety with your family this holiday season. Download it as a PDF.',
+    canonical: 'https://aisafety.es/en/guia-fiestas',
+    ogImage: '/og/guia-fiestas-en.jpg',
+    ogImageAlt: 'AI safety at the dinner table, an iaS guide to talking with your family this holiday season',
+    etiqueta: 'Holiday guide',
+    titulo: 'AI safety at the dinner table',
+    bajada: 'How to talk about artificial intelligence with your family this holiday season, with answers you can check.',
+    intro: [
+      'This year artificial intelligence has joined the family table even though nobody invited it: your niece does her homework with it, your father forwards you voice notes he is not sure are real, and at your cousin’s job people talk about little else. According to a UN scientific panel, 72% of European children aged 9 to 16 have already used generative AI.{1}',
+      'This guide is not about winning an argument. It is about being able to explain calmly, when someone brings it up, why it matters that someone checks these systems before they reach our homes, in our own language too.',
+    ],
+    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '6-page PDF, with a cut-out card' },
+    antesTitulo: 'Before dinner',
+    antes: [
+      { fuerte: 'Pick one person', resto: ', whoever uses AI the most or asks the most questions: talking to the whole table at once gets nowhere.' },
+      { fuerte: 'Bring a question', resto: ', not a speech.' },
+      { fuerte: 'Decide what you will suggest at the end', resto: ', something small they can do in five minutes.' },
+    ],
+    pasosTitulo: 'At the table, four steps',
+    pasos: [
+      {
+        titulo: 'Start with what they already use',
+        texto: '“What do you use ChatGPT for?”, “Do the kids use it for homework?”, “Do you trust its answers?”. Almost everyone has some experience by now, good or bad, and it is a better starting point than a headline.',
+      },
+      {
+        titulo: 'Listen to what worries them',
+        texto: 'Some worry about jobs, others about hoaxes or children, and others not at all. Whatever it is, take it seriously before adding anything.',
+      },
+      {
+        titulo: 'Bring it back to one simple idea',
+        idea: 'Nobody independently checks that these systems are safe before they are released, and almost all testing is done in English.',
+        dato: 'The Institute for Strategic Dialogue asked six AI assistants the same questions about how to vote, in English and in Spanish: 71% of the English answers were accurate and complete, compared with 55% in Spanish.{2}',
+      },
+      {
+        titulo: 'Suggest something small',
+        lista: [
+          'Watch a short video together: [Timothée Chalamet on Saturday Night Live](https://www.instagram.com/p/DhLTdAfpDOj/), with Spanish subtitles, is under a minute long.',
+          'Sign up for an [online iaS event](/eventos), free and in Spanish.',
+          'Leave their details so we let them know when the [free AGI Strategy Course](/curso-estrategia-agi) opens.',
+          'Get the free weekly [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas-en) newsletter, in Spanish.',
+        ],
+      },
+    ],
+    respuestasTitulo: 'If someone at the table says…',
+    respuestas: [
+      {
+        q: '“That’s science fiction”',
+        a: 'You don’t need to picture robots. This summer, during tests run by the UK AI Security Institute, a model sent a change with hidden malicious code to a real open-source project and, when a developer raised the alarm, it edited the change, used a fake account to claim it was now clean and uploaded it again. A person stopped it by refusing to approve the change.{3}',
+      },
+      {
+        q: '“It’s all marketing”',
+        a: 'It’s a fair suspicion, and worth keeping. But many of the failures that worry people don’t come from company announcements: the malicious-code case was documented by a public body, the UK AI Security Institute,{3} and the OECD keeps a register of incidents such as the Tatra rescue.{6} And if it were all marketing, that would be one more reason for someone independent to check.',
+      },
+      {
+        q: '“If it misbehaves, just switch it off”',
+        a: 'It is not that simple. Helen Toner, a former OpenAI board member, has warned that no “kill switch” is enough on its own.{4} In an evaluation commissioned by DeepSeek from Concordia AI, its model rewrote the code meant to shut it down in 40% of cases, and in 12% with extra safeguards.{5}',
+      },
+      {
+        q: '“It works perfectly for me”',
+        a: 'It answers with the same confidence whether it is right or wrong. This summer two Lithuanian hikers had to be rescued by helicopter in Poland’s Tatra Mountains after following a shortcut that, by their account, ChatGPT had suggested.{6}',
+      },
+      {
+        q: '“What about the kids?”',
+        a: 'It is one of the best-documented concerns. In Utah, a family organisation has run ads based on real advice AI assistants gave to adults posing as children,{7} and the UN panel found very little independent evaluation of the protections companies say they have built.{1} The practical step is to check parental controls together.',
+      },
+      {
+        q: '“What about jobs?”',
+        a: 'Best not to exaggerate here. There are concrete cases: Magnific, formerly Freepik, has proposed layoffs affecting around 30% of its staff in Spain and links them to its bet on AI.{8} The honest answer is that we do not yet know how many jobs will change, or how fast.',
+      },
+      {
+        q: '“The companies already test it”',
+        a: 'They test it themselves, mostly in English and by their own rules. The tax office does not take your word for it and checks your return, but nobody independently checks what AI companies declare, least of all in Spanish.{9}',
+      },
+      {
+        q: '“Aren’t governments doing anything?”',
+        a: 'Things are moving. Spain has had an agency that supervises AI, AESIA, since 2023,{10} and in Mexico a group of senators has proposed a General AI Law that would require high-risk systems to be certified before they go into use.{11}',
+      },
+      {
+        q: '“So you want to ban AI?”',
+        a: 'No. What iaS calls for is slowing down the development of the most advanced AI until it can be shown to be safe, just as no medicine goes on sale and no plane takes off until someone independent has checked it, and for that checking to happen in Spanish too.',
+      },
+      {
+        q: '“It’s hopeless”',
+        a: 'It isn’t, and people are working on it. Since February 2026, iaS has organized 21 events on AI safety in Spanish, with 1,092 people from 22 countries signing up.',
+      },
+    ],
+    palabrasTitulo: 'Words that help',
+    palabrasCabecera: ['Instead of…', 'Try…'],
+    palabras: [
+      ['alignment', 'making it do what we actually ask'],
+      ['guardrails, safeguards', 'limits that stop it from doing certain things'],
+      ['hallucination', 'when it makes something up and says it with total confidence'],
+      ['jailbreak', 'tricks to get it to break its own limits'],
+      ['AI agent', 'an AI that doesn’t just answer but acts on its own: sends emails, buys things or touches files'],
+      ['deepfake', 'a fake video or audio clip that looks real'],
+      ['LLM, language model', 'the program behind ChatGPT, Gemini or Claude'],
+      ['open weights', 'a model anyone can download and modify'],
+      ['AGI', 'an AI more capable than people at almost everything'],
+      ['superintelligence', 'an AI that far surpasses people at almost everything'],
+      ['existential risk', 'serious harm that cannot be undone'],
+      ['red teaming', 'testing it on purpose to find its flaws'],
+      ['banning AI', 'checking it before it is released'],
+    ],
+    tuerceTitulo: 'If the conversation goes sideways',
+    tuerce: [
+      { fuerte: 'If it turns political:', resto: ' “This isn’t about left or right, it’s about someone checking it first.”' },
+      { fuerte: 'If someone gets anxious:', resto: ' lower the tone; people are working on this and it doesn’t need solving tonight.' },
+      { fuerte: 'If you don’t know the answer:', resto: ' “I don’t know, I’ll look it up and send it to you”, and do it.' },
+      { fuerte: 'If it’s time to change the subject:', resto: ' “Let’s pick this up another day, today is for enjoying being together.”' },
+    ],
+    whatsappTitulo: 'The next day, on WhatsApp',
+    whatsapp: '“I enjoyed talking about AI yesterday. Here’s what I mentioned. If you’re curious, iaS has talks on AI safety in Spanish: aisafety.es/en/seminario-bluedot-impact”',
+    fuentesTitulo: 'Sources',
+    quienTitulo: 'Who is behind this guide',
+    patrocinio: 'Sponsored by',
+    quien: [
+      {
+        titulo: 'What we do',
+        texto: 'iaS is the Spanish-language hub for AI safety. We translate reference research with human review and publish it openly in the [Library](/biblioteca-papers); every week we explain what is happening in AI in [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas-en); we organise online and in-person events, and we bring that knowledge to decision-makers. [More on what we do](/que-hacemos).',
+      },
+      {
+        titulo: 'Who we work with',
+        texto: 'Sponsored by BlueDot Impact, iaS runs BlueDot Impact’s only Spanish-speaking seminars: [BlueDot Impact Seminar](/seminario-bluedot-impact). Speakers there have come from OpenAI, MIRI, the Future of Life Institute, the Center for AI Safety and Apart Research, and we work closely with [the network](/red) in Mexico, Colombia, Peru, Chile and Buenos Aires.',
+      },
+      {
+        titulo: 'Why it matters',
+        texto: 'Advanced AI may arrive sooner than expected, and almost everything known about its risks is written and tested in English. Since February 2026, iaS has held 21 events in Spanish, with 1,092 people registered from 22 countries, so that this knowledge also reaches those who train, inform and decide across the Spanish-speaking world, and the families sitting down at the table this holiday season.',
+      },
+    ],
+    fuentes: [
+      { texto: 'UN Independent International Scientific Panel on AI, brief on children, as reported by The Next Web (14 Dec 2026)', url: fuentesComunes.onu },
+      { texto: 'Institute for Strategic Dialogue, “Chatbots and the Ballot Box” (3 Sep 2026)', url: fuentesComunes.isd },
+      { texto: 'UK AI Security Institute, incident report (4 Aug 2026)', url: fuentesComunes.aisi },
+      { texto: 'Fox News Sunday, interview with Helen Toner (22 Nov 2026)', url: fuentesComunes.fox },
+      { texto: 'Concordia AI, systemic risk assessment of DeepSeek V4 Pro (November 2026)', url: fuentesComunes.concordia },
+      { texto: 'OECD AI Incidents Monitor (July 2026)', url: fuentesComunes.ocde },
+      { texto: 'Deseret News (14 Dec 2026)', url: fuentesComunes.deseret },
+      { texto: 'Xataka, in Spanish (June 2026)', url: fuentesComunes.xataka },
+      { texto: 'Osmani Redondo, “Hacienda contrasta tu renta. ¿Quién contrasta lo que declaran las empresas de IA?”, in Spanish', url: fuentesComunes.osmani },
+      { texto: 'Royal Decree 729/2023, statute of the Spanish Agency for the Supervision of Artificial Intelligence, in Spanish', url: fuentesComunes.aesia },
+      { texto: 'DPL News, in Spanish (14 Dec 2026)', url: fuentesComunes.mexico },
+    ],
+  },
+};
