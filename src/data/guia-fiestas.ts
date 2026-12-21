@@ -93,7 +93,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       {
         titulo: 'Propón algo pequeño',
         lista: [
-          'Ver juntos un vídeo corto: el de Timothée Chalamet en Saturday Night Live dura menos de un minuto.',
+          'Ver juntos un vídeo corto: el de [Timothée Chalamet en Saturday Night Live](https://www.instagram.com/p/DhLTdAfpDOj/), subtitulado en español, dura menos de un minuto.',
           'Apuntarse a un [evento en línea de iaS](/eventos), gratuito y en español.',
           'Dejar sus datos para que le avisemos cuando abra el [curso gratuito de Estrategia ante la IAG](/curso-estrategia-agi).',
           'Recibir gratis cada semana el boletín [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas).',
@@ -223,7 +223,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       {
         titulo: 'Suggest something small',
         lista: [
-          'Watch a short video together: Timothée Chalamet’s on Saturday Night Live is under a minute long.',
+          'Watch a short video together: [Timothée Chalamet on Saturday Night Live](https://www.instagram.com/p/DhLTdAfpDOj/), with Spanish subtitles, is under a minute long.',
           'Sign up for an [online iaS event](/eventos), free and in Spanish.',
           'Leave their details so we let them know when the [free AGI Strategy Course](/curso-estrategia-agi) opens.',
           'Get the free weekly [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas-en) newsletter, in Spanish.',
