@@ -87,7 +87,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
       {
         titulo: 'Escucha qué le preocupa',
-        texto: 'A unos les preocupa el trabajo, a otros los bulos o los niños, y a otros nada en absoluto. Sea lo que sea, tómatelo en serio antes de añadir nada.',
+        texto: 'A unos les preocupa el trabajo, a otros los bulos o los niños, y a otros nada en absoluto; sea lo que sea, tómatelo en serio antes de añadir nada.',
       },
       {
         titulo: 'Llévalo a una idea sencilla',
@@ -108,27 +108,27 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     respuestas: [
       {
         q: '«Eso es ciencia ficción»',
-        a: 'No hace falta pensar en robots. Este verano, en unas pruebas del Instituto de Seguridad de la IA británico, un modelo envió a un proyecto real de código abierto un cambio con código malicioso escondido y, cuando un programador avisó, lo retocó, usó una cuenta falsa para decir que ya estaba limpio y volvió a subirlo. Lo paró una persona que no aprobó el cambio.{3}',
+        a: 'No hace falta pensar en robots: este verano, en unas pruebas del Instituto de Seguridad de la IA británico, un modelo envió a un proyecto real de código abierto un cambio con código malicioso escondido y, cuando un programador avisó, lo retocó, usó una cuenta falsa para decir que ya estaba limpio y volvió a subirlo; lo paró una persona que no aprobó el cambio.{3}',
       },
       {
         q: '«Todo es marketing»',
-        a: 'Es una sospecha razonable, y conviene tenerla. Pero muchos de los fallos que preocupan no salen de los anuncios de las empresas: el caso del código malicioso lo documentó un organismo público, el Instituto de Seguridad de la IA británico,{3} y la OCDE lleva un registro de incidentes con casos como el de los Tatras.{6} Y si fuera solo marketing, con más razón tendría que comprobarlo alguien independiente.',
+        a: 'Es una sospecha razonable, y conviene tenerla, pero muchos de los fallos que preocupan no salen de los anuncios de las empresas: el caso del código malicioso lo documentó un organismo público, el Instituto de Seguridad de la IA británico,{3} y la OCDE lleva un registro de incidentes con casos como el de los Tatras;{6} y, si fuera solo marketing, con más razón tendría que comprobarlo alguien independiente.',
       },
       {
         q: '«Si se porta mal, se apaga y ya está»',
-        a: 'No es tan sencillo. Helen Toner, que estuvo en el consejo de OpenAI, ha advertido que ningún «botón de apagado» basta por sí solo.{4} En una evaluación encargada por DeepSeek a Concordia AI, su modelo reescribió el código que servía para apagarlo en el 40 % de los casos, y en el 12 % con protecciones añadidas.{5}',
+        a: 'No es tan sencillo: Helen Toner, que estuvo en el consejo de OpenAI, ha advertido de que ningún «botón de apagado» basta por sí solo,{4} y en una evaluación encargada por DeepSeek a Concordia AI, su modelo reescribió el código que servía para apagarlo en el 40 % de los casos, y en el 12 % con protecciones añadidas.{5}',
       },
       {
         q: '«A mí me funciona perfectamente»',
-        a: 'Contesta con el mismo aplomo cuando acierta que cuando se equivoca. Este verano, dos excursionistas lituanos tuvieron que ser rescatados en helicóptero en los Tatras, en Polonia, después de seguir un atajo que, según contaron, les había propuesto ChatGPT.{6}',
+        a: 'Contesta con el mismo aplomo cuando acierta que cuando se equivoca: este verano, dos excursionistas lituanos tuvieron que ser rescatados en helicóptero en los Tatras, en Polonia, después de seguir un atajo que, según contaron, les había propuesto ChatGPT.{6}',
       },
       {
         q: '«¿Y los niños?»',
-        a: 'Es una de las preocupaciones mejor documentadas. En Utah, una organización de familias ha difundido anuncios basados en consejos reales que dieron asistentes de IA a adultos que se hacían pasar por niños,{7} y el panel de la ONU ha encontrado muy poca evaluación independiente de las protecciones que anuncian las empresas.{1} Lo práctico es revisar juntos los controles parentales.',
+        a: 'Es una de las preocupaciones mejor documentadas: en Utah, una organización de familias ha difundido anuncios basados en consejos reales que dieron asistentes de IA a adultos que se hacían pasar por niños,{7} y el panel de la ONU ha encontrado muy poca evaluación independiente de las protecciones que anuncian las empresas.{1} Lo práctico es revisar juntos los controles parentales.',
       },
       {
         q: '«¿Y el trabajo?»',
-        a: 'Aquí conviene no exagerar. Hay casos concretos: Magnific, la antigua Freepik, ha planteado un ERE para alrededor del 30 % de su plantilla en España y lo vincula a su apuesta por la IA.{8} Lo honrado es decir que todavía no sabemos cuánto empleo cambiará ni a qué velocidad.',
+        a: 'Aquí conviene no exagerar: hay casos concretos, como el de Magnific, la antigua Freepik, que ha planteado un ERE para alrededor del 30 % de su plantilla en España y lo vincula a su apuesta por la IA,{8} pero lo honrado es decir que todavía no sabemos cuánto empleo cambiará ni a qué velocidad.',
       },
       {
         q: '«Las empresas ya lo prueban»',
@@ -136,15 +136,15 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
       {
         q: '«¿Y los gobiernos no hacen nada?»',
-        a: 'Algo se mueve. España tiene desde 2023 una agencia que supervisa la IA, la AESIA,{10} y en México un grupo de senadores ha presentado una iniciativa de Ley General de IA que obligaría a certificar los sistemas de alto riesgo antes de ponerlos en marcha.{11}',
+        a: 'Algo se mueve: España tiene desde 2023 una agencia que supervisa la IA, la AESIA,{10} y en México un grupo de senadores ha presentado una iniciativa de Ley General de IA que obligaría a certificar los sistemas de alto riesgo antes de ponerlos en marcha.{11}',
       },
       {
         q: '«Entonces, ¿quieres prohibir la IA?»',
-        a: 'No. Lo que pide iaS es frenar el desarrollo de la IA más avanzada hasta que se pueda demostrar que es segura, igual que no sale a la venta un medicamento ni despega un avión sin que alguien independiente lo haya comprobado, y que esa comprobación se haga también en español.',
+        a: 'No: lo que pide iaS es frenar el desarrollo de la IA más avanzada hasta que se pueda demostrar que es segura, igual que no sale a la venta un medicamento ni despega un avión sin que alguien independiente lo haya comprobado, y que esa comprobación se haga también en español.',
       },
       {
         q: '«No tiene arreglo»',
-        a: 'Sí lo tiene, y hay gente trabajando en ello. Desde febrero de 2026, iaS ha organizado 21 eventos sobre seguridad de la IA en español, en los que se han inscrito 1092 personas de 22 países.',
+        a: 'Sí lo tiene, y hay gente trabajando en ello: desde febrero de 2026, iaS ha organizado 21 eventos sobre seguridad de la IA en español, en los que se han inscrito 1092 personas de 22 países.',
       },
     ],
     palabrasTitulo: 'Palabras que ayudan',
@@ -172,11 +172,11 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'Si toca cambiar de tema:', resto: ' «Lo seguimos otro día, que hoy toca disfrutar juntos».' },
     ],
     whatsappTitulo: 'Al día siguiente, por WhatsApp',
-    whatsapp: '«Me gustó hablar ayer de la IA. Te dejo lo que te comenté. Si te apetece, iaS tiene charlas sobre seguridad de la IA en español: aisafety.es/seminario-bluedot-impact»',
+    whatsapp: '«Me gustó hablar ayer contigo de la IA y, si te apetece seguir, iaS tiene charlas en español sobre seguridad de la IA: aisafety.es/seminario-bluedot-impact»',
     fuentesTitulo: 'Fuentes',
     charla: {
       titulo: 'Para saber más, una charla del seminario',
-      texto: 'Guillem Bas, director de proyectos del AI Risk Explorer, explica en el Seminario BlueDot Impact cómo se vigilan los riesgos de la IA a partir de evidencia pública y qué sabemos realmente. Es la respuesta larga a «todo es marketing».',
+      texto: 'Guillem Bas, director de proyectos del AI Risk Explorer, explica en el Seminario BlueDot Impact cómo se vigilan los riesgos de la IA a partir de evidencia pública y qué sabemos realmente: es la respuesta larga a «todo es marketing».',
       enlace: '[Ver la charla y su material en el seminario](/seminario-bluedot-impact/monitorear-riesgos-ia-evidencia-publica-guillem-bas)',
       tituloVideo: 'Guillem Bas: monitorear los riesgos de la IA a través de evidencia pública (vídeo de YouTube)',
     },
@@ -185,11 +185,11 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     quien: [
       {
         titulo: 'Qué hacemos',
-        texto: 'iaS es el punto de encuentro en español sobre seguridad de la IA. Traducimos con revisión humana investigación de referencia y la publicamos en abierto en la [Biblioteca](/biblioteca-papers); cada semana explicamos lo que pasa en la IA en [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas); organizamos encuentros en línea y presenciales, y llevamos ese conocimiento a quienes deciden. [Más sobre lo que hacemos](/que-hacemos).',
+        texto: 'iaS es el punto de encuentro en español sobre seguridad de la IA: traducimos con revisión humana investigación de referencia y la publicamos en abierto en la [Biblioteca](/biblioteca-papers); cada semana explicamos lo que pasa en la IA en [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas); organizamos encuentros en línea y presenciales, y llevamos ese conocimiento a quienes deciden. [Más sobre lo que hacemos](/que-hacemos).',
       },
       {
         titulo: 'Con quién trabajamos',
-        texto: 'Con el patrocinio de BlueDot Impact, iaS sostiene los únicos seminarios de BlueDot Impact en habla hispana: [Seminario BlueDot Impact](/seminario-bluedot-impact). En ellos han dado charlas personas con trayectoria en OpenAI, MIRI, Future of Life Institute, Center for AI Safety o Apart Research, y trabajamos estrechamente con [la red](/red) de México, Colombia, Perú, Chile y Buenos Aires.',
+        texto: 'Con el patrocinio de BlueDot Impact, iaS sostiene [los únicos seminarios de BlueDot Impact en habla hispana](/seminario-bluedot-impact), en los que han dado charlas personas con trayectoria en OpenAI, MIRI, Future of Life Institute, Center for AI Safety o Apart Research, y trabajamos estrechamente con [la red](/red) de México, Colombia, Perú, Chile y Buenos Aires.',
       },
       {
         titulo: 'Por qué importa',
@@ -324,7 +324,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'If it’s time to change the subject:', resto: ' “Let’s pick this up another day, today is for enjoying being together.”' },
     ],
     whatsappTitulo: 'The next day, on WhatsApp',
-    whatsapp: '“I enjoyed talking about AI yesterday. Here’s what I mentioned. If you’re curious, iaS has talks on AI safety in Spanish: aisafety.es/en/seminario-bluedot-impact”',
+    whatsapp: '“I enjoyed talking about AI with you yesterday, and if you’d like to keep going, iaS has talks on AI safety in Spanish: aisafety.es/en/seminario-bluedot-impact”',
     fuentesTitulo: 'Sources',
     charla: {
       titulo: 'Want to go further? A talk from our seminar',
