@@ -29,8 +29,7 @@ export interface GuiaFiestasContent {
   respuestasTitulo: string;
   respuestas: { q: string; a: string }[];
   palabrasTitulo: string;
-  palabrasCabecera: [string, string];
-  palabras: [string, string][];
+  palabras: string;
   tuerceTitulo: string;
   tuerce: Destacado[];
   whatsappTitulo: string;
@@ -75,7 +74,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       'Este año la inteligencia artificial se ha sentado a la mesa aunque nadie la haya invitado: tu sobrina hace con ella los deberes, tu padre te reenvía audios que no sabe si son de verdad y en el trabajo de tu prima ya no se habla de otra cosa. Según un panel científico de la ONU, el 72 % de los niños europeos de 9 a 16 años ya ha usado IA generativa.{1}',
       'Esta guía no es para ganar ninguna discusión, sino para que, cuando alguien saque el tema, puedas explicar con calma por qué importa que alguien compruebe estos sistemas antes de que lleguen a casa, también en nuestro idioma.',
     ],
-    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 6 páginas, con una tarjeta para recortar' },
+    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 5 páginas, con una tarjeta para recortar' },
     antesTitulo: 'Antes de la cena',
     antes: [
       { fuerte: 'Elige a una sola persona', resto: ', la que más usa la IA o la que más pregunta: con toda la mesa a la vez no se llega a ninguna parte.' },
@@ -150,23 +149,9 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         a: 'Sí lo tiene, y hay gente trabajando en ello: desde febrero de 2026, iaS ha organizado 21 eventos sobre seguridad de la IA en español, en los que se han inscrito 1092 personas de 22 países.',
       },
     ],
-    palabrasTitulo: 'Palabras que ayudan',
-    palabrasCabecera: ['En lugar de…', 'Prueba con…'],
-    palabras: [
-      ['alineamiento', 'que haga lo que de verdad le pedimos'],
-      ['guardrails, salvaguardas', 'límites que le impiden hacer ciertas cosas'],
-      ['alucinación', 'cuando se inventa algo y lo dice con total seguridad'],
-      ['jailbreak', 'trucos para que se salte sus propios límites'],
-      ['agente de IA', 'una IA que no solo contesta, sino que actúa por su cuenta: escribe correos, compra o toca archivos'],
-      ['deepfake', 'un vídeo o un audio falso que parece real'],
-      ['LLM, modelo de lenguaje', 'el programa que hay detrás de ChatGPT, Gemini o Claude'],
-      ['pesos abiertos', 'un modelo que cualquiera puede descargar y modificar'],
-      ['IAG, AGI', 'una IA más capaz que las personas en casi todo'],
-      ['superinteligencia', 'una IA que supera con mucho a las personas en casi todo'],
-      ['riesgo existencial', 'daños graves que no se pueden deshacer'],
-      ['red teaming', 'ponerla a prueba a propósito para buscarle fallos'],
-      ['prohibir la IA', 'comprobarla antes de lanzarla'],
-    ],
+    palabrasTitulo: 'Cómo decirlo sin tecnicismos',
+    palabras:
+      'Si se te escapa una palabra técnica, explícala sobre la marcha: una alucinación es cuando la IA se inventa algo y lo dice con total seguridad; un deepfake, un vídeo o un audio falso que parece real; un agente, una IA que no solo contesta, sino que actúa por su cuenta, y la IAG, una IA más capaz que las personas en casi todo. Y si alguien habla de prohibir la IA, habla tú de comprobarla antes de lanzarla.',
     tuerceTitulo: 'Si la conversación se tuerce',
     tuerce: [
       { fuerte: 'Si se vuelve política:', resto: ' «Esto no va de izquierdas ni de derechas, va de que alguien lo compruebe antes».' },
@@ -227,7 +212,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       'This year artificial intelligence has joined the family table even though nobody invited it: your niece does her homework with it, your father forwards you voice notes he is not sure are real, and at your cousin’s job people talk about little else. According to a UN scientific panel, 72% of European children aged 9 to 16 have already used generative AI.{1}',
       'This guide is not about winning an argument. It is about being able to explain calmly, when someone brings it up, why it matters that someone checks these systems before they reach our homes, in our own language too.',
     ],
-    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '6-page PDF, with a cut-out card' },
+    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '5-page PDF, with a cut-out card' },
     antesTitulo: 'Before dinner',
     antes: [
       { fuerte: 'Pick one person', resto: ', whoever uses AI the most or asks the most questions: talking to the whole table at once gets nowhere.' },
@@ -302,23 +287,9 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         a: 'It isn’t, and people are working on it. Since February 2026, iaS has organized 21 events on AI safety in Spanish, with 1,092 people from 22 countries signing up.',
       },
     ],
-    palabrasTitulo: 'Words that help',
-    palabrasCabecera: ['Instead of…', 'Try…'],
-    palabras: [
-      ['alignment', 'making it do what we actually ask'],
-      ['guardrails, safeguards', 'limits that stop it from doing certain things'],
-      ['hallucination', 'when it makes something up and says it with total confidence'],
-      ['jailbreak', 'tricks to get it to break its own limits'],
-      ['AI agent', 'an AI that doesn’t just answer but acts on its own: sends emails, buys things or touches files'],
-      ['deepfake', 'a fake video or audio clip that looks real'],
-      ['LLM, language model', 'the program behind ChatGPT, Gemini or Claude'],
-      ['open weights', 'a model anyone can download and modify'],
-      ['AGI', 'an AI more capable than people at almost everything'],
-      ['superintelligence', 'an AI that far surpasses people at almost everything'],
-      ['existential risk', 'serious harm that cannot be undone'],
-      ['red teaming', 'testing it on purpose to find its flaws'],
-      ['banning AI', 'checking it before it is released'],
-    ],
+    palabrasTitulo: 'How to say it without jargon',
+    palabras:
+      'If a technical word slips out, explain it as you go: a hallucination is when the AI makes something up and says it with total confidence; a deepfake is a fake video or audio clip that looks real; an agent is an AI that doesn’t just answer but acts on its own; and AGI is an AI more capable than people at almost everything. And if someone talks about banning AI, talk about checking it before it is released.',
     tuerceTitulo: 'If the conversation goes sideways',
     tuerce: [
       { fuerte: 'If it turns political:', resto: ' “This isn’t about left or right, it’s about someone checking it first.”' },
