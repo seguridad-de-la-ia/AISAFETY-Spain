@@ -123,7 +123,12 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
           }
           var url;
           try { url = new URL(href, location.href); } catch (e) { return; }
-          if (url.hostname === location.hostname || !/^https?:$/.test(url.protocol)) return;
+          if (!/^https?:$/.test(url.protocol)) return;
+          if (url.hostname === location.hostname) {
+            // Enlaces propios: solo se miden los PDF (página y nombre del archivo)
+            if (/\.pdf$/i.test(url.pathname)) track('descarga-pdf', { pagina: pagina(), archivo: url.pathname.split('/').pop() });
+            return;
+          }
           for (var i = 0; i < reglas.length; i++) {
             if (reglas[i].test.test(url.hostname + url.pathname)) {
               track(reglas[i].evento, { pagina: pagina(), destino: url.hostname + url.pathname });
