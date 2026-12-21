@@ -189,7 +189,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'Si toca cambiar de tema:', resto: ' déjalo para otro día, que hoy toca disfrutar juntos.' },
     ],
     whatsappTitulo: 'Al día siguiente, por WhatsApp',
-    whatsapp: 'Me gustó hablar ayer contigo de la IA y, si te apetece seguir, iaS tiene charlas en español sobre seguridad de la IA: aisafety.es/seminario-bluedot-impact',
+    whatsapp: 'Me gustó hablar ayer contigo de la IA y, si te apetece seguir, iaS tiene charlas en español sobre seguridad de la IA (aisafety.es/seminario-bluedot-impact) y un Discord para seguir la conversación: discord.gg/gm6v9Cwa58',
     fuentesTitulo: 'Fuentes, explicadas en Semana iaS',
     charla: {
       titulo: 'Para saber más, una charla del seminario',
@@ -353,7 +353,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'If it’s time to change the subject:', resto: ' leave it for another day, today is for enjoying being together.' },
     ],
     whatsappTitulo: 'The next day, on WhatsApp',
-    whatsapp: 'I enjoyed talking about AI with you yesterday, and if you’d like to keep going, iaS has talks on AI safety in Spanish: aisafety.es/en/seminario-bluedot-impact',
+    whatsapp: 'I enjoyed talking about AI with you yesterday, and if you’d like to keep going, iaS has talks on AI safety in Spanish (aisafety.es/en/seminario-bluedot-impact) and a Discord to keep the conversation going: discord.gg/gm6v9Cwa58',
     fuentesTitulo: 'Sources, explained in Semana iaS (in Spanish)',
     charla: {
       titulo: 'Want to go further? A talk from our seminar',
