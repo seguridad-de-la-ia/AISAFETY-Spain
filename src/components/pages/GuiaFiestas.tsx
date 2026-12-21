@@ -240,7 +240,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
                   className={`w-[78%] shrink-0 snap-start rounded-anthro p-5 sm:w-[45%] md:w-auto ${ultima ? 'bg-terciarios-green !text-black md:col-span-2 lg:col-span-3' : 'border border-secundarios-gray bg-white text-secundarios-dark dark:border-white/10 dark:bg-white/5 dark:text-secundarios-light'}`}
                 >
                   <p className={`!m-0 !mb-2 !font-sans !text-base !leading-snug ${ultima ? '!text-black' : ''}`}>
-                    {c.palabrasCabecera[0].replace('…', '')} {lang === 'es' ? `«${antes}»` : `“${antes}”`}
+                    {c.palabrasCabecera[0].replace('…', '')} <strong>{antes}</strong>
                   </p>
                   <p className={`!m-0 !font-sans !text-lg !font-extrabold !leading-snug ${ultima ? '!text-black' : ''}`}>{ahora}</p>
                 </li>
