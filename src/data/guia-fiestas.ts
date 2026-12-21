@@ -2,7 +2,7 @@
 // Página temporal: se retira sola a las 00:00 del 7 de enero de 2027 (hora peninsular). La web es estática, así que
 // se decide en dos sitios: al compilar (después de esa hora la ruta redirige a la portada) y en el navegador
 // (la página manda a la portada y el enlace del menú desaparece aunque no se haya vuelto a publicar la web).
-// Los datos salen de las fuentes originales, comprobadas el 21-12-2026; las notas {n} remiten a `fuentes`.
+// Los datos salen de las fuentes originales; las notas {n} remiten a `fuentes`.
 export const FIN_GUIA_FIESTAS = '2027-01-07T00:00:00+01:00';
 export const guiaFiestasVigente = (ahora: number = Date.now()) => ahora < Date.parse(FIN_GUIA_FIESTAS);
 
@@ -43,18 +43,21 @@ export interface GuiaFiestasContent {
   fuentes: { texto: string; url: string }[];
 }
 
+// Cada dato se enlaza al artículo nuestro que lo cuenta (y que cita el original): no se saca a nadie a webs ajenas.
+// Comprobado el 21-12-2026 que cada artículo recoge el dato (el del ISD da la
+// brecha media, 16 puntos, y no el 71 % y el 55 % de los que sale).
 const fuentesComunes = {
-  onu: 'https://thenextweb.com/news/un-panel-10-ai-risks-children-rights',
-  isd: 'https://www.isdglobal.org/wp-content/uploads/2026/09/Chatbots-and-the-Ballot-Box-US-elections.pdf',
-  aisi: 'https://www.aisi.gov.uk/work/incident-report-unsanctioned-agent-behaviour-during-cyber-testing',
-  fox: 'https://www.foxnews.com/video/6408736560112',
-  concordia: 'https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/',
-  ocde: 'https://oecd.ai/en/incidents/2026-07-10-3d62',
-  deseret: 'https://www.deseret.com/business/2026/12/14/ai-teenager-chatbot-conversations-bad-advice-concerns-family-policy-regulation',
-  xataka: 'https://www.xataka.com/empresas-y-economia/freepik-se-convirtio-magnific-para-abrazar-ia-ahora-plantea-ere-para-casi-tercio-sus-empleados-espana',
-  osmani: 'https://osmaniredondo.substack.com/p/quien-comprueba-que-un-modelo-ha',
-  aesia: 'https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911',
-  mexico: 'https://dplnews.com/senado-mexicano-propone-ley-general-de-inteligencia-artificial/',
+  onu: 'https://seguridaddelaia.substack.com/p/semana-ias-quien-o-que-evalua-la?utm_source=guia-fiestas',
+  isd: 'https://seguridaddelaia.substack.com/p/semana-ias-el-manual-que-venia-en?utm_source=guia-fiestas',
+  aisi: 'https://seguridaddelaia.substack.com/p/semana-ias-quien-avisa-cuando-el?utm_source=guia-fiestas',
+  toner: 'https://seguridaddelaia.substack.com/p/semana-ias-la-ia-no-tiene-boton-rojo?utm_source=guia-fiestas',
+  concordia: 'https://seguridaddelaia.substack.com/p/semana-ias-la-ia-no-tiene-boton-rojo?utm_source=guia-fiestas',
+  tatras: 'https://seguridaddelaia.substack.com/p/semana-ias-y-la-maquina-que-nunca?utm_source=guia-fiestas',
+  utah: 'https://seguridaddelaia.substack.com/p/semana-ias-quien-o-que-evalua-la?utm_source=guia-fiestas',
+  magnific: 'https://osmaniredondo.substack.com/p/semana-ia-safety-por-que-para-usar?utm_source=guia-fiestas',
+  osmani: 'https://osmaniredondo.substack.com/p/quien-comprueba-que-un-modelo-ha?utm_source=guia-fiestas',
+  aesia: 'https://osmaniredondo.substack.com/p/quien-comprueba-que-un-modelo-ha?utm_source=guia-fiestas',
+  mexico: 'https://seguridaddelaia.substack.com/p/semana-ias-quien-o-que-evalua-la?utm_source=guia-fiestas',
 };
 
 export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
@@ -173,7 +176,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     ],
     whatsappTitulo: 'Al día siguiente, por WhatsApp',
     whatsapp: '«Me gustó hablar ayer contigo de la IA y, si te apetece seguir, iaS tiene charlas en español sobre seguridad de la IA: aisafety.es/seminario-bluedot-impact»',
-    fuentesTitulo: 'Fuentes',
+    fuentesTitulo: 'Fuentes, explicadas en Semana iaS',
     charla: {
       titulo: 'Para saber más, una charla del seminario',
       texto: 'Guillem Bas, director de proyectos del AI Risk Explorer, explica en el Seminario BlueDot Impact cómo se vigilan los riesgos de la IA a partir de evidencia pública y qué sabemos realmente: es la respuesta larga a «todo es marketing».',
@@ -197,17 +200,17 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
     ],
     fuentes: [
-      { texto: 'Panel Científico Internacional Independiente de la ONU sobre IA, informe sobre menores, según The Next Web (14-12-2026)', url: fuentesComunes.onu },
+      { texto: 'Panel Científico Internacional Independiente de la ONU sobre IA, informe sobre menores (diciembre de 2026)', url: fuentesComunes.onu },
       { texto: 'Institute for Strategic Dialogue, «Chatbots and the Ballot Box» (3-9-2026)', url: fuentesComunes.isd },
       { texto: 'AI Security Institute del Reino Unido, informe del incidente (4-8-2026)', url: fuentesComunes.aisi },
-      { texto: 'Fox News Sunday, entrevista con Helen Toner (22-11-2026)', url: fuentesComunes.fox },
+      { texto: 'Helen Toner, Universidad de Georgetown, entrevista del 22-11-2026', url: fuentesComunes.toner },
       { texto: 'Concordia AI, evaluación de riesgos sistémicos de DeepSeek V4 Pro (noviembre de 2026)', url: fuentesComunes.concordia },
-      { texto: 'Monitor de incidentes de IA de la OCDE (julio de 2026)', url: fuentesComunes.ocde },
-      { texto: 'Deseret News (14-12-2026)', url: fuentesComunes.deseret },
-      { texto: 'Xataka (junio de 2026)', url: fuentesComunes.xataka },
+      { texto: 'Monitor de incidentes de IA de la OCDE (julio de 2026)', url: fuentesComunes.tatras },
+      { texto: 'Child First Policy Center (Utah), campaña sobre los consejos de los chatbots a menores (diciembre de 2026)', url: fuentesComunes.utah },
+      { texto: 'ERE de Magnific, la antigua Freepik (junio de 2026)', url: fuentesComunes.magnific },
       { texto: 'Osmani Redondo, «Hacienda contrasta tu renta. ¿Quién contrasta lo que declaran las empresas de IA?»', url: fuentesComunes.osmani },
       { texto: 'Real Decreto 729/2023, Estatuto de la Agencia Española de Supervisión de la Inteligencia Artificial', url: fuentesComunes.aesia },
-      { texto: 'DPL News (14-12-2026)', url: fuentesComunes.mexico },
+      { texto: 'Senado de México, iniciativa de Ley General de Inteligencia Artificial (diciembre de 2026)', url: fuentesComunes.mexico },
     ],
   },
   en: {
@@ -325,7 +328,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     ],
     whatsappTitulo: 'The next day, on WhatsApp',
     whatsapp: '“I enjoyed talking about AI with you yesterday, and if you’d like to keep going, iaS has talks on AI safety in Spanish: aisafety.es/en/seminario-bluedot-impact”',
-    fuentesTitulo: 'Sources',
+    fuentesTitulo: 'Sources, explained in Semana iaS (in Spanish)',
     charla: {
       titulo: 'Want to go further? A talk from our seminar',
       texto: 'Guillem Bas, Head of Projects at the AI Risk Explorer, explains at the BlueDot Impact Seminar how AI risks are monitored through public evidence and what we really know. It is the long answer to “it’s all marketing”. The talk is in Spanish.',
@@ -349,17 +352,17 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
     ],
     fuentes: [
-      { texto: 'UN Independent International Scientific Panel on AI, brief on children, as reported by The Next Web (14 Dec 2026)', url: fuentesComunes.onu },
+      { texto: 'UN Independent International Scientific Panel on AI, brief on children (December 2026)', url: fuentesComunes.onu },
       { texto: 'Institute for Strategic Dialogue, “Chatbots and the Ballot Box” (3 Sep 2026)', url: fuentesComunes.isd },
       { texto: 'UK AI Security Institute, incident report (4 Aug 2026)', url: fuentesComunes.aisi },
-      { texto: 'Fox News Sunday, interview with Helen Toner (22 Nov 2026)', url: fuentesComunes.fox },
+      { texto: 'Helen Toner, Georgetown University, interview of 22 Nov 2026', url: fuentesComunes.toner },
       { texto: 'Concordia AI, systemic risk assessment of DeepSeek V4 Pro (November 2026)', url: fuentesComunes.concordia },
-      { texto: 'OECD AI Incidents Monitor (July 2026)', url: fuentesComunes.ocde },
-      { texto: 'Deseret News (14 Dec 2026)', url: fuentesComunes.deseret },
-      { texto: 'Xataka, in Spanish (June 2026)', url: fuentesComunes.xataka },
-      { texto: 'Osmani Redondo, “Hacienda contrasta tu renta. ¿Quién contrasta lo que declaran las empresas de IA?”, in Spanish', url: fuentesComunes.osmani },
-      { texto: 'Royal Decree 729/2023, statute of the Spanish Agency for the Supervision of Artificial Intelligence, in Spanish', url: fuentesComunes.aesia },
-      { texto: 'DPL News, in Spanish (14 Dec 2026)', url: fuentesComunes.mexico },
+      { texto: 'OECD AI Incidents Monitor (July 2026)', url: fuentesComunes.tatras },
+      { texto: 'Child First Policy Center (Utah), campaign on chatbot advice to children (December 2026)', url: fuentesComunes.utah },
+      { texto: 'Layoffs at Magnific, formerly Freepik (June 2026)', url: fuentesComunes.magnific },
+      { texto: 'Osmani Redondo, “Hacienda contrasta tu renta. ¿Quién contrasta lo que declaran las empresas de IA?”', url: fuentesComunes.osmani },
+      { texto: 'Royal Decree 729/2023, statute of the Spanish Agency for the Supervision of Artificial Intelligence', url: fuentesComunes.aesia },
+      { texto: 'Mexican Senate, bill for a General AI Law (December 2026)', url: fuentesComunes.mexico },
     ],
   },
 };

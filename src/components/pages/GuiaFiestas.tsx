@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Download } from 'lucide-react';
+import { ChevronDown, Download } from 'lucide-react';
 import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import { ConEnlaces, tituloSeccion, textoBase } from '@components/pages/Voluntariado';
@@ -22,6 +22,7 @@ const ConNotas: React.FC<{ texto: string; lang: Language }> = ({ texto, lang }) 
         <sup key={i} className="font-sans text-xs font-bold">
           <a
             href={`#fuente-${m[1]}`}
+            onClick={() => abrirFuente(m[1])}
             className="px-0.5 text-principal-texto no-underline hover:underline"
             aria-label={`${lang === 'es' ? 'Fuente' : 'Source'} ${m[1]}`}
           >
@@ -32,6 +33,25 @@ const ConNotas: React.FC<{ texto: string; lang: Language }> = ({ texto, lang }) 
     })}
   </>
 );
+
+// Desplegable nativo: funciona con teclado y sin JavaScript, y la página no se hace eterna
+const Plegable: React.FC<{ titulo: React.ReactNode; children: React.ReactNode }> = ({ titulo, children }) => (
+  <details className="group border-b border-secundarios-dark/20 dark:border-white/20">
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded py-4 [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2">
+      {titulo}
+      <ChevronDown size={24} aria-hidden="true" className="shrink-0 text-principal-texto transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+    </summary>
+    <div className="pb-6">{children}</div>
+  </details>
+);
+const listaPlegable = 'border-t border-secundarios-dark/20 dark:border-white/20';
+const tituloPlegable = '!text-xl md:!text-2xl !leading-snug !m-0 text-secundarios-dark dark:text-secundarios-light';
+
+// Las fuentes están plegadas: al pulsar una nota se abren antes de que el navegador salte a ella
+const abrirFuente = (n: string) => {
+  const plegable = document.getElementById(`fuente-${n}`)?.closest('details');
+  if (plegable) plegable.open = true;
+};
 
 const BotonPdf: React.FC<{ href: string; texto: string; detalle: string }> = ({ href, texto, detalle }) => (
   <div className="flex flex-col items-start gap-2">
@@ -131,21 +151,23 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
         </section>
 
         {/* Respuestas */}
-        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24">
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
           <h2 className={`${tituloSeccion} mb-10`}>{c.respuestasTitulo}</h2>
-          <div className="space-y-8">
+          <div className={listaPlegable}>
             {c.respuestas.map((r) => (
-              <div key={r.q}>
-                <h3 className="inline-block rounded-md bg-cuartos-yellow px-3 pt-1.5 pb-1 !text-lg md:!text-xl !leading-snug !text-black mb-3">{r.q}</h3>
+              <Plegable
+                key={r.q}
+                titulo={<h3 className="rounded-md bg-cuartos-yellow px-3 pt-1.5 pb-1 !text-lg md:!text-xl !leading-snug !text-black !m-0">{r.q}</h3>}
+              >
                 <p className={textoBase}><ConNotas texto={r.a} lang={lang} /></p>
-              </div>
+              </Plegable>
             ))}
           </div>
         </section>
 
         {/* Una charla del seminario: rompe la página de solo texto y lleva visitas a la ficha de la charla.
             El vídeo no se descarga hasta pulsar (EmbedAlPulsar), como en el resto de la web */}
-        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24">
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
           <h2 className={`${tituloSeccion} mb-6`}>{c.charla.titulo}</h2>
           <p className={`${textoBase} mb-8`}>{c.charla.texto}</p>
           <EmbedAlPulsar
@@ -162,29 +184,8 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
           </p>
         </section>
 
-        {/* Palabras */}
-        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24">
-          <h2 className={`${tituloSeccion} mb-8`}>{c.palabrasTitulo}</h2>
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="bg-principal text-white">
-                <th scope="col" className="px-4 py-3 font-sans text-lg font-extrabold">{c.palabrasCabecera[0]}</th>
-                <th scope="col" className="px-4 py-3 font-sans text-lg font-extrabold">{c.palabrasCabecera[1]}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {c.palabras.map(([antes, ahora]) => (
-                <tr key={antes} className="border-b border-secundarios-gray dark:border-white/15">
-                  <td className={`${textoBase} px-4 py-3 align-top`}>{antes}</td>
-                  <td className={`${textoBase} px-4 py-3 align-top`}>{ahora}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-
         {/* Si se tuerce y WhatsApp */}
-        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24">
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
           <h2 className={`${tituloSeccion} mb-8`}>{c.tuerceTitulo}</h2>
           <ul className="list-disc pl-6 space-y-3">
             {c.tuerce.map((t) => (
@@ -195,53 +196,68 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
             ))}
           </ul>
 
-          <h2 className={`${tituloSeccion} mt-16 md:mt-24 mb-8`}>{c.whatsappTitulo}</h2>
+          <h2 className={`${tituloSeccion} mt-14 md:mt-20 mb-8`}>{c.whatsappTitulo}</h2>
           <blockquote className="rounded-anthro bg-white dark:bg-white/5 border border-secundarios-gray dark:border-white/10 p-6 md:p-8 font-serif text-lg italic leading-relaxed text-secundarios-dark dark:text-secundarios-light">
             {c.whatsapp}
           </blockquote>
 
-          <div className="mt-12">
-            <BotonPdf href={c.pdf.href} texto={c.pdf.texto} detalle={c.pdf.detalle} />
-          </div>
         </section>
 
         {/* Quién está detrás: qué hace iaS, con quién trabaja (BlueDot como patrocinador, igual que en la portada) y por qué importa */}
-        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24">
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
           <h2 className={`${tituloSeccion} mb-8`}>{c.quienTitulo}</h2>
-          <a href="https://bluedot.org/" target="_blank" rel="noopener noreferrer" className="inline-flex flex-col items-start gap-1 mb-8 text-secundarios-dark dark:text-secundarios-light no-underline hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal rounded">
+          <a href={lang === 'es' ? '/seminario-bluedot-impact' : '/en/seminario-bluedot-impact'} className="inline-flex flex-col items-start gap-1 mb-8 text-secundarios-dark dark:text-secundarios-light no-underline hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal rounded">
             <span className="text-xs font-bold uppercase tracking-[0.12em] opacity-70">{c.patrocinio}</span>
             <img src={src(logoBlueDot)} alt="BlueDot Impact" width={261} height={101} loading="lazy" className="w-[260px] h-auto -my-[31px] -ml-[14px] dark:hidden" />
             <img src={src(logoBlueDotWhite)} alt="BlueDot Impact" width={261} height={101} loading="lazy" className="w-[260px] h-auto -my-[31px] -ml-[14px] hidden dark:block" />
           </a>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className={listaPlegable}>
             {c.quien.map((q) => (
-              <div key={q.titulo} className="rounded-anthro bg-white dark:bg-white/5 border border-secundarios-gray dark:border-white/10 p-6">
-                <h3 className="!text-xl !leading-tight !text-principal-texto mb-3">{q.titulo}</h3>
-                <p className="font-serif text-base leading-relaxed text-secundarios-dark dark:text-secundarios-light">
-                  <ConEnlaces texto={q.texto} lang={lang} />
-                </p>
-              </div>
+              <Plegable key={q.titulo} titulo={<h3 className={tituloPlegable}>{q.titulo}</h3>}>
+                <p className={textoBase}><ConEnlaces texto={q.texto} lang={lang} /></p>
+              </Plegable>
             ))}
           </div>
         </section>
 
-        {/* Fuentes */}
-        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 py-16 md:py-24">
-          <h2 className="!text-2xl md:!text-3xl !leading-tight text-secundarios-dark dark:text-secundarios-light mb-6">{c.fuentesTitulo}</h2>
-          <ol className="list-decimal pl-6 space-y-2">
-            {c.fuentes.map((f, i) => (
-              <li key={f.url + i} id={`fuente-${i + 1}`} className="scroll-mt-32 font-serif text-base leading-relaxed text-secundarios-dark dark:text-secundarios-light">
-                <a
-                  href={f.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-principal/60 underline-offset-2 hover:text-principal-texto hover:decoration-principal transition-colors"
-                >
-                  {f.texto}
-                </a>
-              </li>
-            ))}
-          </ol>
+        {/* Material de consulta, plegado: glosario y fuentes */}
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 py-14 md:py-20">
+          <div className={listaPlegable}>
+            <Plegable titulo={<h2 className={tituloPlegable}>{c.palabrasTitulo}</h2>}>
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="bg-principal text-white">
+                    <th scope="col" className="px-4 py-3 font-sans text-lg font-extrabold">{c.palabrasCabecera[0]}</th>
+                    <th scope="col" className="px-4 py-3 font-sans text-lg font-extrabold">{c.palabrasCabecera[1]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.palabras.map(([antes, ahora]) => (
+                    <tr key={antes} className="border-b border-secundarios-gray dark:border-white/15">
+                      <td className={`${textoBase} px-4 py-3 align-top`}>{antes}</td>
+                      <td className={`${textoBase} px-4 py-3 align-top`}>{ahora}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Plegable>
+            <Plegable titulo={<h2 className={tituloPlegable}>{c.fuentesTitulo}</h2>}>
+              <ol className="list-decimal pl-6 space-y-2">
+                {c.fuentes.map((f, i) => (
+                  <li key={f.url + i} id={`fuente-${i + 1}`} className="scroll-mt-32 font-serif text-base leading-relaxed text-secundarios-dark dark:text-secundarios-light">
+                    <a
+                      href={f.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-principal/60 underline-offset-2 hover:text-principal-texto hover:decoration-principal transition-colors"
+                    >
+                      {f.texto}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </Plegable>
+          </div>
         </section>
       </main>
 
