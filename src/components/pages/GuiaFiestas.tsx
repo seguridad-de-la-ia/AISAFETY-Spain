@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
-import { ChevronDown, Download, Snowflake } from 'lucide-react';
+import { ChevronDown, Download, Share2, Snowflake } from 'lucide-react';
 import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import { ConEnlaces, tituloSeccion, textoBase } from '@components/pages/Voluntariado';
 import EmbedAlPulsar from '@components/EmbedAlPulsar';
 import { guiaFiestasContent, guiaFiestasVigente } from '@data/guia-fiestas';
+import { discordInviteUrl } from '@data/delegaciones';
 import logoBlueDot from '@assets/logos__bluedot_impact.svg';
 import logoBlueDotWhite from '@assets/logos__bluedot_impact_white.svg';
 
@@ -249,7 +250,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
           </ul>
         </section>
 
-        {/* Si se tuerce y WhatsApp */}
+        {/* Si se tuerce */}
         <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
           <h2 className={`${tituloSeccion} mb-8`}>{c.tuerceTitulo}</h2>
           <ul className="list-disc pl-6 space-y-3">
@@ -260,21 +261,24 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
               </li>
             ))}
           </ul>
+        </section>
 
-          <h2 className={`${tituloSeccion} mt-14 md:mt-20 mb-8`}>{c.whatsappTitulo}</h2>
-          <blockquote className="rounded-anthro bg-white dark:bg-white/5 border border-secundarios-gray dark:border-white/10 p-6 md:p-8 font-serif text-lg italic leading-relaxed text-secundarios-dark dark:text-secundarios-light">
-            {/* El texto se copia tal cual en WhatsApp; aquí además los enlaces se pueden pulsar */}
-            {c.whatsapp.split(/((?:aisafety\.es|discord\.gg)\/[^\s)]+)/).map((parte, i) =>
-              i % 2 === 1 ? (
-                <a key={i} href={`https://${parte}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-1 hover:decoration-2">
-                  {parte}
-                </a>
-              ) : (
-                parte
-              ),
-            )}
-          </blockquote>
-
+        {/* Discord y compartir la guía */}
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
+          <div className="grid overflow-hidden rounded-anthro border border-secundarios-gray bg-white dark:border-white/10 dark:bg-white/5 md:grid-cols-2">
+            <img src={foto('encuentro')} alt={c.discord.alt} width={960} height={720} loading="lazy" className="aspect-[16/10] h-full w-full object-cover md:aspect-auto" />
+            <div className="flex flex-col items-start gap-5 p-6 md:p-8 lg:p-10">
+              <h2 className="!m-0 !text-3xl !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light">{c.discord.titulo}</h2>
+              <p className={`${textoBase} !m-0`}>{c.discord.texto}</p>
+              <a href={discordInviteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-principal px-6 py-3 text-center font-sans text-[1.1875rem] font-bold text-white no-underline shadow-md transition hover:-translate-y-0.5 hover:bg-principal/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2">
+                {c.discord.boton}
+              </a>
+              <a href={`https://wa.me/?text=${encodeURIComponent(c.discord.mensaje)}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center gap-2 rounded font-sans text-base font-bold text-principal-texto underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal">
+                <Share2 size={18} aria-hidden="true" />
+                {c.discord.compartir}
+              </a>
+            </div>
+          </div>
         </section>
 
         {/* Quién está detrás: qué hace iaS, con quién trabaja (BlueDot como patrocinador, igual que en la portada) y por qué importa */}

@@ -66,7 +66,7 @@ th{font-family:Overpass;font-weight:800;text-align:left;background:#ff4500;color
 td{padding:1.8mm 3mm;border-bottom:.3mm solid #e3e5e5}
 td:first-child{color:#555;width:27%}
 .tuerce li{margin:0 0 2mm 5mm}
-.wa{background:#e3e5e5;border-radius:3mm;padding:5mm 7mm;font-style:italic;margin-bottom:10mm}
+.wa{background:#e3e5e5;border-radius:3mm;padding:5mm 7mm;margin-bottom:10mm}
 .tarjeta{border:1mm dashed #ff4500;border-radius:4mm;padding:9mm 10mm}
 .tarjeta h2{font-size:21pt}
 .tarjeta ol{margin-left:6mm;font-size:13pt}
@@ -113,7 +113,7 @@ const documento = (lang) => {
   const pie = (n) => `<div class="pie"><span>${c.titulo} &ndash; iaS</span><span>${n}</span></div>`;
   const utm = lang === 'es' ? 'guia-fiestas' : 'guia-fiestas-en';
   const ultima = c.respuestas.length - 1;
-  const wa = c.whatsapp.replace(/aisafety\.es\/[\w/-]+/, (u) => `<a href="https://www.${u}">${u}</a>`);
+  const invitacion = 'discord.gg/gm6v9Cwa58';
 
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>${c.titulo} – iaS</title>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800;900&family=Alegreya:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@ ${c.pasos
 <section class="pag">${resp(c.respuestas[ultima])}<h2 style="margin-top:8mm">${c.palabrasTitulo}</h2>
 <table><thead><tr>${c.palabrasCabecera.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${c.palabras.map((f) => `<tr>${f.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
 <h2>${c.tuerceTitulo}</h2><ul class="tuerce">${destacados(c.tuerce)}</ul>${pie(4)}</section>
-<section class="pag"><h2>${c.whatsappTitulo}</h2><div class="wa">${wa}</div>
+<section class="pag"><h2>${c.discord.titulo}</h2><div class="wa">${c.discord.texto} <b><a href="https://${invitacion}">${invitacion}</a></b></div>
 <div class="tarjeta"><h2>${t.tarjeta}</h2><ol>${lista(t.puntos)}</ol><div class="fila"><img src="${imagen(`scripts/guia-pdf/qr-${lang}.svg`)}" alt="${t.qr}"><div class="ov">${t.boletin}<br><a href="https://seguridaddelaia.substack.com/?utm_source=${utm}">seguridaddelaia.substack.com</a></div></div></div>${pie(5)}</section>
 <section class="pag"><h2>${c.quienTitulo}</h2><a class="patro" href="${abrir('/seminario-bluedot-impact')}"><span>${c.patrocinio}</span><img src="${imagen('src/assets/logos__bluedot_impact.svg')}" alt="BlueDot Impact"></a>
 <div class="quien">${c.quien.map((q) => `<div><h3>${q.titulo}</h3><p>${txt(q.texto)}</p></div>`).join('')}</div>

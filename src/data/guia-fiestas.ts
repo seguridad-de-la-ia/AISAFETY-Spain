@@ -35,8 +35,7 @@ export interface GuiaFiestasContent {
   palabras: [string, string][];
   tuerceTitulo: string;
   tuerce: Destacado[];
-  whatsappTitulo: string;
-  whatsapp: string;
+  discord: { titulo: string; texto: string; boton: string; alt: string; compartir: string; mensaje: string }; // compartir y mensaje: botón de WhatsApp, solo en la web
   fuentesTitulo: string;
   charla: { titulo: string; texto: string; enlace: string; tituloVideo: string };
   quienTitulo: string;
@@ -188,8 +187,14 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'Si no sabes qué contestar:', resto: ' di que no lo sabes, búscalo y mándaselo después.' },
       { fuerte: 'Si toca cambiar de tema:', resto: ' déjalo para otro día, que hoy toca disfrutar juntos.' },
     ],
-    whatsappTitulo: 'Al día siguiente, por WhatsApp',
-    whatsapp: 'Me gustó hablar ayer contigo de la IA y, si te apetece seguir, iaS tiene charlas en español sobre seguridad de la IA (aisafety.es/seminario-bluedot-impact) y un Discord para seguir la conversación: discord.gg/gm6v9Cwa58',
+    discord: {
+      titulo: 'La conversación sigue en Discord',
+      texto: 'Hay mucha más gente que se hace estas mismas preguntas. En el Discord de iaS puedes seguir hablando de seguridad de la IA en español, contar qué salió en tu sobremesa y enterarte de los próximos encuentros. Es gratis y no hace falta saber de tecnología.',
+      boton: 'Únete al Discord de iaS',
+      alt: 'Público en el primer encuentro de iaS en Madrid',
+      compartir: 'Comparte la guía por WhatsApp',
+      mensaje: 'Una guía de iaS para hablar de seguridad de la IA con la familia estas fiestas: https://www.aisafety.es/guia-fiestas',
+    },
     fuentesTitulo: 'Fuentes, explicadas en Semana iaS',
     charla: {
       titulo: 'Para saber más, una charla del seminario',
@@ -352,8 +357,14 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'If you don’t know the answer:', resto: ' say you don’t know, look it up and send it to them later.' },
       { fuerte: 'If it’s time to change the subject:', resto: ' leave it for another day, today is for enjoying being together.' },
     ],
-    whatsappTitulo: 'The next day, on WhatsApp',
-    whatsapp: 'I enjoyed talking about AI with you yesterday, and if you’d like to keep going, iaS has talks on AI safety in Spanish (aisafety.es/en/seminario-bluedot-impact) and a Discord to keep the conversation going: discord.gg/gm6v9Cwa58',
+    discord: {
+      titulo: 'Keep talking on Discord',
+      texto: 'Plenty of other people are asking these same questions. On the iaS Discord you can keep talking about AI safety in Spanish, share what came up at your table and hear about upcoming events. It is free, and you don’t need a technical background.',
+      boton: 'Join the iaS Discord',
+      alt: 'The audience at the first iaS event in Madrid',
+      compartir: 'Share the guide on WhatsApp',
+      mensaje: 'An iaS guide to talking about AI safety with your family this holiday season: https://www.aisafety.es/en/guia-fiestas',
+    },
     fuentesTitulo: 'Sources, explained in Semana iaS (in Spanish)',
     charla: {
       titulo: 'Want to go further? A talk from our seminar',
