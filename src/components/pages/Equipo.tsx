@@ -127,10 +127,12 @@ const Equipo: React.FC<EquipoProps> = ({ lang }) => {
                 </a>
               </div>
             )}
-            <div className="w-full md:flex-1">
-              <p className="text-small text-secundarios-dark dark:text-secundarios-light leading-relaxed">
-                {parseText(content.heroSubtitle)}
-              </p>
+            <div className="w-full md:flex-1 space-y-4">
+              {content.heroSubtitle.split('\n\n').map((parrafo) => (
+                <p key={parrafo} className="text-small text-secundarios-dark dark:text-secundarios-light leading-relaxed">
+                  {parseText(parrafo)}
+                </p>
+              ))}
             </div>
           </div>
           {/* Equipo de coordinación */}
