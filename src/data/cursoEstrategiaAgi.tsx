@@ -194,7 +194,7 @@ export const cursoCitasLideres: {
 export const cursoEstrategiaAgiContent = {
   es: {
     eyebrow: 'Curso de Estrategia ante la IAG',
-    // Antetítulo + título se leen como «Estrategia ante la IAG: 35 días para pasar a la acción» (urgencia de plazos cortos, como el STOF de BlueDot). 11-01 a 14-02-2027 = 35 días, lunes a domingo
+    // Antetítulo + título se leen como «Estrategia ante la IAG: 35 días para pasar a la acción» (urgencia de plazos cortos, como el STOF de BlueDot). Cinco semanas = 35 días
     pageTitle: '35 días para pasar a la acción',
     // Definición bajo el título: en español, «AGI» no se entiende y «IAG» hay que explicarla (también se usa para «IA generativa»)
     definicion: '**IAG** (inteligencia artificial general): no tiene una definición cerrada, pero se llama así a una IA capaz de igualar o superar a las personas en la mayoría de las tareas intelectuales. Aún no existe, y empresas como OpenAI y Google DeepMind trabajan para crearla.',

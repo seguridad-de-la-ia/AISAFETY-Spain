@@ -46,7 +46,7 @@ export const equipoContent: EquipoContent = {
     voluntariadoTitle: "Voluntariado",
     asesoriaTitle: "Asesoría",
     joinTitle: "¿Quieres construir el futuro de la seguridad de la IA en español?",
-    joinSubtitle: "**iaS** lleva funcionando solo unos meses, y ya sostiene los únicos seminarios de BlueDot Impact en habla hispana, la puerta de entrada a un campo que en español está casi entero por construir; unirte ahora es levantar esa infraestructura desde la base, no encajar en una ya terminada.",
+    joinSubtitle: "Llevamos funcionando solo unos meses, y ya sostenemos los únicos seminarios de BlueDot Impact en habla hispana, la puerta de entrada a un campo que en español está casi entero por construir; unirte ahora es levantar esa infraestructura desde la base, no encajar en una ya terminada.",
     boton: "Ver las vacantes"
   },
   en: {
@@ -58,7 +58,7 @@ export const equipoContent: EquipoContent = {
     voluntariadoTitle: "Volunteers",
     asesoriaTitle: "Advisors",
     joinTitle: "Do you want to build the future of AI safety in Spanish?",
-    joinSubtitle: "**iaS** has only been running for a few months, and it already sustains BlueDot Impact's only Spanish-speaking seminars, the entry point to a field that is almost entirely unbuilt in Spanish; joining now means building that infrastructure from the ground up, not fitting into one that's already finished.",
+    joinSubtitle: "We have only been running for a few months, and we already sustain BlueDot Impact's only Spanish-speaking seminars, the entry point to a field that is almost entirely unbuilt in Spanish; joining now means building that infrastructure from the ground up, not fitting into one that's already finished.",
     boton: "See the open roles"
   }
 };

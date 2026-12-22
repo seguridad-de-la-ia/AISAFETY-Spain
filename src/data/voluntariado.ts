@@ -96,15 +96,15 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     metaDescription:
       'Vacantes de voluntariado en iaS: diseño gráfico y REDiaS. Un único formulario y respuesta en un máximo de 7 días hábiles.',
     imageAlt: 'Personas de iaS en un encuentro en Madrid',
-    titulo: 'iaS busca voluntariado',
+    titulo: 'Buscamos voluntariado',
     bajada:
       'Ahora mismo hay {n} vacantes. Revisamos las solicitudes según llegan, así que puedes apuntarte cuando quieras.',
     botonFormulario: 'Formulario de voluntariado',
     puestosAbiertos: 'Vacantes',
-    funcionaTitulo: 'iaS funciona con voluntariado',
+    funcionaTitulo: 'Funcionamos con voluntariado',
     funcionaTexto: [
       'Todos los puestos de esta página son voluntarios, por ahora. Los ocupan personas a las que les importa que la IA avanzada sea segura y que pueden dedicarle entre 2 y 4 horas a la semana, además de sus estudios o su trabajo.',
-      `iaS es el primer espacio de seguridad de la IA en español: organizamos [seminarios en línea](${L.seminarios}) el primer y el tercer miércoles de cada mes, lanzamos en enero de 2027 la primera cohorte en castellano del [Curso de Estrategia ante la IAG](${L.curso}), con el currículo de [BlueDot Impact](${L.bluedot}), y coordinamos [REDiaS](${L.red}), la red de grupos de seguridad de la IA del mundo hispanohablante.`,
+      `iaS es el primer espacio de seguridad de la IA en español: organizamos [seminarios en línea](${L.seminarios}) el primer y el tercer miércoles de cada mes, lanzamos en marzo de 2027 la primera cohorte en castellano del [Curso de Estrategia ante la IAG](${L.curso}), con el currículo de [BlueDot Impact](${L.bluedot}), y coordinamos [REDiaS](${L.red}), la red de grupos de seguridad de la IA del mundo hispanohablante.`,
     ],
     formularioTitulo: 'Un único formulario para todos los puestos',
     formularioTexto: `Rellenar el [formulario](${L.formulario}) lleva entre 10 y 15 minutos. En la pregunta «¿A qué puesto te apuntas?» elige el tuyo; si ninguno encaja contigo, elige «Ninguno en concreto» y cuéntanos qué te gustaría aportar.`,
@@ -212,14 +212,14 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     metaDescription:
       'Open volunteer roles at iaS: graphic design and REDiaS. One form for every role and a reply within 7 working days.',
     imageAlt: 'iaS members at a gathering in Madrid',
-    titulo: 'iaS is looking for volunteers',
+    titulo: 'We are looking for volunteers',
     bajada: 'There are {n} open roles right now. We review applications as they arrive, so you can apply whenever you like.',
     botonFormulario: 'Volunteer application form',
     puestosAbiertos: 'Open roles',
-    funcionaTitulo: 'iaS runs on volunteers',
+    funcionaTitulo: 'We run on volunteers',
     funcionaTexto: [
       'Every role on this page is a volunteer role, for now. They are held by people who care about advanced AI being safe and who can give it 2 to 4 hours a week alongside their studies or work.',
-      `iaS is the first AI safety space in Spanish: we run [online seminars](${L.seminarios}) on the first and third Wednesday of every month, in January 2027 we launch the first Spanish-language cohort of [BlueDot Impact](${L.bluedot})'s [AGI Strategy course](${L.curso}), and we coordinate [REDiaS](${L.red}), the network of AI safety groups across the Spanish-speaking world.`,
+      `iaS is the first AI safety space in Spanish: we run [online seminars](${L.seminarios}) on the first and third Wednesday of every month, in March 2027 we launch the first Spanish-language cohort of [BlueDot Impact](${L.bluedot})'s [AGI Strategy course](${L.curso}), and we coordinate [REDiaS](${L.red}), the network of AI safety groups across the Spanish-speaking world.`,
     ],
     formularioTitulo: 'One form for every role',
     formularioTexto: `The [form](${L.formulario}) takes 10 to 15 minutes. Under «¿A qué puesto te apuntas?» (which role are you applying for?) pick yours; if none fits you, choose «Ninguno en concreto» (none in particular) and tell us what you would like to contribute. The form is in Spanish.`,

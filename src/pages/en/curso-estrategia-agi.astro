@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CursoEstrategiaAgi from '../../components/pages/curso-estrategia-agi.tsx';
-// Datos estructurados del curso (fechas de la primera cohorte) para buscadores
+// Datos estructurados del curso para buscadores; cuando haya fechas, añadir startDate y endDate
 const cursoJsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
@@ -24,8 +24,6 @@ const cursoJsonLd = {
   "hasCourseInstance": {
     "@type": "CourseInstance",
     "courseMode": "online",
-    "startDate": "2027-01-11",
-    "endDate": "2027-02-14",
     "courseWorkload": "PT25H",
     "location": {
       "@type": "VirtualLocation",
@@ -35,7 +33,7 @@ const cursoJsonLd = {
 };
 ---
 
-<Layout lang="en" title="AGI Strategy Course | AI safety Spain" description="Discover the AGI strategy course designed to build a strategic and responsible view of general intelligence and its implications." ogImage="/og/curso-estrategia-iag.jpg" ogImageAlt="AGI Strategy Course (in Spanish), with BlueDot Impact and iaS">
+<Layout lang="en" title="AGI Strategy Course | AI safety Spain" description="Discover the AGI strategy course designed to build a strategic and responsible view of general intelligence and its implications." ogImage="/og/curso-estrategia-iag-marzo.jpg" ogImageAlt="AGI Strategy Course (in Spanish), with BlueDot Impact and iaS">
   <CursoEstrategiaAgi lang="en" client:load />
   <script type="application/ld+json" set:html={JSON.stringify(cursoJsonLd)} />
 </Layout>

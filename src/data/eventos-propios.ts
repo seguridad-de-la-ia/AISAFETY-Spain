@@ -6,6 +6,7 @@ import { empezarYaCurso } from '@data/cursoEstrategiaAgi';
 // para que no salga dos veces.
 //
 // - `porFechas`: se muestra el intervalo de días, sin hora.
+// - `fechaAbierta`: aún no hay día; se muestra este texto y, en el recuadro, el mes y el año de `inicio`.
 // - `visibleHasta`: hasta cuándo se anuncia (por defecto, hasta que termina). Para un curso, hasta que empieza.
 // - `inscripcionHasta` y `trasCierre`: cerrada la inscripción, la tarjeta lleva a `trasCierre` en vez de «Apúntate»
 //   y el botón principal de la portada ya no lo ofrece.
@@ -46,10 +47,12 @@ export const eventosPropios: Evento[] = [
     nombre: 'Curso de Estrategia ante la IAG',
     nombreEn: 'AGI Strategy Course',
     url: 'https://form.jotform.com/262144003863046',
-    inicio: '2027-01-11T00:00:00+01:00',
-    fin: '2027-02-14T23:59:00+01:00',
+    inicio: '2027-03-01T00:00:00+01:00',
+    fin: null,
+    // Aún no hay día de inicio: la tarjeta dice el mes. Al fijar las fechas, quitar `fechaAbierta` y poner `inicio` y `fin`
+    fechaAbierta: { es: 'A partir de marzo de 2027', en: 'From March 2027' },
     // Se sigue anunciando hasta que empieza (transmite actividad); desde el cierre de la inscripción la tarjeta lleva a su página
-    visibleHasta: '2027-01-11T00:00:00+01:00',
+    visibleHasta: '2027-03-01T00:00:00+01:00',
     inscripcionHasta: '2026-12-14T12:00:00Z', // = CIERRE_INSCRIPCION_CURSO (AvisoUltimoDia.tsx)
     trasCierre: {
       url: { es: '/curso-estrategia-agi/', en: '/en/curso-estrategia-agi/' },
