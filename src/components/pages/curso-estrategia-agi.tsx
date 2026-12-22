@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { avisoUltimoDiaActivo, useInscripcionCerrada } from '@components/AvisoUltimoDia';
+import React, { useState } from 'react';
 import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import JoinModal from '@components/JoinModal';
@@ -12,15 +11,13 @@ import {
   cursoCitasLideres,
 } from '@data/cursoEstrategiaAgi';
 import { parseText } from '@utils/parseText';
-import { ArrowRight, ArrowUpRight, Lock, BookOpen, Gift, Monitor, Languages, CalendarDays, Clock, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Gift, Monitor, Languages, CalendarDays, Clock, Users } from 'lucide-react';
 import fotoPortada from '../../assets/madrid/primer-evento-publico.webp';
 import logoBlueDot from '../../assets/logos__bluedot_impact.svg';
 import logoBlueDotBlanco from '../../assets/logos__bluedot_impact_white.svg';
 import logoIas from '../../assets/logo-ias-color.svg';
 import logoIasBlanco from '../../assets/logo-ias-blanco.svg';
-
-// Formulario de inscripción a la cohorte (Jotform)
-const FORMULARIO = 'https://form.jotform.com/262144003863046';
+import { enlaceBluedot } from '@utils/enlaceBluedot';
 
 // Un icono por etiqueta de la franja naranja, en el mismo orden que `chips`
 const ICONOS_CHIPS = [Gift, Monitor, Languages, CalendarDays, Clock, BookOpen, Users];
@@ -32,7 +29,7 @@ interface CursoEstrategiaAgiProps {
 }
 
 // Botón de inscripción: el mismo en la portada y en la franja final
-const BotonInscripcion: React.FC<{ texto: string; href?: string }> = ({ texto, href = FORMULARIO }) => (
+const BotonInscripcion: React.FC<{ texto: string; href: string }> = ({ texto, href }) => (
   <a
     href={href}
     target="_blank"
@@ -46,24 +43,18 @@ const BotonInscripcion: React.FC<{ texto: string; href?: string }> = ({ texto, h
 // Lista de interés para la próxima cohorte (formulario de Airtable con aviso de privacidad y consentimiento)
 const LISTA_INTERES = 'https://airtable.com/appjg7pwM6YVmobZ6/pagUD6uIPdg4yDVvo/form';
 
-// En lugar del botón, desde el cierre (14-12-2026, 13:00 en hora peninsular). Solo datos ya publicados:
-// plaza antes del 21 de diciembre (página) y próxima cohorte después del 1 de marzo de 2027 (formulario de interés)
+// Próxima cohorte y botón de la lista de interés. Cuando se abra la inscripción, aquí van las fechas y el formulario.
 // Sin fondo propio: toma el de la sección (oscuro en la portada y la franja, claro al final)
-type TextoCerrada = { titulo: string; detalle: string; proxima: string; boton: string };
-const InscripcionCerrada: React.FC<{ texto: TextoCerrada; oscuro: boolean }> = ({ texto, oscuro }) => (
-  <div className={`inline-flex max-w-md flex-col items-start gap-1 rounded-anthro border-2 px-5 py-4 text-left ${oscuro ? 'border-white/80 text-white' : 'border-secundarios-dark/60 text-secundarios-dark dark:border-white/80 dark:text-secundarios-light'}`}>
-    <span className="inline-flex items-center gap-2 font-sans text-[1.1875rem] font-bold">
-      <Lock size={20} aria-hidden="true" /> {texto.titulo}
-    </span>
-    <span className={`font-sans text-sm ${oscuro ? 'text-white/85' : 'text-secundarios-dark/80 dark:text-secundarios-light/80'}`}>{texto.detalle}</span>
-    <span className="mt-3 mb-3 font-sans font-semibold">{texto.proxima}</span>
+const ProximaCohorte: React.FC<{ texto: { proxima: string; boton: string }; oscuro?: boolean; centrado?: boolean }> = ({ texto, oscuro = false, centrado = false }) => (
+  <div className={`flex flex-col gap-4 ${centrado ? 'items-center' : 'items-start'}`}>
+    <div className={`font-sans text-[1.1875rem] font-bold leading-snug ${oscuro ? 'text-white' : 'text-secundarios-dark dark:text-secundarios-light'}`}>{texto.proxima}</div>
     <BotonInscripcion texto={texto.boton} href={LISTA_INTERES} />
   </div>
 );
 
 // Curso de BlueDot en inglés: la otra salida de la página, siempre bajo el botón de inscripción y en segundo plano.
 // Quien no se apunta a la cohorte en español tiene que salir con el curso en inglés, no con las manos vacías
-const CURSO_BLUEDOT = 'https://bluedot.org/courses/agi-strategy';
+const CURSO_BLUEDOT = enlaceBluedot('/courses/agi-strategy', 'curso-estrategia-agi');
 const OpcionIngles: React.FC<{ texto: { antes: string; enlace: string }; oscuro?: boolean }> = ({ texto, oscuro = false }) => (
   <p className={`font-sans text-sm ${oscuro ? 'text-white/80' : 'text-secundarios-dark/80 dark:text-secundarios-light/80'}`}>
     {texto.antes}{' '}
@@ -100,16 +91,7 @@ const tituloSeccion = '!text-3xl md:!text-5xl !leading-tight text-balance text-s
 const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
   const content = cursoEstrategiaAgiContent[lang];
   const [showModal, setShowModal] = useState(false);
-  // Aviso de último día: se decide en el navegador y desaparece solo al cerrar la inscripción
-  const [ultimoDia, setUltimoDia] = useState(false);
-  useEffect(() => setUltimoDia(avisoUltimoDiaActivo()), []);
-  // Desde el cierre, los tres botones de inscripción pasan a «Inscripciones cerradas», también con la pestaña abierta
-  const cerrada = useInscripcionCerrada();
-  const textoCerrada = lang === 'es'
-    ? { titulo: 'Inscripciones cerradas', detalle: 'Si te has inscrito, sabrás si tienes plaza antes del 21 de diciembre.', proxima: 'La próxima cohorte empezará después del 1 de marzo de 2027.', boton: 'Avísame cuando abra la inscripción' }
-    : { titulo: 'Applications closed', detalle: 'If you applied, you will know whether you have a place before December 21.', proxima: 'The next cohort will start after March 1, 2027.', boton: 'Notify me when applications open' };
-  const inscripcion = (texto: string, oscuro = true) =>
-    cerrada ? <InscripcionCerrada texto={textoCerrada} oscuro={oscuro} /> : <BotonInscripcion texto={texto} />;
+  const textoCohorte = { proxima: content.proximaCohorte, boton: content.avisame };
   const testimonios = cursoTestimonios.filter((t) => t.cita[lang]);
 
   return (
@@ -150,19 +132,9 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
             </div>
 
             <div className="rounded-anthro border border-white/15 bg-secundarios-dark/85 backdrop-blur p-6 text-white shadow-anthro-elevated">
-              <p className="font-sans font-semibold leading-snug mb-4">{content.heroCard}</p>
-              <p className="font-sans text-sm text-white/80 mb-6">{content.heroCardMeta}</p>
-              {ultimoDia && !cerrada && (
-                <div className="mb-4 rounded-anthro bg-principal px-4 py-3 font-sans text-[1.1875rem] font-bold leading-snug text-white">
-                  <strong>{lang === 'es' ? '⏰ ¡Último día!' : '⏰ Last day!'}</strong>{' '}
-                  {lang === 'es'
-                    ? 'Las inscripciones cierran hoy, 13 de diciembre, a las 23:59 AoE (Anywhere on Earth, UTC−12), es decir, mientras siga siendo 13 de diciembre en algún lugar del mundo; en hora peninsular, tienes hasta las 12:59 del lunes 14.'
-                    : 'Applications close today, December 13, at 23:59 AoE (Anywhere on Earth, UTC−12), that is, while it is still December 13 somewhere in the world; in Madrid, you have until 12:59 on Monday 14.'}
-                </div>
-              )}
-              {inscripcion(ultimoDia ? (lang === 'es' ? 'Inscríbete hoy' : 'Apply today') : content.heroCtaPlazo)}
-              {!cerrada && <p className="mt-4 font-sans text-sm text-white/80">{content.ctaHint}</p>}
-              <div className="mt-4 border-t border-white/15 pt-4">
+              <p className="font-sans font-semibold leading-snug mb-6">{content.heroCard}</p>
+              <ProximaCohorte texto={textoCohorte} oscuro />
+              <div className="mt-6 border-t border-white/15 pt-4">
                 <OpcionIngles texto={content.opcionIngles} oscuro />
               </div>
             </div>
@@ -293,7 +265,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
           <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 text-center">
             <p className="font-sans text-white/80 mb-4">{content.bandaEyebrow}</p>
             <h2 className="!text-3xl md:!text-5xl !leading-tight text-balance !text-white mb-8">{content.bandaTitle}</h2>
-            {inscripcion(content.heroCtaPlazo)}
+            <ProximaCohorte texto={textoCohorte} oscuro centrado />
             <div className="mt-6">
               <OpcionIngles texto={content.opcionIngles} oscuro />
             </div>
@@ -355,7 +327,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
           </p>
           {/* Cierre de la página: las dos salidas otra vez, para que nadie llegue al final sin una */}
           <div className="mt-10 flex flex-col items-start gap-4">
-            {inscripcion(content.heroCtaPlazo, false)}
+            <ProximaCohorte texto={textoCohorte} />
             <OpcionIngles texto={content.opcionIngles} />
           </div>
         </section>

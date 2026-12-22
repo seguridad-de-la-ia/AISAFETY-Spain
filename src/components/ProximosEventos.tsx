@@ -25,6 +25,8 @@ export type Evento = {
   // Solo en los eventos propios (src/data/eventos-propios.ts)
   nombreEn?: string;
   porFechas?: boolean;
+  // Aún sin día fijado: este texto en lugar de la fecha, y mes y año de `inicio` en el recuadro
+  fechaAbierta?: { es: string; en: string };
   visibleHasta?: string;
   sinDatosEstructurados?: boolean;
   // Línea bajo la tarjeta, solo en español (p. ej., «¿Quieres empezar ya?» del curso). Va fuera del enlace de la tarjeta
@@ -175,8 +177,8 @@ const ProximosEventos: React.FC<{
       ? new Intl.DateTimeFormat(locale, { timeZone: zona, day: 'numeric', month: 'short' }).format(new Date(e.fin))
       : null;
     return {
-      dia: parte({ day: 'numeric' }),
-      mes: parte({ month: 'short' }).replace('.', ''),
+      dia: e.fechaAbierta ? parte({ month: 'short' }).replace('.', '') : parte({ day: 'numeric' }),
+      mes: e.fechaAbierta ? parte({ year: 'numeric' }) : parte({ month: 'short' }).replace('.', ''),
       semana: parte({ weekday: 'long' }),
       hora: parte({ hour: '2-digit', minute: '2-digit' }),
       hasta: finTexto,
@@ -268,7 +270,7 @@ const ProximosEventos: React.FC<{
                     <span className="mt-1 mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 [overflow-wrap:anywhere] font-sans text-sm text-secundarios-dark/75 dark:text-secundarios-light/75">
                       <span className="inline-flex items-center gap-1"><Icono size={14} aria-hidden="true" />{donde}</span>
                       <span suppressHydrationWarning>
-                        {e.porFechas
+                        {e.fechaAbierta ? e.fechaAbierta[lang] : e.porFechas
                           ? <>{f.desde}{f.hasta ? ` – ${f.hasta}` : ''}</>
                           : <><span className="capitalize">{f.semana}</span> {f.desde}, {f.hora}{f.etiquetaZona && <> <span className="opacity-80">({f.etiquetaZona})</span></>}</>}
                       </span>
@@ -327,7 +329,7 @@ const ProximosEventos: React.FC<{
                     <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 [overflow-wrap:anywhere] font-sans text-sm text-secundarios-dark/75 dark:text-secundarios-light/75">
                       <span className="inline-flex items-center gap-1"><Icono size={14} aria-hidden="true" />{donde}</span>
                       <span suppressHydrationWarning>
-                        {e.porFechas
+                        {e.fechaAbierta ? e.fechaAbierta[lang] : e.porFechas
                           ? <>{f.desde}{f.hasta ? ` – ${f.hasta}` : ''}</>
                           : <><span className="capitalize">{f.semana}</span>, {f.hora}{f.hasta ? ` – ${f.hasta}` : ''}{f.etiquetaZona && <> <span className="opacity-80">({f.etiquetaZona})</span></>}</>}
                       </span>

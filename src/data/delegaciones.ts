@@ -280,7 +280,7 @@ export const delegacionMadridContent = {
     },
     networkTitle: 'Las delegaciones de iaS',
     networkIntro:
-      'Madrid fue la primera; iaS acompaña a cada nueva delegación con la marca, los materiales y la mentoría que necesita para arrancar.',
+      'Madrid fue la primera; acompañamos a cada nueva delegación con la marca, los materiales y la mentoría que necesita para arrancar.',
     hqBadge: 'Primera delegación',
     hqText: 'Donde nació iaS en febrero de 2026.',
     chaptersTitle: 'Otras ciudades',
@@ -401,7 +401,7 @@ export const delegacionMadridContent = {
     },
     networkTitle: 'iaS chapters',
     networkIntro:
-      'Madrid came first; iaS supports each new chapter with the brand, materials and mentorship it needs to get started.',
+      'Madrid came first; we support each new chapter with the brand, materials and mentorship it needs to get started.',
     hqBadge: 'Founding chapter',
     hqText: 'Where iaS began in February 2026.',
     chaptersTitle: 'Other cities',
