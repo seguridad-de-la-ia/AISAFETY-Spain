@@ -78,7 +78,7 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
     
     <!-- Analytics -->
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="66ab54eb-84bb-4a7e-b165-4e423d010a45"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="66ab54eb-84bb-4a7e-b165-4e423d010a45" data-domains="aisafety.es,www.aisafety.es"></script>
     <script is:inline>
       // Medición de conversiones para informes a financiadores (BlueDot Impact, Coefficient Giving).
       // Un único escuchador global registra en Umami los clics hacia inscripciones, eventos, boletín y
@@ -93,6 +93,9 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
         var reglas = [
           { test: /jotform\.com/i, evento: 'inscripcion-curso-agi' },
           { test: /airtable\.com\/appjg7pwM6YVmobZ6\/pagaXjWme216UK4rV/i, evento: 'formulario-directorio' },
+          { test: /airtable\.com\/appjg7pwM6YVmobZ6\/pagwSR5eXQrXJoz4e/i, evento: 'formulario-voluntariado' },
+          { test: /airtable\.com\/appjg7pwM6YVmobZ6\/pagUD6uIPdg4yDVvo/i, evento: 'lista-interes-curso' },
+          { test: /airtable\.com\/appjg7pwM6YVmobZ6\/pagXrhFIu7e0ltvdj/i, evento: 'formulario-ponentes' },
           { test: /airtable\.com/i, evento: 'click-airtable' },
           { test: /(^|\.)luma\.com|lu\.ma/i, evento: 'click-luma' },
           { test: /substack\.com/i, evento: 'click-newsletter' },
@@ -104,6 +107,27 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
           { test: /instagram\.com/i, evento: 'click-instagram' }
         ];
         var pagina = function () { return location.pathname; };
+
+        // El equipo no cuenta: abrir una vez aisafety.es/?medir=no en cada navegador (?medir=si lo deshace).
+        // Umami lee esa marca; a los visitantes no se les guarda nada en el dispositivo.
+        try {
+          var medir = new URLSearchParams(location.search).get('medir');
+          if (medir === 'no') localStorage.setItem('umami.disabled', '1');
+          if (medir === 'si') localStorage.removeItem('umami.disabled');
+        } catch (e) {}
+
+        // Canal de llegada a esta página: utm_source y utm_campaign o, si no hay, la web de procedencia.
+        // No se guarda: quien pasa antes por otra página nuestra sale como «aisafety.es».
+        var origen = function () {
+          var q = new URLSearchParams(location.search);
+          var limpio = function (v) { return (v || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60); };
+          var fuente = limpio(q.get('utm_source'));
+          var campana = limpio(q.get('utm_campaign'));
+          if (fuente) return campana ? fuente + ' / ' + campana : fuente;
+          try { return document.referrer ? limpio(new URL(document.referrer).hostname.replace(/^www\./, '')) : ''; } catch (e) { return ''; }
+        };
+        // Formularios de Airtable con el campo «Origen web»: se rellena en el enlace justo antes de abrirlo
+        var conOrigen = /airtable\.com\/appjg7pwM6YVmobZ6\/(pagwSR5eXQrXJoz4e|pagUD6uIPdg4yDVvo)\//i;
 
         var onClick = function (ev) {
           if (ev.type === 'auxclick' && ev.button !== 1) return;
@@ -128,6 +152,10 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
             // Enlaces propios: solo se miden los PDF (página y nombre del archivo)
             if (/\.pdf$/i.test(url.pathname)) track('descarga-pdf', { pagina: pagina(), archivo: url.pathname.split('/').pop() });
             return;
+          }
+          if (conOrigen.test(url.hostname + url.pathname) && origen()) {
+            url.searchParams.set('prefill_Origen web', origen());
+            a.href = url.toString();
           }
           for (var i = 0; i < reglas.length; i++) {
             if (reglas[i].test.test(url.hostname + url.pathname)) {
