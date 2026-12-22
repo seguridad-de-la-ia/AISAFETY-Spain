@@ -3,7 +3,7 @@ title: "Privacy policy"
 description: "What personal data aisafety.es collects, what we use it for, who we share it with and how to exercise your rights."
 ---
 
-Effective date: 28 September 2026 · Last updated: 24 October 2026 · Controller: iaS
+Effective date: 28 September 2026 · Last updated: 23 December 2026 · Controller: iaS
 
 ## 1. Who is the controller
 
@@ -11,7 +11,7 @@ The controller of your data is iaS, based at MAD Tech Campus, Madrid; you can wr
 
 ## 2. What data we collect
 
-We collect the data you voluntarily give us when you fill in our forms, register for an event or write to us, such as your name, your email address and any information you choose to include in your message or request; we also obtain anonymous, aggregated visit statistics, without cookies or personal identification. If you join the iaS Network directory, we also collect the profile data you choose to include in its form.
+We collect the data you voluntarily give us when you fill in our forms, register for an event or write to us, such as your name, your email address and any information you choose to include in your message or request; we also obtain anonymous, aggregated visit statistics, without cookies or personal identification. If you join the iaS Network directory, we also collect the profile data you choose to include in its form. Some forms include the optional field “Desde dónde has llegado a esta página” (how you reached this page), which is filled in automatically with the website or campaign you came from (for example, LinkedIn); you can see it, change it or delete it before submitting.
 
 ## 3. What we use it for and on what basis
 
@@ -20,6 +20,7 @@ We collect the data you voluntarily give us when you fill in our forms, register
 - Showing your profile in the iaS Network directory, if you join it, on the basis of your consent (see section 4).
 - Sending you information about iaS, only if you have asked us to, on the basis of your consent, which you can withdraw at any time.
 - Understanding, in aggregate, how the website is used in order to improve it, on the basis of our legitimate interest.
+- Finding out which channels help us reach more people, using the field on how you reached the page, on the basis of our legitimate interest.
 
 We do not sell or share your data with third parties for commercial purposes.
 
