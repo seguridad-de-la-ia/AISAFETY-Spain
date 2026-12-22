@@ -200,7 +200,7 @@ export const cursoEstrategiaAgiContent = {
     definicion: '**IAG** (inteligencia artificial general): no tiene una definición cerrada, pero se llama así a una IA capaz de igualar o superar a las personas en la mayoría de las tareas intelectuales. Aún no existe, y empresas como OpenAI y Google DeepMind trabajan para crearla.',
     // Frase de entrada con enlace: el texto de «link» es el que se enlaza a «href»
     heroText: {
-      before: 'Puede que la IAG llegue muy pronto y, si es así, muchos planes a largo plazo no darán fruto en los próximos 18 meses; en este curso entenderás qué está en juego, qué puede salir mal y qué se puede hacer ya, y saldrás con un plan propio para empezar a actuar. Lo organiza **iaS** con el currículo de ',
+      before: 'Puede que la IAG llegue muy pronto y, si es así, muchos planes a largo plazo no darán fruto en los próximos 18 meses; en este curso entenderás qué está en juego, qué puede salir mal y qué se puede hacer ya, y saldrás con un plan propio para empezar a actuar. Lo organizamos con el currículo de ',
       link: 'BlueDot Impact',
       href: enlaceBluedot('/courses/agi-strategy', 'curso-estrategia-agi'),
       after: '.',
@@ -209,11 +209,11 @@ export const cursoEstrategiaAgiContent = {
     chips: ['Gratis', 'En línea', 'En español', '5 semanas', 'Una reunión de 2 h a la semana', 'Lecturas a tu ritmo', 'Sin requisitos técnicos'],
     // Tarjeta de la portada, junto al título
     heroCard: 'Un curso gratuito de cinco semanas, en línea y en español, para entender la estrategia ante la IAG y salir con un plan propio para contribuir.',
-    heroCardMeta: 'Del 11 de enero al 14 de febrero de 2027',
-    heroCtaPlazo: 'Inscríbete hasta el 13 de diciembre',
+    // Mientras no haya fechas ni inscripción abierta, la página solo anuncia la próxima cohorte
+    proximaCohorte: 'La próxima cohorte empezará después del 1 de marzo de 2027.',
+    avisame: 'Avísame cuando abra la inscripción',
     opcionIngles: { antes: '¿Prefieres hacerlo en inglés?', enlace: 'Inscríbete en el curso de BlueDot Impact' },
     heroImageAlt: 'Público en un evento de iaS en Madrid, con el logo de BlueDot Impact en la pantalla.',
-    ctaHint: 'Formulario de 5 minutos. Sabrás si tienes plaza antes del 21 de diciembre.',
     // Párrafo con enlace: el texto de «link» es el que se enlaza a «href»
     startNowNote: {
       before: '¿Quieres empezar ya? Lee en español ',
@@ -236,11 +236,11 @@ export const cursoEstrategiaAgiContent = {
       { titulo: 'Vas hacia la investigación o la gobernanza', texto: 'Te preparas para un puesto técnico o de gobernanza y quieres tener antes la visión estratégica.' },
       { titulo: 'Acabas de llegar al campo', texto: 'No tienes experiencia en el tema, pero quieres dar pasos que tengan un impacto real.' },
     ],
-    noEncajas: '¿Dudas de si encajas? Inscríbete de todos modos: en cohortes recientes de BlueDot ha habido personas de la docencia, el derecho, la ingeniería y la organización social.',
+    noEncajas: '¿Dudas de si encajas? Apúntate de todos modos: en cohortes recientes de BlueDot ha habido personas de la docencia, el derecho, la ingeniería y la organización social.',
     comoTitle: 'Cómo funciona',
     pasos: [
-      { etiqueta: 'Paso 1', titulo: 'Inscríbete en 5 minutos', texto: 'Rellena el formulario antes del 13 de diciembre. Sabrás si tienes plaza antes del 21 de diciembre, con tiempo para organizarte.' },
-      { etiqueta: 'Paso 2', titulo: 'Cinco semanas en línea', texto: 'Del 11 de enero al 14 de febrero de 2027. La única cita fija es una reunión en grupo de dos horas a la semana, en línea, para debatir el contenido. Las lecturas y los ejercicios, unas tres horas, los haces a tu ritmo, cuando te venga bien.' },
+      { etiqueta: 'Paso 1', titulo: 'Déjanos tu correo', texto: 'Te avisaremos cuando abra la inscripción de la próxima cohorte, que empezará después del 1 de marzo de 2027.' },
+      { etiqueta: 'Paso 2', titulo: 'Cinco semanas en línea', texto: 'La única cita fija es una reunión en grupo de dos horas a la semana, en línea, para debatir el contenido. Las lecturas y los ejercicios, unas tres horas, los haces a tu ritmo, cuando te venga bien.' },
       { etiqueta: 'Paso 3', titulo: 'Y después', texto: 'Terminas con un plan propio y con los siguientes pasos que propone el curso: cursos para profundizar y programas a los que presentarte.' },
     ],
     temarioTitle: 'Temario',
@@ -268,18 +268,17 @@ export const cursoEstrategiaAgiContent = {
     pageTitle: '35 days to take action',
     definicion: '**AGI** (artificial general intelligence): there is no settled definition, but the term refers to AI that can match or surpass people at most intellectual tasks. It does not exist yet, and companies such as OpenAI and Google DeepMind are working to build it.',
     heroText: {
-      before: 'AGI may arrive very soon and, if it does, many long-term plans will not pay off within the next 18 months; in this course you will understand what is at stake, what could go wrong and what can be done now, and leave with your own plan to start acting. Run by **iaS** using the ',
+      before: 'AGI may arrive very soon and, if it does, many long-term plans will not pay off within the next 18 months; in this course you will understand what is at stake, what could go wrong and what can be done now, and leave with your own plan to start acting. We run it using the ',
       link: 'BlueDot Impact',
       href: enlaceBluedot('/courses/agi-strategy', 'curso-estrategia-agi'),
       after: ' curriculum.',
     },
     chips: ['Free', 'Online', 'In Spanish', '5 weeks', 'One 2-hour meeting a week', 'Readings at your own pace', 'No technical background needed'],
     heroCard: 'A free five-week course, online and in Spanish, to understand AGI strategy and leave with your own plan to contribute.',
-    heroCardMeta: 'January 11 to February 14, 2027',
-    heroCtaPlazo: 'Apply by December 13',
+    proximaCohorte: 'The next cohort will start after March 1, 2027.',
+    avisame: 'Notify me when applications open',
     opcionIngles: { antes: 'Prefer to take it in English?', enlace: 'Apply to the BlueDot Impact course' },
     heroImageAlt: 'Audience at an iaS event in Madrid, with the BlueDot Impact logo on screen.',
-    ctaHint: '5-minute form. You will know whether you have a place before December 21.',
     startNowNote: {
       before: 'If you want to get started now, BlueDot Impact offers ',
       link: 'The Future of AI',
@@ -301,11 +300,11 @@ export const cursoEstrategiaAgiContent = {
       { titulo: 'You are heading into research or governance', texto: 'You are preparing for a technical or governance role and want the strategic picture first.' },
       { titulo: 'You are new to the field', texto: 'You have no background in the topic, but you want to take steps that have real impact.' },
     ],
-    noEncajas: 'Not sure you fit? Apply anyway: recent BlueDot cohorts have included teachers, lawyers, engineers, and grassroots organizers.',
+    noEncajas: 'Not sure you fit? Sign up anyway: recent BlueDot cohorts have included teachers, lawyers, engineers, and grassroots organizers.',
     comoTitle: 'How it works',
     pasos: [
-      { etiqueta: 'Step 1', titulo: 'Apply in 5 minutes', texto: 'Fill in the form by December 13. You will know whether you have a place before December 21, with time to get organized.' },
-      { etiqueta: 'Step 2', titulo: 'Five weeks online', texto: 'January 11 to February 14, 2027. The only fixed commitment is a two-hour online group meeting each week to discuss the content. The readings and exercises, about three hours, you do at your own pace, whenever suits you.' },
+      { etiqueta: 'Step 1', titulo: 'Leave us your email', texto: 'We will let you know when applications open for the next cohort, which will start after March 1, 2027.' },
+      { etiqueta: 'Step 2', titulo: 'Five weeks online', texto: 'The only fixed commitment is a two-hour online group meeting each week to discuss the content. The readings and exercises, about three hours, you do at your own pace, whenever suits you.' },
       { etiqueta: 'Step 3', titulo: 'And then', texto: 'You finish with your own plan and the next steps the course suggests: deeper-dive courses and programs to apply to.' },
     ],
     temarioTitle: 'Curriculum',
