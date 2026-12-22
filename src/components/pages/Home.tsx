@@ -25,6 +25,7 @@ import ProximosEventos, { eventos, vigentes, inscripcionAbierta, nombreDe, conUt
 // --- Import assets (logo del patrocinador; los de la red están en src/data/red.ts) ---
 import logoBlueDot from '@assets/logos__bluedot_impact.svg';
 import logoBlueDotWhite from '@assets/logos__bluedot_impact_white.svg';
+import { enlaceBluedot } from '@utils/enlaceBluedot';
 
 // Nota de prensa oficial (PDF en digital.gob.es): abre sin banner de cookies ni rastreadores
 
@@ -186,7 +187,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                 {/* Jerarquía en dos pisos, también en escritorio: primero el patrocinio (BlueDot), centrado, y debajo los ponentes.
                     Lado a lado competían por la atención */}
                 <div className="max-w-[1100px] mx-auto px-8 py-[clamp(0.9rem,0.5rem+1vw,1.25rem)] bajo:py-[clamp(0.5rem,1.2vh,1.25rem)] flex flex-col items-center gap-[clamp(0.75rem,0.5rem+0.5vw,0.875rem)] bajo:gap-2">
-                    <a href="https://bluedot.org/" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-[clamp(0.35rem,0.2rem+0.5vw,0.5rem)] text-secundarios-dark dark:text-secundarios-light no-underline transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal">
+                    <a href={enlaceBluedot('/', 'portada')} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-[clamp(0.35rem,0.2rem+0.5vw,0.5rem)] text-secundarios-dark dark:text-secundarios-light no-underline transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal">
                         <span className="text-xs font-bold uppercase tracking-[0.12em] opacity-70">{t.hero.sponsoredBy}</span>
                         <img src={getImageSrc(logoBlueDot)} alt="BlueDot Impact" width={261} height={101} className="w-[300px] md:w-[340px] h-auto -my-[36px] -mx-[16px] md:-my-[41px] md:-mx-[18px] dark:hidden" />
                         <img src={getImageSrc(logoBlueDotWhite)} alt="BlueDot Impact" width={261} height={101} className="w-[300px] md:w-[340px] h-auto -my-[36px] -mx-[16px] md:-my-[41px] md:-mx-[18px] hidden dark:block" />

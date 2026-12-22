@@ -1,3 +1,4 @@
+import { enlaceBluedot } from '@utils/enlaceBluedot';
 // Página /vacantes (/en/open-positions): puestos de voluntariado abiertos en iaS, con la estructura de la página de vacantes de SAIN
 // (un único formulario, qué se pregunta, qué pasa después y una ficha por puesto).
 // Los textos admiten enlaces con la sintaxis [texto](url). Las rutas internas se escriben en español (/equipo#…, /red…):
@@ -30,7 +31,7 @@ const L = {
   linkedin: 'https://www.linkedin.com/company/seguridad-de-la-ia/',
   substack: 'https://seguridaddelaia.substack.com',
   discord: 'https://discord.com/invite/gm6v9Cwa58',
-  bluedot: 'https://bluedot.org/',
+  bluedot: enlaceBluedot('/', 'voluntariado'),
   calendarioRedias: 'https://luma.com/rediaS',
   lumaIas: 'https://luma.com/iaS-SeguridadelaIA',
   formulario: formularioVoluntariado,

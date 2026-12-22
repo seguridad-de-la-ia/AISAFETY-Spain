@@ -16,6 +16,7 @@ import tlaieImg from '@assets/curso/alumni/tlaie.webp';
 import jaramilloImg from '@assets/curso/alumni/jaramillo.webp';
 import ceronImg from '@assets/curso/alumni/ceron.webp';
 import morontaImg from '@assets/curso/alumni/moronta.webp';
+import { enlaceBluedot } from '@utils/enlaceBluedot';
 
 export const cursoEstrategiaAgiNavLabels = {
   es: 'Curso Estrategia IAG',
@@ -201,7 +202,7 @@ export const cursoEstrategiaAgiContent = {
     heroText: {
       before: 'Puede que la IAG llegue muy pronto y, si es así, muchos planes a largo plazo no darán fruto en los próximos 18 meses; en este curso entenderás qué está en juego, qué puede salir mal y qué se puede hacer ya, y saldrás con un plan propio para empezar a actuar. Lo organiza **iaS** con el currículo de ',
       link: 'BlueDot Impact',
-      href: 'https://bluedot.org/courses/agi-strategy',
+      href: enlaceBluedot('/courses/agi-strategy', 'curso-estrategia-agi'),
       after: '.',
     },
     // La única cita fija es la reunión semanal de 2 h; las lecturas se hacen cuando cada cual quiera (no poner «5 h a la semana»: suena a 5 h fijas)
@@ -269,7 +270,7 @@ export const cursoEstrategiaAgiContent = {
     heroText: {
       before: 'AGI may arrive very soon and, if it does, many long-term plans will not pay off within the next 18 months; in this course you will understand what is at stake, what could go wrong and what can be done now, and leave with your own plan to start acting. Run by **iaS** using the ',
       link: 'BlueDot Impact',
-      href: 'https://bluedot.org/courses/agi-strategy',
+      href: enlaceBluedot('/courses/agi-strategy', 'curso-estrategia-agi'),
       after: ' curriculum.',
     },
     chips: ['Free', 'Online', 'In Spanish', '5 weeks', 'One 2-hour meeting a week', 'Readings at your own pace', 'No technical background needed'],
@@ -282,7 +283,7 @@ export const cursoEstrategiaAgiContent = {
     startNowNote: {
       before: 'If you want to get started now, BlueDot Impact offers ',
       link: 'The Future of AI',
-      href: 'https://bluedot.org/courses/future-of-ai',
+      href: enlaceBluedot('/courses/future-of-ai', 'curso-estrategia-agi'),
       after: ', a free, self-paced course that takes about two hours and requires no application.',
     },
     beneficiosTitle: 'What you get',

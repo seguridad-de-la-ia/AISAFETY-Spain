@@ -18,6 +18,7 @@ import logoBlueDot from '../../assets/logos__bluedot_impact.svg';
 import logoBlueDotBlanco from '../../assets/logos__bluedot_impact_white.svg';
 import logoIas from '../../assets/logo-ias-color.svg';
 import logoIasBlanco from '../../assets/logo-ias-blanco.svg';
+import { enlaceBluedot } from '@utils/enlaceBluedot';
 
 // Formulario de inscripción a la cohorte (Jotform)
 const FORMULARIO = 'https://form.jotform.com/262144003863046';
@@ -63,7 +64,7 @@ const InscripcionCerrada: React.FC<{ texto: TextoCerrada; oscuro: boolean }> = (
 
 // Curso de BlueDot en inglés: la otra salida de la página, siempre bajo el botón de inscripción y en segundo plano.
 // Quien no se apunta a la cohorte en español tiene que salir con el curso en inglés, no con las manos vacías
-const CURSO_BLUEDOT = 'https://bluedot.org/courses/agi-strategy';
+const CURSO_BLUEDOT = enlaceBluedot('/courses/agi-strategy', 'curso-estrategia-agi');
 const OpcionIngles: React.FC<{ texto: { antes: string; enlace: string }; oscuro?: boolean }> = ({ texto, oscuro = false }) => (
   <p className={`font-sans text-sm ${oscuro ? 'text-white/80' : 'text-secundarios-dark/80 dark:text-secundarios-light/80'}`}>
     {texto.antes}{' '}
