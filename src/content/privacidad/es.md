@@ -3,7 +3,7 @@ title: "Política de privacidad"
 description: "Qué datos personales recoge aisafety.es, para qué los usamos, con quién los compartimos y cómo ejercer tus derechos."
 ---
 
-Fecha de entrada en vigor: 28 de septiembre de 2026 · Última actualización: 24 de octubre de 2026 · Responsable: iaS
+Fecha de entrada en vigor: 28 de septiembre de 2026 · Última actualización: 23 de diciembre de 2026 · Responsable: iaS
 
 ## 1. Quién es el responsable
 
@@ -11,7 +11,7 @@ El responsable del tratamiento de tus datos es iaS, con sede en MAD Tech Campus,
 
 ## 2. Qué datos recogemos
 
-Recogemos los datos que nos facilitas voluntariamente al rellenar nuestros formularios, inscribirte en un evento o escribirnos, como tu nombre, tu correo electrónico y la información que decidas incluir en tu mensaje o solicitud; también obtenemos estadísticas de visitas anónimas y agregadas, sin cookies ni identificación personal. Si te unes al directorio de la Red iaS, recogemos además los datos de perfil que decidas incluir en su formulario.
+Recogemos los datos que nos facilitas voluntariamente al rellenar nuestros formularios, inscribirte en un evento o escribirnos, como tu nombre, tu correo electrónico y la información que decidas incluir en tu mensaje o solicitud; también obtenemos estadísticas de visitas anónimas y agregadas, sin cookies ni identificación personal. Si te unes al directorio de la Red iaS, recogemos además los datos de perfil que decidas incluir en su formulario. Algunos formularios incluyen el campo opcional «Desde dónde has llegado a esta página», que se rellena solo con la web o la campaña desde la que has llegado (por ejemplo, LinkedIn); puedes verlo, cambiarlo o borrarlo antes de enviar.
 
 ## 3. Para qué los usamos y con qué base
 
@@ -20,6 +20,7 @@ Recogemos los datos que nos facilitas voluntariamente al rellenar nuestros formu
 - Mostrar tu perfil en el directorio de la Red iaS, si te unes, sobre la base de tu consentimiento (ver el apartado 4).
 - Enviarte información sobre iaS, solo si nos lo has pedido, sobre la base de tu consentimiento, que puedes retirar en cualquier momento.
 - Conocer de forma agregada cómo se usa la web para mejorarla, sobre la base de nuestro interés legítimo.
+- Saber qué canales nos ayudan a llegar a más gente, a partir del campo sobre desde dónde has llegado, sobre la base de nuestro interés legítimo.
 
 No vendemos ni cedemos tus datos a terceros con fines comerciales.
 
