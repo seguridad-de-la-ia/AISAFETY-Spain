@@ -47,7 +47,7 @@ We work along three paths at once, so that none depends on the others:
 
 iaS is independent and non-partisan: we engage with every parliamentary group.
 
-Today we do this with a volunteer team: Semana iaS every week, events, translations and a website with all the material openly available. The next step is to scale it up: informing more people in Spanish, faster, including the 44.9 million Spanish speakers in the United States, calling for the development of the most advanced AI to slow down until it can be shown to be safe, and bringing that support into government offices and newsrooms. That needs dedicated people, and that is why we are seeking support.
+Today we do this with a volunteer team: Semana iaS every week, events, translations and a website with all the material openly available. The next step is to scale it up: informing more people in Spanish, faster, including the 44.9 million Spanish speakers in the United States, calling for the development of the most advanced AI to be halted until it can be shown to be safe, and bringing that support into government offices and newsrooms. That needs dedicated people, and that is why we are seeking support.
 
 Our goal is for this knowledge, before the end of 2027, to be used in Spanish and for at least one institution to build it into its decisions, as a Spanish-speaking contribution to the global effort to prevent advanced AI from causing a catastrophe.
 
