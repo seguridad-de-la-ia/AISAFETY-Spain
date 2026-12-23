@@ -25,7 +25,7 @@ const GrillaFichas: React.FC<{ fichas: FichaEntry[]; lang: Language; t: any }> =
         </h3>
         <div className="mt-auto border-t border-neutral-100 dark:border-neutral-800 pt-3 text-neutral-600 dark:text-neutral-400">
           <p className="!text-base !leading-normal !mb-1"><strong>{t.biblioteca.writtenBy}:</strong> {data.writtenBy}</p>
-          <p className="!text-base !leading-normal !mb-1" lang="es"><strong>Fecha:</strong> {data.fecha}</p>
+          <p className="!text-base !leading-normal !mb-1" lang="es"><strong>Fecha del original:</strong> {data.fecha}</p>
           <a
             href={data.originalUrl}
             target="_blank"
