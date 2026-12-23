@@ -371,7 +371,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
       {
         q: 'So you want to ban AI?',
-        a: 'No. What iaS calls for is slowing down the development of the most advanced AI until it can be shown to be safe, just as no medicine goes on sale and no plane takes off until someone independent has checked it, and for that checking to happen in Spanish too.',
+        a: 'No. What iaS calls for is halting the development of the most advanced AI until it can be shown to be safe, just as no medicine goes on sale and no plane takes off until someone independent has checked it, and for that checking to happen in Spanish too.',
         foto: 'medicina',
       },
       {
