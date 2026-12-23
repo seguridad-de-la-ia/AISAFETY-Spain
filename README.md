@@ -20,7 +20,7 @@ Puntos técnicos relevantes:
 - SEO por página con canonical dinámico.
 - Etiquetas `hreflang` para ES/EN.
 - Cabeceras de seguridad HTTP configuradas en Vercel.
-- Uso de recursos externos como Google Fonts, Umami y servicios de registro/inscripción.
+- Uso de recursos externos como Umami y servicios de registro/inscripción.
 
 ## Estructura principal
 
