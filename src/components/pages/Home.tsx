@@ -132,6 +132,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                 hiddenFields={modalType === 'event' ? [{ name: 'evento_detalles', value: t.upcoming.eventTitle }] : []}
             />
             
+            <main>
             {/* 1. HERO SECTION + franja de patrocinio: juntos ocupan la primera pantalla */}
             <div className="min-h-[100svh] flex flex-col">
             <Section 
@@ -347,6 +348,8 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                     </button>
                 </div>
             </Section>
+
+            </main>
 
             <div id="footer">
                 <Footer 

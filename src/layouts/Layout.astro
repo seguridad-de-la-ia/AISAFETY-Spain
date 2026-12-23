@@ -1,4 +1,6 @@
 ---
+import alegreya from '../assets/fonts/alegreya-latin.woff2?url';
+import overpass from '../assets/fonts/overpass-latin.woff2?url';
 // src/layouts/Layout.astro
 import '../styles/global.css';
 
@@ -193,9 +195,9 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
     </script>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Overpass:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Letras de la primera pantalla, alojadas en la propia web (src/styles/fuentes.css) -->
+    <link rel="preload" href={alegreya} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={overpass} as="font" type="font/woff2" crossorigin />
 
     <!-- Schema JSON-LD -->
     <script type="application/ld+json" is:inline>

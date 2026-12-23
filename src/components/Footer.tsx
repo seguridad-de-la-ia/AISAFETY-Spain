@@ -82,15 +82,15 @@ const Footer: React.FC<FooterProps> = ({ lang, onSubscribeClick }) => {
                 <SocialFooter />
               </div>
               <div className="whitespace-pre-wrap text-center md:text-right flex flex-col gap-2">
-                <h5 className="!text-secundarios-light !mb-0 !leading-snug tracking-tight inline text-sm font-medium">{t.footer.text1}</h5>
+                <span className="como-h5 !text-secundarios-light !mb-0 !leading-snug tracking-tight inline text-sm font-medium">{t.footer.text1}</span>
                 <a 
                   href={`mailto:${t.footer.email}`} 
                   className="inline-flex items-center justify-center md:justify-end gap-2 hover:!text-secundarios-light/80 transition-colors"
                 >
-                  <h5 className="!text-secundarios-light !mb-0 inline-flex items-center gap-2 !leading-snug tracking-tight text-sm font-medium">
+                  <span className="como-h5 !text-secundarios-light !mb-0 inline-flex items-center gap-2 !leading-snug tracking-tight text-sm font-medium">
                     <LuMail size={20} />
                     {t.footer.email}
-                  </h5>
+                  </span>
                 </a>
 
                 <a 
@@ -99,10 +99,10 @@ const Footer: React.FC<FooterProps> = ({ lang, onSubscribeClick }) => {
                   rel="noopener noreferrer" 
                   className="inline-flex items-center justify-center md:justify-end gap-2 hover:!text-secundarios-light/80 transition-colors"
                 >
-                  <h5 className="!text-secundarios-light !mb-0 inline-flex items-center gap-2 !leading-none tracking-tight text-sm font-medium">
+                  <span className="como-h5 !text-secundarios-light !mb-0 inline-flex items-center gap-2 !leading-none tracking-tight text-sm font-medium">
                     <LuMapPin size={18} />
                     {t.footer.dir}
-                  </h5>
+                  </span>
                 </a>
               </div>
             </div>
