@@ -108,7 +108,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
         ] : []),
         { label: t.seminario?.submenu || "Seminario BlueDot", path: "/seminario-bluedot-impact" },
         { label: lang === 'es' ? "Curso Estrategia IAG" : "AGI Strategy Course", path: "/curso-estrategia-agi" },
-        { label: lang === 'es' ? "Radar de papers" : "Paper digest", path: "/biblioteca-papers" }
+        { label: lang === 'es' ? "Biblioteca abierta" : "Open access library", path: "/biblioteca" }
       ]
     },
     // Eventos: pestaña directa (sin desplegable) para llegar a las fechas con un clic

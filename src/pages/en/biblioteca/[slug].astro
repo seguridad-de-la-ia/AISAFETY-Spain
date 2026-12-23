@@ -1,5 +1,5 @@
 ---
-// src/pages/en/biblioteca-papers/[slug].astro
+// src/pages/en/biblioteca/[slug].astro
 import { getCollection, render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import DetallePaperWrapper from '../../../components/pages/DetallePaperWrapper.tsx';
@@ -31,7 +31,7 @@ const { Content } = await render(paper);
 
 <Layout
   lang="en"
-  title={`${paper.data.title} | Papers Library | AI safety España`}
+  title={`${paper.data.title} | Open access library | AI safety España`}
   description={paper.data.summary}
 >
   <DetallePaperWrapper lang="en" paper={paper} client:load>

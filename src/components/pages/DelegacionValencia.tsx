@@ -77,7 +77,7 @@ const DelegacionValencia: React.FC<DelegacionValenciaProps> = ({ lang }) => {
       id: 'biblioteca',
       title: content.libraryTitle,
       description: t.biblioteca.subtitle,
-      href: `${langPrefix}/biblioteca-papers`,
+      href: `${langPrefix}/biblioteca`,
       details: null,
     },
   ];

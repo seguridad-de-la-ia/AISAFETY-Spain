@@ -162,7 +162,7 @@ const DelegacionMadrid: React.FC<DelegacionMadridProps> = ({ lang }) => {
       id: 'biblioteca',
       title: content.libraryTitle,
       description: t.biblioteca.subtitle,
-      href: `${langPrefix}/biblioteca-papers`,
+      href: `${langPrefix}/biblioteca`,
       details: null,
     },
   ];

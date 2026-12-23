@@ -76,7 +76,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
             {/* Botón volver */}
             <div className="mb-8">
               <a 
-                href={lang === 'es' ? '/biblioteca-papers' : '/en/biblioteca-papers'}
+                href={lang === 'es' ? '/biblioteca' : '/en/biblioteca'}
                 className="inline-flex items-center gap-2 text-neutral-600 dark:text-secundarios-light hover:text-principal transition-colors text-sm font-semibold uppercase cursor-pointer font-sans"
               >
                 <ArrowLeft size={16} />
@@ -99,6 +99,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                     )}
                   </div>
                 )}
+                <p className="!font-sans !text-base font-bold !mt-4 !-mb-8 text-principal-texto">{t.biblioteca.tipos.editorial}</p>
                 <h1 className="como-h2 mb-8 my-12 leading-tight tracking-tight text-balance text-secundarios-dark dark:text-secundarios-light text-3xl md:text-4xl lg:text-5xl font-bold font-sans">
                   {title}
                 </h1>

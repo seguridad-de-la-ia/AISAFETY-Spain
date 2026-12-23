@@ -24,6 +24,8 @@ export function rutaEnOtroIdioma(pathname: string, lang: 'es' | 'en'): string {
 
   if (lang === 'es') {
     if (soloEnEspanol.has(limpia)) return '/en/';
+    // Las fichas informativas solo existen en español: se lleva a la biblioteca en inglés, que las enlaza
+    if (limpia.startsWith('/biblioteca/ficha-informativa-')) return '/en/biblioteca';
     const traducida = rutasEsEn[limpia] ?? traducirPrefijo(limpia, rutasEsEn);
     if (traducida) return traducida + barraFinal;
     return pathname === '/' ? '/en/' : `/en${pathname}`;

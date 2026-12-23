@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import DetallePaperWrapper from '../../components/pages/DetallePaperWrapper.tsx';
+import DetalleFicha from '../../components/pages/DetalleFicha.tsx';
 
 // 1. Forzar pre-renderizado estático por si la config global usa SSR
 export const prerender = true;
@@ -16,7 +17,9 @@ export async function getStaticPaths() {
     return [];
   }
 
-  return papers.map((paper) => {
+  const fichas = await getCollection('fichas');
+
+  return [...fichas.map((ficha) => ({ params: { slug: ficha.id }, props: { ficha } })), ...papers.map((paper) => {
     // Obtenemos el slug limpiando posibles rutas o extensiones (compatibilidad Astro 4 / 5)
     const rawId = paper.slug || paper.id;
     const slug = rawId.split('/').pop()?.replace(/\.(md|mdx)$/, '') || rawId;
@@ -25,24 +28,62 @@ export async function getStaticPaths() {
       params: { slug },
       props: { paper },
     };
-  });
+  })];
 }
 
-const { paper } = Astro.props;
-const { Content } = await render(paper);
+const { paper, ficha } = Astro.props;
+const { Content } = await render(ficha ?? paper);
 ---
 
+{ficha ? (
+<Layout
+  lang="es"
+  title={`${ficha.data.title} | Biblioteca abierta | iaS`}
+  description={`Ficha informativa ${ficha.data.numero} de iaS (${ficha.data.fuente}): qué dice, qué no dice, qué no se puede comprobar y por qué importa en España.`}
+  ogImage={`/og/${ficha.id}.jpg`}
+  ogImageAlt={`${ficha.data.title}, iaS`}
+  soloEspanol
+>
+  <DetalleFicha title={ficha.data.title} etiqueta={ficha.data.etiqueta} client:load>
+    <Content />
+  </DetalleFicha>
+</Layout>
+) : (
 <Layout 
   lang="es" 
-  title={`${paper.data.title} | Biblioteca de Papers | Seguridad de la IA España`}
+  title={`${paper.data.title} | Biblioteca abierta | Seguridad de la IA España`}
   description={paper.data.summary}
 >
   <DetallePaperWrapper lang="es" paper={paper} client:load>
     <Content />
   </DetallePaperWrapper>
 </Layout>
+)}
 
 <style is:global>
+  /* Fichas informativas: apartados más juntos que en las editoriales y direcciones largas que no desbordan en móvil */
+  .markdown-body.ficha h2 {
+    margin-top: 2.25rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .markdown-body.ficha a {
+    overflow-wrap: anywhere;
+  }
+  .markdown-body.ficha li {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+  @media (min-width: 768px) {
+    .markdown-body.ficha li {
+      font-size: 1.25rem;
+    }
+  }
+  .markdown-body.ficha ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 0.85rem;
+  }
+
   .markdown-body p {
     margin-bottom: 0.85rem !important;
     line-height: 1.6 !important;

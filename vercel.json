@@ -84,6 +84,26 @@
       "permanent": true
     },
     {
+      "source": "/biblioteca-papers",
+      "destination": "/biblioteca",
+      "statusCode": 301
+    },
+    {
+      "source": "/biblioteca-papers/:path+",
+      "destination": "/biblioteca/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/biblioteca-papers",
+      "destination": "/en/biblioteca",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/biblioteca-papers/:path+",
+      "destination": "/en/biblioteca/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/vacantes/redes-sociales",
       "destination": "/vacantes",
       "permanent": false

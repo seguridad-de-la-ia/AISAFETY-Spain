@@ -4,10 +4,12 @@ import { translations } from '@locales/translations';
 import Navbar from '@components/Navbar';
 import BibliotecaHero from '@components/BibliotecaHero';
 import GrillaBiblioteca from '@components/GrillaBiblioteca';
+import GrillaFichas, { type FichaEntry } from '@components/GrillaFichas';
 import Footer from '@components/Footer';
 import JoinModal from '@components/JoinModal';
 
 type Language = 'es' | 'en';
+type Filtro = 'todo' | 'editorial' | 'ficha';
 
 interface PaperData {
   title: string;
@@ -30,11 +32,31 @@ interface PaperEntry {
 interface BibliotecaHubProps {
   lang: Language;
   papers: PaperEntry[];
+  fichas: FichaEntry[];
 }
 
-const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers }) => {
+const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers, fichas }) => {
   const t = translations[lang];
   const [showModal, setShowModal] = useState(false);
+
+  const [filtro, setFiltro] = useState<Filtro>('todo');
+
+  // Mismo botón de filtro que en la agenda (ProximosEventos)
+  const chip = (valor: Filtro, texto: string) => (
+    <button
+      type="button"
+      onClick={() => setFiltro(valor)}
+      aria-pressed={filtro === valor}
+      className={`px-4 py-1.5 rounded-full border font-sans text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal ${
+        filtro === valor
+          ? 'bg-secundarios-dark text-secundarios-light border-secundarios-dark dark:bg-secundarios-light dark:text-secundarios-dark dark:border-secundarios-light'
+          : 'border-secundarios-dark/20 dark:border-secundarios-light/30 text-secundarios-dark dark:text-secundarios-light hover:border-principal'
+      }`}
+    >
+      {texto}
+    </button>
+  );
+  const tituloApartado = '!text-3xl md:!text-4xl !mb-6 text-secundarios-dark dark:text-secundarios-light';
 
   const openModal = () => {
     setShowModal(true);
@@ -46,21 +68,43 @@ const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers }) => {
       <Navbar lang={lang} />
       
       {/* Contenedor principal con espaciado superior para el Navbar */}
-      <div className="pt-32 md:pt-40 px-4 md:px-8">
+      <main className="pt-32 md:pt-40 px-4 md:px-8">
         
         {/* Hero de la biblioteca */}
         <BibliotecaHero t={t} />
 
-        {/* Grilla de papers */}
-        <GrillaBiblioteca 
-          papers={papers}
-          lang={lang} 
-          t={t}
-        />
+        <div className="max-w-[1100px] mx-auto space-y-14 md:space-y-20 mb-16 md:mb-24">
+          <div role="group" aria-label={t.biblioteca.filtrar} className="flex flex-wrap justify-center gap-2 !mb-10">
+            {chip('todo', t.biblioteca.tipos.todo)}
+            {chip('editorial', t.biblioteca.tipos.editorial)}
+            {chip('ficha', t.biblioteca.tipos.ficha)}
+          </div>
+
+          {filtro !== 'ficha' && (
+            <section id="editoriales" aria-labelledby="t-editoriales" className="scroll-mt-navbar">
+              <h2 id="t-editoriales" className={tituloApartado}>{t.biblioteca.apartados.editoriales}</h2>
+              <GrillaBiblioteca papers={papers} lang={lang} t={t} />
+            </section>
+          )}
+
+          {filtro !== 'editorial' && (
+            <section id="fichas-informativas" aria-labelledby="t-fichas" className="scroll-mt-navbar">
+              <h2 id="t-fichas" className={tituloApartado}>{t.biblioteca.apartados.fichas}</h2>
+              <GrillaFichas fichas={fichas} lang={lang} t={t} />
+            </section>
+          )}
+
+          {filtro === 'todo' && (
+            <section id="legislacion-y-gobernanza" aria-labelledby="t-legislacion" className="scroll-mt-navbar">
+              <h2 id="t-legislacion" className={tituloApartado}>{t.biblioteca.apartados.legislacion}</h2>
+              <p className="!mb-0 text-secundarios-dark dark:text-secundarios-light">{t.biblioteca.legislacionTexto}</p>
+            </section>
+          )}
+        </div>
 
         {/* Lecturas externas: se enlazan, no se copian, porque el sitio no indica licencia */}
         <section className="max-w-2xl mx-auto mb-16 md:mb-24 p-6 md:p-8 bg-secundarios-gray dark:bg-white/5 rounded-anthro text-center">
-          <h4 className="!mb-2 !text-principal-texto">{t.biblioteca.masLecturasTitle}</h4>
+          <h2 className="como-h4 !mb-2 !text-principal-texto">{t.biblioteca.masLecturasTitle}</h2>
           <p className="!mb-4 text-secundarios-dark/80 dark:text-secundarios-light/80">{t.biblioteca.masLecturasText}</p>
           <a
             href="https://aistranslate.org/translations/"
@@ -72,7 +116,7 @@ const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers }) => {
             <ArrowRight size={18} aria-hidden="true" />
           </a>
         </section>
-      </div>
+      </main>
 
       <JoinModal
         isOpen={showModal}
