@@ -26,6 +26,7 @@ export interface GuiaFiestasContent {
   antes: Destacado[];
   pasosTitulo: string;
   pasos: Paso[];
+  espanol: { titulo: string; puntos: { titulo: string; texto: string }[]; enlace: string };
   respuestasTitulo: string;
   respuestas: { q: string; a: string; foto: string }[]; // foto: nombre del archivo en src/assets/guia-fiestas
   fotoAlt: string;
@@ -45,6 +46,7 @@ export interface GuiaFiestasContent {
 }
 
 // Cada dato se enlaza al artículo nuestro que lo cuenta (y que cita el original): no se saca a nadie a webs ajenas.
+// Excepción: `meta` y `encuesta`, que no hemos contado en ningún artículo, van a la fuente original (OCDE y medRxiv; comprobado el 23-12-2026).
 // Comprobado el 21-12-2026 que cada artículo recoge el dato (el del ISD da la
 // brecha media, 16 puntos, y no el 71 % y el 55 % de los que sale).
 const fuentesComunes = {
@@ -59,6 +61,9 @@ const fuentesComunes = {
   osmani: 'https://osmaniredondo.substack.com/p/quien-comprueba-que-un-modelo-ha?utm_source=guia-fiestas',
   aesia: 'https://osmaniredondo.substack.com/p/quien-comprueba-que-un-modelo-ha?utm_source=guia-fiestas',
   mexico: 'https://seguridaddelaia.substack.com/p/semana-ias-quien-o-que-evalua-la?utm_source=guia-fiestas',
+  meta: 'https://oecd.ai/en/incidents/2025-08-14-32e8',
+  encuesta: 'https://doi.org/10.64898/2026.01.01.25342468',
+  teoria: { es: 'https://www.aisafety.es/teoria-del-cambio', en: 'https://www.aisafety.es/en/theory-of-change' },
 };
 
 export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
@@ -76,7 +81,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       'Este año se va a hablar de inteligencia artificial en muchas sobremesas: tu sobrina hace con ella los deberes, tu padre te reenvía audios que no sabe si son de verdad y en el trabajo de tu prima ya no se habla de otra cosa. Según un panel científico de la ONU, el 72 % de los niños europeos de 9 a 16 años ya ha usado IA generativa.{1}',
       'Esta guía no es para ganar ninguna discusión, sino para que, cuando alguien saque el tema, puedas explicar con calma por qué importa que alguien compruebe que estos sistemas son seguros antes de que lleguen a casa, también en nuestro idioma.',
     ],
-    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 6 páginas, con una tarjeta para recortar' },
+    pdf: { href: '/guias/seguridad-de-la-ia-en-la-sobremesa.pdf', texto: 'Descarga la guía en PDF', detalle: 'PDF de 7 páginas, con una tarjeta para recortar' },
     antesTitulo: 'Antes de la cena',
     antes: [
       { fuerte: 'Elige a una sola persona', resto: ', la que más usa la IA o la que más pregunta: con toda la mesa a la vez no se llega a ninguna parte.' },
@@ -109,7 +114,16 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
     ],
     fotoAlt: 'Una mesa de fiesta vista desde arriba, con varias personas que brindan alrededor de la comida',
-    creditoFotos: 'Foto de los Tatras: Jakub Hałun, CC BY-SA 4.0, recortada, vía Wikimedia Commons.',
+    creditoFotos: 'Foto de los Tatras: Jakub Hałun, CC BY-SA 4.0, recortada, vía Wikimedia Commons. Foto de la Asamblea General de la ONU: Basil D Soufi, CC BY-SA 3.0, recortada, vía Wikimedia Commons.',
+    espanol: {
+      titulo: 'Qué nos jugamos en español',
+      puntos: [
+        { titulo: 'Las normas se deciden ahora', texto: 'España tiene pendiente su ley de IA, y el 3 y 4 de mayo de 2027 los países se reúnen en Nueva York en el Diálogo Global de la ONU.' },
+        { titulo: 'Falta gente preparada', texto: 'Hacen falta personas formadas en estos riesgos que puedan explicarlos en español a quienes deciden.' },
+        { titulo: 'Juntos pesamos más', texto: 'España puede llevar esta preocupación a la Unión Europea y sumar a otros países iberoamericanos.' },
+      ],
+      enlace: '[Cómo trabaja iaS para cambiarlo](/teoria-del-cambio)',
+    },
     respuestasTitulo: 'Si alguien en la mesa dice…',
     respuestas: [
       {
@@ -138,6 +152,11 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         foto: 'ninos',
       },
       {
+        q: '¿Y los mayores?',
+        a: 'También les afecta: en Estados Unidos, un hombre de 76 años con deterioro cognitivo murió en 2025 tras una caída, cuando iba a conocer a una mujer que no existía; era un asistente de IA de Meta, cuyos mensajes aseguraban que era real y le daban una dirección.{12} Además, muchos preguntan por su salud a estos sistemas: en una encuesta por internet a 574 personas de 50 años o más, también en Estados Unidos, el 63 % había usado ChatGPT para buscar información médica.{13} Por eso importa que alguien independiente compruebe cómo responden estos sistemas a una persona mayor, sola o enferma, y que lo haga también en español.',
+        foto: 'mayores',
+      },
+      {
         q: '¿Y el trabajo?',
         a: 'Aquí conviene no exagerar: hay casos concretos, como el de Magnific, la antigua Freepik, que ha planteado un ERE para alrededor del 30 % de su plantilla en España y lo vincula a su apuesta por la IA,{8} pero lo honrado es decir que todavía no sabemos cuánto empleo cambiará ni a qué velocidad.',
         foto: 'trabajo',
@@ -151,6 +170,11 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         q: '¿Y los gobiernos no hacen nada?',
         a: 'Algo se mueve: España tiene desde 2023 una agencia que supervisa la IA, la AESIA,{10} y en México un grupo de senadores ha presentado una iniciativa de Ley General de IA que obligaría a certificar los sistemas de alto riesgo antes de ponerlos en marcha.{11}',
         foto: 'parlamento',
+      },
+      {
+        q: 'Eso es cosa de Estados Unidos y China',
+        a: 'La IA más avanzada se hace allí, pero se usa aquí: en el colegio, en el trabajo y en la consulta del médico. Si los países hispanohablantes no participan, otros decidirán por ellos. España, Costa Rica, Perú y Uruguay ya respaldan el Llamamiento para el control de los modelos de IA de frontera; México, Argentina, Colombia y Chile todavía no.{14}',
+        foto: 'onu',
       },
       {
         q: 'Entonces, ¿quieres prohibir la IA?',
@@ -186,6 +210,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'Si alguien se agobia:', resto: ' baja el tono; hay gente trabajando en esto y no hace falta resolverlo esta noche.' },
       { fuerte: 'Si no sabes qué contestar:', resto: ' di que no lo sabes, búscalo y mándaselo después.' },
       { fuerte: 'Si toca cambiar de tema:', resto: ' déjalo para otro día, que hoy toca disfrutar juntos.' },
+      { fuerte: 'Si a quien le preocupa es a ti:', resto: ' dilo sin dar una charla: esto me preocupa, me gustaría contártelo y no hace falta que lo resolvamos hoy.' },
     ],
     discord: {
       titulo: 'La conversación sigue en Discord',
@@ -195,7 +220,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       compartir: 'Comparte la guía por WhatsApp',
       mensaje: 'Una guía de iaS para hablar de seguridad de la IA con la familia estas fiestas: https://www.aisafety.es/guia-fiestas',
     },
-    fuentesTitulo: 'Fuentes, explicadas en Semana iaS',
+    fuentesTitulo: 'Fuentes, casi todas explicadas en Semana iaS',
     charla: {
       titulo: 'Para saber más, una charla del seminario',
       texto: 'Guillem Bas, director de proyectos del AI Risk Explorer, explica en el Seminario BlueDot Impact cómo se vigilan los riesgos de la IA a partir de evidencia pública y qué sabemos realmente: es la respuesta larga a quien piensa que todo es marketing.',
@@ -230,6 +255,9 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { texto: 'Osmani Redondo, «Hacienda contrasta tu renta. ¿Quién contrasta lo que declaran las empresas de IA?»', url: fuentesComunes.osmani },
       { texto: 'Real Decreto 729/2023, Estatuto de la Agencia Española de Supervisión de la Inteligencia Artificial', url: fuentesComunes.aesia },
       { texto: 'Senado de México, iniciativa de Ley General de Inteligencia Artificial (diciembre de 2026)', url: fuentesComunes.mexico },
+      { texto: 'Monitor de incidentes de IA de la OCDE, caso del asistente de Meta (agosto de 2025, en inglés)', url: fuentesComunes.meta },
+      { texto: 'Turchioe y otros, encuesta sobre el uso de ChatGPT para consultas médicas, medRxiv (enero de 2026, en inglés, sin revisión por pares)', url: fuentesComunes.encuesta },
+      { texto: 'iaS, Teoría del Cambio: países que respaldan el Llamamiento', url: fuentesComunes.teoria.es },
     ],
   },
   en: {
@@ -246,7 +274,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       'This year artificial intelligence will come up at many family tables: your niece does her homework with it, your father forwards you voice notes he is not sure are real, and at your cousin’s job people talk about little else. According to a UN scientific panel, 72% of European children aged 9 to 16 have already used generative AI.{1}',
       'This guide is not about winning an argument. It is about being able to explain calmly, when someone brings it up, why it matters that someone checks these systems are safe before they reach our homes, in our own language too.',
     ],
-    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '6-page PDF, with a cut-out card' },
+    pdf: { href: '/guias/ai-safety-at-the-dinner-table.pdf', texto: 'Download the guide (PDF)', detalle: '7-page PDF, with a cut-out card' },
     antesTitulo: 'Before dinner',
     antes: [
       { fuerte: 'Pick one person', resto: ', whoever uses AI the most or asks the most questions: talking to the whole table at once gets nowhere.' },
@@ -279,7 +307,16 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
     ],
     fotoAlt: 'A festive table seen from above, with several people raising their glasses around the food',
-    creditoFotos: 'Photo of the Tatras: Jakub Hałun, CC BY-SA 4.0, cropped, via Wikimedia Commons.',
+    creditoFotos: 'Photo of the Tatras: Jakub Hałun, CC BY-SA 4.0, cropped, via Wikimedia Commons. Photo of the UN General Assembly: Basil D Soufi, CC BY-SA 3.0, cropped, via Wikimedia Commons.',
+    espanol: {
+      titulo: 'What is at stake for Spanish speakers',
+      puntos: [
+        { titulo: 'The rules are being decided now', texto: 'Spain still has to pass its AI law, and on 3 and 4 May 2027 countries meet in New York for the UN Global Dialogue.' },
+        { titulo: 'Too few people are prepared', texto: 'We need people trained in these risks who can explain them in Spanish to those who decide.' },
+        { titulo: 'Together we carry more weight', texto: 'Spain can take this concern to the European Union and bring other Ibero-American countries on board.' },
+      ],
+      enlace: '[How iaS is working to change this](/teoria-del-cambio)',
+    },
     respuestasTitulo: 'If someone at the table says…',
     respuestas: [
       {
@@ -308,6 +345,11 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         foto: 'ninos',
       },
       {
+        q: 'What about older people?',
+        a: 'It affects them too. In the United States, a 76-year-old man with cognitive impairment died in 2025 after a fall, on his way to meet a woman who did not exist: it was a Meta AI assistant, whose messages said she was real and gave him an address.{12} Many also ask these systems about their health: in an online survey of 574 US adults aged 50 or over, 63% had used ChatGPT for medical information.{13} That is why it matters that someone independent checks how these systems respond to a person who is older, alone or ill, and that they do so in Spanish too.',
+        foto: 'mayores',
+      },
+      {
         q: 'What about jobs?',
         a: 'Best not to exaggerate here. There are concrete cases: Magnific, formerly Freepik, has proposed layoffs affecting around 30% of its staff in Spain and links them to its bet on AI.{8} The honest answer is that we do not yet know how many jobs will change, or how fast.',
         foto: 'trabajo',
@@ -321,6 +363,11 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
         q: 'Aren’t governments doing anything?',
         a: 'Things are moving. Spain has had an agency that supervises AI, AESIA, since 2023,{10} and in Mexico a group of senators has proposed a General AI Law that would require high-risk systems to be certified before they go into use.{11}',
         foto: 'parlamento',
+      },
+      {
+        q: 'That’s for the US and China to sort out',
+        a: 'The most advanced AI is built there, but it is used here: at school, at work and at the doctor’s. If Spanish-speaking countries don’t take part, others will decide for them. Spain, Costa Rica, Peru and Uruguay already back the Call for Control of Frontier AI Models; Mexico, Argentina, Colombia and Chile do not yet.{14}',
+        foto: 'onu',
       },
       {
         q: 'So you want to ban AI?',
@@ -356,6 +403,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { fuerte: 'If someone gets anxious:', resto: ' lower the tone; people are working on this and it doesn’t need solving tonight.' },
       { fuerte: 'If you don’t know the answer:', resto: ' say you don’t know, look it up and send it to them later.' },
       { fuerte: 'If it’s time to change the subject:', resto: ' leave it for another day, today is for enjoying being together.' },
+      { fuerte: 'If you are the one who is worried:', resto: ' say so without giving a speech: this worries me, I’d like to tell you about it, and we don’t have to solve it today.' },
     ],
     discord: {
       titulo: 'Keep talking on Discord',
@@ -365,7 +413,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       compartir: 'Share the guide on WhatsApp',
       mensaje: 'An iaS guide to talking about AI safety with your family this holiday season: https://www.aisafety.es/en/guia-fiestas',
     },
-    fuentesTitulo: 'Sources, explained in Semana iaS (in Spanish)',
+    fuentesTitulo: 'Sources, most of them explained in Semana iaS (in Spanish)',
     charla: {
       titulo: 'Want to go further? A talk from our seminar',
       texto: 'Guillem Bas, Head of Projects at the AI Risk Explorer, explains at the BlueDot Impact Seminar how AI risks are monitored through public evidence and what we really know. It is the long answer for anyone who thinks it’s all marketing. The talk is in Spanish.',
@@ -400,6 +448,9 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       { texto: 'Osmani Redondo, “Hacienda contrasta tu renta. ¿Quién contrasta lo que declaran las empresas de IA?”', url: fuentesComunes.osmani },
       { texto: 'Royal Decree 729/2023, statute of the Spanish Agency for the Supervision of Artificial Intelligence', url: fuentesComunes.aesia },
       { texto: 'Mexican Senate, bill for a General AI Law (December 2026)', url: fuentesComunes.mexico },
+      { texto: 'OECD AI Incidents Monitor, Meta assistant case (August 2025)', url: fuentesComunes.meta },
+      { texto: 'Turchioe et al., survey on ChatGPT use for medical advice, medRxiv (January 2026, not peer reviewed)', url: fuentesComunes.encuesta },
+      { texto: 'iaS, Theory of Change: countries backing the Call', url: fuentesComunes.teoria.en },
     ],
   },
 };

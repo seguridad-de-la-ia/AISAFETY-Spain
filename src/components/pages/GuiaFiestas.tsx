@@ -114,7 +114,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
             {/* Etiqueta en blanco con texto naranja oscuro: en letra pequeña, el blanco sobre naranja no llega a 4,5:1 */}
             <p className="inline-block rounded-full bg-white px-3 pt-1.5 pb-1 !font-sans !text-sm !font-extrabold uppercase !tracking-widest !text-[#ad2f00] !mb-5">{c.etiqueta}</p>
             <h1 className="como-h2 mb-6 leading-tight tracking-tight text-balance !text-white">{c.titulo}</h1>
-            <p className="font-sans text-xl md:text-2xl font-bold leading-snug text-white max-w-3xl">{c.bajada}</p>
+            <p className="font-sans !text-2xl font-bold !leading-snug text-white max-w-3xl">{c.bajada}</p>
             </div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-anthro md:aspect-[4/3]">
               <img src={foto('familia')} alt={c.fotoAlt} width={900} height={675} fetchPriority="high" className="h-full w-full object-cover" />
@@ -181,6 +181,20 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* Por qué importa en los países hispanohablantes (resumen de la Teoría del Cambio) */}
+        <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
+          <h2 className={`${tituloSeccion} mb-8`}>{c.espanol.titulo}</h2>
+          <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+            {c.espanol.puntos.map((p) => (
+              <li key={p.titulo} className="rounded-anthro border border-secundarios-gray border-t-4 !border-t-principal bg-white p-5 dark:border-white/10 dark:bg-white/5">
+                <h3 className="!m-0 !mb-2 !text-xl !leading-snug text-balance text-secundarios-dark dark:text-secundarios-light">{p.titulo}</h3>
+                <p className={`${textoBase} !m-0`}>{p.texto}</p>
+              </li>
+            ))}
+          </ul>
+          <p className={`${textoBase} mt-6 font-bold`}><ConEnlaces texto={c.espanol.enlace} lang={lang} /></p>
         </section>
 
         {/* Respuestas */}
