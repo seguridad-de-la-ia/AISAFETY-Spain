@@ -89,7 +89,17 @@
       "statusCode": 301
     },
     {
+      "source": "/biblioteca-papers/",
+      "destination": "/biblioteca",
+      "statusCode": 301
+    },
+    {
       "source": "/biblioteca-papers/:path+",
+      "destination": "/biblioteca/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/biblioteca-papers/:path+/",
       "destination": "/biblioteca/:path+",
       "statusCode": 301
     },
@@ -99,7 +109,17 @@
       "statusCode": 301
     },
     {
+      "source": "/en/biblioteca-papers/",
+      "destination": "/en/biblioteca",
+      "statusCode": 301
+    },
+    {
       "source": "/en/biblioteca-papers/:path+",
+      "destination": "/en/biblioteca/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/biblioteca-papers/:path+/",
       "destination": "/en/biblioteca/:path+",
       "statusCode": 301
     },
