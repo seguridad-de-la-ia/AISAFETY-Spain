@@ -1,0 +1,14 @@
+---
+// src/pages/en/biblioteca/index.astro
+import Layout from '../../../layouts/Layout.astro';
+import BibliotecaHub from '../../../components/pages/BibliotecaHub.tsx';
+import { getCollection } from 'astro:content';
+
+const allPapers = await getCollection('papersEn');
+const papers = allPapers.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const fichas = (await getCollection('fichas')).sort((a, b) => a.data.numero.localeCompare(b.data.numero));
+---
+
+<Layout lang="en" title="Open access library | AI safety España" description="Editorials and fact sheets by iaS on AI safety. The fact sheets are in Spanish." ogImage="/og/biblioteca-en.jpg" ogImageAlt="Open access library, iaS">
+  <BibliotecaHub lang="en" papers={papers} fichas={fichas} client:load />
+</Layout>

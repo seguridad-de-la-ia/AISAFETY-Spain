@@ -157,6 +157,11 @@ export const translations = {
     },
     biblioteca: {
       title: "Biblioteca abierta",
+      tipos: { todo: "Todo", editorial: "Editorial", ficha: "Ficha informativa" },
+      filtrar: "Filtrar por tipo",
+      apartados: { editoriales: "Editoriales", fichas: "Fichas informativas", legislacion: "Legislación y gobernanza" },
+      legislacionTexto: "Aquí se publicará el seguimiento de la legislación y la gobernanza de la IA en España y la UE.",
+      fuenteOriginal: "Fuente original",
       masLecturasTitle: "Más lecturas en español",
       masLecturasText: "Babel Translation traduce artículos de seguridad de la IA de METR, Redwood Research y otras fuentes.",
       masLecturasCta: "Ver sus traducciones",
@@ -349,6 +354,11 @@ export const translations = {
     },
     biblioteca: {
       title: "Open access library",
+      tipos: { todo: "All", editorial: "Editorial", ficha: "Fact sheet" },
+      filtrar: "Filter by type",
+      apartados: { editoriales: "Editorials", fichas: "Fact sheets (in Spanish)", legislacion: "Legislation and governance" },
+      legislacionTexto: "This section will track AI legislation and governance in Spain and the EU.",
+      fuenteOriginal: "Original source",
       masLecturasTitle: "More reading in Spanish",
       masLecturasText: "Babel Translation translates AI safety articles from METR, Redwood Research and other sources.",
       masLecturasCta: "See their translations",

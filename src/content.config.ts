@@ -45,6 +45,20 @@ const papersEnCollection = defineCollection({
   }),
 });
 
+// Fichas informativas de la Biblioteca abierta (solo en español). El texto es el de Notion, página «Briefs», sin cambios.
+const fichasCollection = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/fichas' }),
+  schema: z.object({
+    title: z.string(),
+    etiqueta: z.string(),
+    numero: z.string(),
+    fuente: z.string(),
+    fecha: z.string(),
+    publishDate: z.date(),
+    originalUrl: z.string().url(),
+  }),
+});
+
 const visionCollection = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/vision' }),
   schema: z.object({
@@ -115,6 +129,7 @@ const avisoLegalCollection = defineCollection({
 export const collections = {
   papers: papersCollection,
   papersEn: papersEnCollection,
+  fichas: fichasCollection,
   mision: misionCollection,
   vision: visionCollection,
   teoriaDelCambio: teoriaDelCambioCollection,

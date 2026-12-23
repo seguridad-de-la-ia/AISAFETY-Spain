@@ -232,7 +232,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     quien: [
       {
         titulo: 'Qué hacemos',
-        texto: 'iaS es el punto de encuentro en español sobre seguridad de la IA: traducimos con revisión humana investigación de referencia y la publicamos en abierto en la [Biblioteca](/biblioteca-papers); cada semana explicamos lo que pasa en la IA en [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas); organizamos encuentros en línea y presenciales, y llevamos ese conocimiento a quienes deciden. [Más sobre lo que hacemos](/que-hacemos).',
+        texto: 'iaS es el punto de encuentro en español sobre seguridad de la IA: traducimos con revisión humana investigación de referencia y la publicamos en abierto en la [Biblioteca](/biblioteca); cada semana explicamos lo que pasa en la IA en [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas); organizamos encuentros en línea y presenciales, y llevamos ese conocimiento a quienes deciden. [Más sobre lo que hacemos](/que-hacemos).',
       },
       {
         titulo: 'Con quién trabajamos',
@@ -425,7 +425,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     quien: [
       {
         titulo: 'What we do',
-        texto: 'iaS is the Spanish-language hub for AI safety. We translate reference research with human review and publish it openly in the [Library](/biblioteca-papers); every week we explain what is happening in AI in [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas-en); we organise online and in-person events, and we bring that knowledge to decision-makers. [More on what we do](/que-hacemos).',
+        texto: 'iaS is the Spanish-language hub for AI safety. We translate reference research with human review and publish it openly in the [Library](/biblioteca); every week we explain what is happening in AI in [Semana iaS](https://seguridaddelaia.substack.com/?utm_source=guia-fiestas-en); we organise online and in-person events, and we bring that knowledge to decision-makers. [More on what we do](/que-hacemos).',
       },
       {
         titulo: 'Who we work with',

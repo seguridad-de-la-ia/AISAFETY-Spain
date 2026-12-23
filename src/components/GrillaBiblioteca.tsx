@@ -31,8 +31,6 @@ interface GrillaBibliotecaProps {
 
 const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) => {
   return (
-    <section id="biblioteca-papers" className="py-8 md:py-16 px-4 md:px-8">
-      <div className="max-w-[1100px] mx-auto">
         <div className={`grid grid-cols-1 gap-6 ${papers.length === 1 ? 'max-w-2xl mx-auto' : 'md:grid-cols-2'}`}>
           {papers.length > 0 ? (
             papers.map((paper) => {
@@ -50,7 +48,7 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
               return (
                 <a 
                   key={paper.id}
-                  href={`/biblioteca-papers/${paper.slug || paper.id}`}
+                  href={`${lang === 'en' ? '/en' : ''}/biblioteca/${paper.id}`}
                   /* Aumentamos el padding aquí con p-8 md:p-10 */
                   className="group border border-neutral-300 dark:border-neutral-800 rounded-md p-8 md:p-10 flex flex-col justify-between bg-white dark:bg-transparent shadow-sm hover:shadow-lg transition-all"
                 >
@@ -58,6 +56,7 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
                     {/* Encabezado: Etiquetas (máximo 2) + Botón con Flecha */}
                     <div className="flex justify-between items-start mb-4 gap-2">
                       <div className="flex flex-wrap gap-2">
+                        <span className="font-sans text-xs font-bold text-principal-texto uppercase">{t.biblioteca.tipos.editorial} •</span>
                         {keywords.slice(0, 2).map((keyword, idx) => (
                           <span 
                             key={idx}
@@ -85,9 +84,9 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
                     </div>
 
                     {/* Título del Paper */}
-                    <h4 className="text-lg font-bold tracking-tight mb-2 my-8 leading-snug text-secundarios-dark dark:text-secundarios-light">
+                    <h3 className="como-h4 text-lg font-bold tracking-tight mb-2 my-8 leading-snug">
                       {title}
-                    </h4>
+                    </h3>
 
                     {/* Resumen corto */}
                     <p className="text-secundario-dark dark:text-secundario-light text-sm leading-relaxed line-clamp-14 mb-4">
@@ -112,8 +111,6 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
             </div>
           )}
         </div>
-      </div>
-    </section>
   );
 };
 

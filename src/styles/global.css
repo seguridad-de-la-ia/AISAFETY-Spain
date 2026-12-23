@@ -60,7 +60,8 @@ body {
 
 /* Los h4 van en el naranja de iaS, pero sobre una tarjeta oscura se queda en 2,7:1: en modo oscuro, el naranja de texto */
 .dark h4,
-.dark h2.como-h4 {
+.dark h2.como-h4,
+.dark h3.como-h4 {
   color: var(--color-principal-texto) !important;
 }
 
@@ -157,7 +158,8 @@ h1.como-h2:not(.text-balance) {
   text-wrap: wrap !important;
 }
 h1.como-h4,
-h2.como-h4 {
+h2.como-h4,
+h3.como-h4 {
   font-weight: 700 !important;
   line-height: 1.1 !important;
   font-size: clamp(1.0rem, 5vw, 1.5rem) !important;
@@ -165,7 +167,8 @@ h2.como-h4 {
   margin-bottom: 1rem !important;
 }
 h1.como-h4:not(.text-balance),
-h2.como-h4:not(.text-balance) {
+h2.como-h4:not(.text-balance),
+h3.como-h4:not(.text-balance) {
   text-wrap: wrap !important;
 }
 
