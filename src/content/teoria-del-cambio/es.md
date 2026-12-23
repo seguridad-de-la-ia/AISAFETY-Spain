@@ -38,6 +38,16 @@ Pedimos que se frene el desarrollo de la IA más avanzada hasta que se pueda dem
 
 ---
 
+## Por qué hemos elegido este camino
+
+- **Por qué en español.** De los grandes informes internacionales solo existe en español el resumen, y quienes preparan las decisiones necesitan más que eso.
+- **Por qué la incidencia primero.** A principios de 2027 un Gobierno nuevo fija su agenda de IA, y en mayo se celebra el Diálogo Global de la ONU; después será más difícil influir en esas decisiones.
+- **Por qué con las instituciones y con la sociedad.** Las decisiones las toman las instituciones, pero se sostienen mejor cuando hay personas informadas que las respaldan; por eso llevamos peticiones concretas a quien decide y, a la vez, abrimos el debate público con Semana iaS, los encuentros y los cursos.
+- **Por qué pedimos frenar.** Un panel de cuarenta científicos convocado por la ONU ha concluido, en julio de 2026, que la ciencia no puede garantizar que la IA avanzada no cause daños catastróficos.
+- **Por qué hablamos con todos los partidos.** Somos independientes, y estas decisiones durarán más que un Gobierno.
+
+---
+
 ## El cambio que buscamos
 
 Hablamos de tres riesgos: la pérdida de control sobre sistemas de IA, su uso para dañar, por ejemplo en biología, y su uso para concentrar el poder. El conocimiento cambia algo cuando llega a tiempo a quien prepara una decisión, en su idioma y con una petición concreta; por eso cada línea termina en la incidencia: un asesor que ha leído el kit y recibe el briefing puede llevar a su grupo una de nuestras cuatro peticiones.
@@ -78,4 +88,4 @@ Esta teoría se apoya en supuestos que ponemos a prueba, no que damos por hechos
 - **Octubre de 2027.** Primer balance público de lo conseguido.
 - **Antes de que acabe 2027.** Que estos riesgos se conozcan en español y entren en las decisiones de al menos una institución.
 
-**Súmate.** Lo que se decida en los próximos años nos afectará a todos, y hay sitio para cada cual: como lector, como traductor, como ponente o como financiador.
+**Súmate.** Lo que se decida en los próximos años nos afectará a todos, y hay sitio para cada cual: como lector, como traductor, como ponente o como financiador. Puedes [suscribirte a Semana iaS](https://seguridaddelaia.substack.com/), [colaborar como voluntario](/voluntariado) o, si quieres financiar este trabajo o dar una charla, [escribirnos](mailto:hola@aisafety.es).
