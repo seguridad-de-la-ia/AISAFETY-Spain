@@ -157,9 +157,9 @@ export const translations = {
     },
     biblioteca: {
       title: "Biblioteca abierta",
-      tipos: { todo: "Todo", editorial: "Editorial", ficha: "Ficha informativa" },
+      tipos: { todo: "Todo", editorial: "Editorial", ficha: "Ficha informativa", informe: "Informe" },
       filtrar: "Filtrar por tipo",
-      apartados: { editoriales: "Editoriales", fichas: "Fichas informativas", legislacion: "Legislación y gobernanza" },
+      apartados: { editoriales: "Editoriales", fichas: "Fichas informativas", informes: "Informes", legislacion: "Legislación y gobernanza" },
       legislacionTexto: "Aquí se publicará el seguimiento de la legislación y la gobernanza de la IA en España y la UE.",
       fuenteOriginal: "Fuente original",
       masLecturasTitle: "Más lecturas en español",
@@ -354,9 +354,9 @@ export const translations = {
     },
     biblioteca: {
       title: "Open access library",
-      tipos: { todo: "All", editorial: "Editorial", ficha: "Fact sheet" },
+      tipos: { todo: "All", editorial: "Editorial", ficha: "Fact sheet", informe: "Report" },
       filtrar: "Filter by type",
-      apartados: { editoriales: "Editorials", fichas: "Fact sheets (in Spanish)", legislacion: "Legislation and governance" },
+      apartados: { editoriales: "Editorials", fichas: "Fact sheets (in Spanish)", informes: "Reports", legislacion: "Legislation and governance" },
       legislacionTexto: "This section will track AI legislation and governance in Spain and the EU.",
       fuenteOriginal: "Original source",
       masLecturasTitle: "More reading in Spanish",
