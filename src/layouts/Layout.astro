@@ -157,6 +157,12 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
             url.searchParams.set('prefill_Origen web', origen());
             a.href = url.toString();
           }
+          // Boletín: se etiqueta el enlace para que Substack sepa que la visita viene de la web y de qué página
+          if (url.hostname === 'seguridaddelaia.substack.com' && !url.searchParams.has('utm_source')) {
+            url.searchParams.set('utm_source', 'aisafety_web');
+            url.searchParams.set('utm_campaign', pagina().replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'portada');
+            a.href = url.toString();
+          }
           for (var i = 0; i < reglas.length; i++) {
             if (reglas[i].test.test(url.hostname + url.pathname)) {
               track(reglas[i].evento, { pagina: pagina(), destino: url.hostname + url.pathname });
