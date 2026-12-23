@@ -38,6 +38,16 @@ We call for the development of the most advanced AI to be halted until it can be
 
 ---
 
+## Why we have chosen this path
+
+- **Why in Spanish.** Of the major international reports, only the summary exists in Spanish, and those who prepare decisions need more than that.
+- **Why advocacy first.** In early 2027 a new Government sets its AI agenda, and in May the UN holds its Global Dialogue; after that, influencing those decisions will be harder.
+- **Why both institutions and the public.** Institutions make the decisions, but those decisions hold up better when informed people support them; that is why we bring specific requests to decision-makers and, at the same time, open up public debate through Semana iaS, our events and our courses.
+- **Why we call for a halt.** In July 2026, a panel of forty scientists convened by the UN concluded that science cannot guarantee that advanced AI will not cause catastrophic harm.
+- **Why we talk to every party.** We are independent, and these decisions will outlast any one Government.
+
+---
+
 ## The change we seek
 
 We focus on three risks: loss of control over AI systems, their use to cause harm, for example in biology, and their use to concentrate power. Knowledge changes something when it reaches the person preparing a decision in time, in their language and with a concrete request; that is why every line ends in advocacy: an adviser who has read the kit and receives the briefing can take one of our four requests to their group.
@@ -78,4 +88,4 @@ This theory rests on assumptions that we test rather than take for granted: that
 - **October 2027.** Our first public review of what we have achieved.
 - **Before the end of 2027.** These risks are known in Spanish and inform the decisions of at least one institution.
 
-**Join us.** What is decided in the coming years will affect us all, and there is room for everyone: as a reader, translator, speaker or funder.
+**Join us.** What is decided in the coming years will affect us all, and there is room for everyone: as a reader, translator, speaker or funder. You can [subscribe to Semana iaS](https://seguridaddelaia.substack.com/) (in Spanish), [volunteer with us](/en/voluntariado) or, if you would like to fund this work or give a talk, [write to us](mailto:hola@aisafety.es).
