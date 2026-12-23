@@ -112,7 +112,7 @@ const documento = (lang) => {
   const resp = (r) => `<div class="resp"><div class="q">${r.q}</div><p>${txt(r.a)}</p></div>`;
   const pie = (n) => `<div class="pie"><span>${c.titulo} &ndash; iaS</span><span>${n}</span></div>`;
   const utm = lang === 'es' ? 'guia-fiestas' : 'guia-fiestas-en';
-  const ultima = c.respuestas.length - 1;
+  const corte = 8; // respuestas que caben en la página 3; las demás van en la 4
   const invitacion = 'discord.gg/gm6v9Cwa58';
 
   return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>${c.titulo} – iaS</title>
@@ -126,15 +126,17 @@ ${c.pasos
     (p, i) => `<div class="paso"><div class="num">${i + 1}</div><div><h3>${p.titulo}</h3>${p.texto ? `<p>${txt(p.texto)}</p>` : ''}${p.idea ? `<div class="idea">${p.idea}</div>` : ''}${p.dato ? `<p class="dato">${txt(p.dato)}</p>` : ''}${p.lista ? `<ul>${lista(p.lista.map((l) => txt(l, true)))}</ul>` : ''}</div></div>`,
   )
   .join('')}${pie(2)}</section>
-<section class="pag"><h2>${c.respuestasTitulo}</h2>${c.respuestas.slice(0, ultima).map(resp).join('')}${pie(3)}</section>
-<section class="pag">${resp(c.respuestas[ultima])}<h2 style="margin-top:8mm">${c.palabrasTitulo}</h2>
+<section class="pag"><h2>${c.respuestasTitulo}</h2>${c.respuestas.slice(0, corte).map(resp).join('')}${pie(3)}</section>
+<section class="pag">${c.respuestas.slice(corte).map(resp).join('')}<h2 style="margin-top:9mm">${c.espanol.titulo}</h2>
+<div class="quien">${c.espanol.puntos.map((q) => `<div><h3>${q.titulo}</h3><p>${txt(q.texto)}</p></div>`).join('')}</div><p style="margin-top:4mm"><b>${txt(c.espanol.enlace, true)}</b></p>${pie(4)}</section>
+<section class="pag"><h2>${c.palabrasTitulo}</h2>
 <table><thead><tr>${c.palabrasCabecera.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${c.palabras.map((f) => `<tr>${f.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
-<h2>${c.tuerceTitulo}</h2><ul class="tuerce">${destacados(c.tuerce)}</ul>${pie(4)}</section>
+<h2>${c.tuerceTitulo}</h2><ul class="tuerce">${destacados(c.tuerce)}</ul>${pie(5)}</section>
 <section class="pag"><h2>${c.discord.titulo}</h2><div class="wa">${c.discord.texto} <b><a href="https://${invitacion}">${invitacion}</a></b></div>
-<div class="tarjeta"><h2>${t.tarjeta}</h2><ol>${lista(t.puntos)}</ol><div class="fila"><img src="${imagen(`scripts/guia-pdf/qr-${lang}.svg`)}" alt="${t.qr}"><div class="ov">${t.boletin}<br><a href="https://seguridaddelaia.substack.com/?utm_source=${utm}">seguridaddelaia.substack.com</a></div></div></div>${pie(5)}</section>
+<div class="tarjeta"><h2>${t.tarjeta}</h2><ol>${lista(t.puntos)}</ol><div class="fila"><img src="${imagen(`scripts/guia-pdf/qr-${lang}.svg`)}" alt="${t.qr}"><div class="ov">${t.boletin}<br><a href="https://seguridaddelaia.substack.com/?utm_source=${utm}">seguridaddelaia.substack.com</a></div></div></div>${pie(6)}</section>
 <section class="pag"><h2>${c.quienTitulo}</h2><a class="patro" href="${abrir('/seminario-bluedot-impact')}"><span>${c.patrocinio}</span><img src="${imagen('src/assets/logos__bluedot_impact.svg')}" alt="BlueDot Impact"></a>
 <div class="quien">${c.quien.map((q) => `<div><h3>${q.titulo}</h3><p>${txt(q.texto)}</p></div>`).join('')}</div>
-<div class="fuentes"><h3>${c.fuentesTitulo}</h3><ol>${lista(c.fuentes.map((f) => `<a href="${f.url}">${f.texto}</a>`))}</ol></div>${pie(6)}</section>
+<div class="fuentes"><h3>${c.fuentesTitulo}</h3><ol>${lista(c.fuentes.map((f) => `<a href="${f.url}">${f.texto}</a>`))}</ol></div>${pie(7)}</section>
 </body></html>`;
 };
 
