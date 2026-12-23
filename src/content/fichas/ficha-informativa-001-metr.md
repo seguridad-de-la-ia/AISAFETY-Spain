@@ -6,6 +6,9 @@ fuente: "METR"
 fecha: "5 de noviembre de 2026"
 publishDate: 2026-11-05
 originalUrl: "https://metr.org/es/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+writtenBy: "Lucía Kubusch Ramírez"
+writtenByUrl: "https://www.linkedin.com/in/lucia-kubusch/"
+authorBio: "Jurista especializada en Derecho Tecnológico y graduada en Relaciones Internacionales y Derecho Internacional y Europeo, centra su interés en cómo la inteligencia artificial está transformando nuestras instituciones, derechos y sociedades. Su trabajo explora cuestiones de gobernanza, regulación y seguridad de la IA, así como los retos sociales y culturales asociados a su desarrollo. Actualmente participa en distintas iniciativas en este ámbito, desde una perspectiva que combina sus dimensiones jurídicas, sociales y éticas."
 ---
 
 **Informe:** Evaluación independiente de la aceleración de la I+D en IA en Anthropic en octubre de 2026.

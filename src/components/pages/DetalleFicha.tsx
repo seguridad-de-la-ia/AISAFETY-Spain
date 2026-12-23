@@ -6,7 +6,7 @@ import Footer from '@components/Footer';
 import JoinModal from '@components/JoinModal';
 
 // Ficha informativa de la Biblioteca abierta (src/content/fichas). Solo existe en español.
-const DetalleFicha: React.FC<{ title: string; etiqueta: string; children: React.ReactNode }> = ({ title, etiqueta, children }) => {
+const DetalleFicha: React.FC<{ title: string; etiqueta: string; autora: { nombre: string; url: string; bio: string }; children: React.ReactNode }> = ({ title, etiqueta, autora, children }) => {
   const t = translations.es;
   const [showModal, setShowModal] = useState(false);
 
@@ -28,6 +28,17 @@ const DetalleFicha: React.FC<{ title: string; etiqueta: string; children: React.
         <article className="prose dark:prose-invert max-w-none leading-relaxed font-serif">
           <div className="markdown-body ficha">{children}</div>
         </article>
+        {/* Autoría, como en las editoriales (DetallePaperWrapper) */}
+        <div className="border-t-3 border-principal pt-4 mt-10 text-neutral-600 dark:text-neutral-400">
+          <p className="!font-sans !text-base !leading-snug !mb-1">
+            <strong>{t.biblioteca.writtenBy}:</strong>{' '}
+            <a href={autora.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-principal-texto">
+              {autora.nombre}
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </p>
+          <p className="!font-sans !text-sm !leading-snug !mb-0">{autora.bio}</p>
+        </div>
       </main>
       <JoinModal
         isOpen={showModal}

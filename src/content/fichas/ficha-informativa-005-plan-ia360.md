@@ -6,6 +6,9 @@ fuente: "Plan IA360"
 fecha: "septiembre de 2026. Presentado el 21 de septiembre"
 publishDate: 2026-09-21
 originalUrl: "https://www.lamoncloa.gob.es/presidente/actividades/Documents/2026/20260920%20Plan%20IA360.pdf"
+writtenBy: "Lucía Kubusch Ramírez"
+writtenByUrl: "https://www.linkedin.com/in/lucia-kubusch/"
+authorBio: "Jurista especializada en Derecho Tecnológico y graduada en Relaciones Internacionales y Derecho Internacional y Europeo, centra su interés en cómo la inteligencia artificial está transformando nuestras instituciones, derechos y sociedades. Su trabajo explora cuestiones de gobernanza, regulación y seguridad de la IA, así como los retos sociales y culturales asociados a su desarrollo. Actualmente participa en distintas iniciativas en este ámbito, desde una perspectiva que combina sus dimensiones jurídicas, sociales y éticas."
 ---
 
 **Publicación:** Plan IA360.

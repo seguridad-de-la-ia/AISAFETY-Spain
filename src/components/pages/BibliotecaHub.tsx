@@ -5,11 +5,12 @@ import Navbar from '@components/Navbar';
 import BibliotecaHero from '@components/BibliotecaHero';
 import GrillaBiblioteca from '@components/GrillaBiblioteca';
 import GrillaFichas, { type FichaEntry } from '@components/GrillaFichas';
+import GrillaInformes from '@components/GrillaInformes';
 import Footer from '@components/Footer';
 import JoinModal from '@components/JoinModal';
 
 type Language = 'es' | 'en';
-type Filtro = 'todo' | 'editorial' | 'ficha';
+type Filtro = 'todo' | 'editorial' | 'ficha' | 'informe';
 
 interface PaperData {
   title: string;
@@ -78,19 +79,27 @@ const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers, fichas }) =
             {chip('todo', t.biblioteca.tipos.todo)}
             {chip('editorial', t.biblioteca.tipos.editorial)}
             {chip('ficha', t.biblioteca.tipos.ficha)}
+            {chip('informe', t.biblioteca.tipos.informe)}
           </div>
 
-          {filtro !== 'ficha' && (
+          {(filtro === 'todo' || filtro === 'editorial') && (
             <section id="editoriales" aria-labelledby="t-editoriales" className="scroll-mt-navbar">
               <h2 id="t-editoriales" className={tituloApartado}>{t.biblioteca.apartados.editoriales}</h2>
               <GrillaBiblioteca papers={papers} lang={lang} t={t} />
             </section>
           )}
 
-          {filtro !== 'editorial' && (
+          {(filtro === 'todo' || filtro === 'ficha') && (
             <section id="fichas-informativas" aria-labelledby="t-fichas" className="scroll-mt-navbar">
               <h2 id="t-fichas" className={tituloApartado}>{t.biblioteca.apartados.fichas}</h2>
               <GrillaFichas fichas={fichas} lang={lang} t={t} />
+            </section>
+          )}
+
+          {(filtro === 'todo' || filtro === 'informe') && (
+            <section id="informes" aria-labelledby="t-informes" className="scroll-mt-navbar">
+              <h2 id="t-informes" className={tituloApartado}>{t.biblioteca.apartados.informes}</h2>
+              <GrillaInformes lang={lang} t={t} />
             </section>
           )}
 
