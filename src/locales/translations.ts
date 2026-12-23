@@ -203,7 +203,7 @@ export const translations = {
     hero: {
       location: "",
       h1: "Spanish-language AI safety Hub",
-      h2: "**iaS** informs people in Spanish about the most serious risks of AI, reaching more people, faster, and calls for the development of the most advanced AI to slow down until it can be shown to be safe.",
+      h2: "**iaS** informs people in Spanish about the most serious risks of AI, reaching more people, faster, and calls for the development of the most advanced AI to be halted until it can be shown to be safe.",
       ctaPrimary: "What is AI safety?",
       ctaSecondary: "I want to be part of it!",
       ctaEvents: "See upcoming events",
@@ -224,7 +224,7 @@ export const translations = {
         text1: "The laboratories developing the world's most advanced AI are primarily located in the US, the UK, and China. Decisions about how it is deployed, who controls it, and what values it incorporates are, for the most part, made in english.",
         text2: "And there may not be much time.",
         text3: "Paul Christiano, who led AI safety at the US government's AI Safety Institute, thinks there is a real chance that within a year there will be AI systems much better than humans at almost everything. 650 million people speak Spanish, 44.9 million of them in the United States, where much of the future of AI is being decided, and almost everything known about these risks is in English. There, 61% of Latino voters already support pausing the most advanced AI until safety standards are in place, according to a YouGov poll for DDIA.",
-        text4: "iaS was born so that they know in time, and to call for a slowdown until it is safe.",
+        text4: "iaS was born so that they know in time, and to call for a halt until it is safe.",
         mapAlt: "Map of the 21 countries where Spanish is an official language: Spain, Equatorial Guinea, Mexico, Central America, the Spanish-speaking Caribbean and South America except Brazil and the Guianas.",
         mapCaption: "The 21 countries where Spanish is an official language",
     impactFigures: {
