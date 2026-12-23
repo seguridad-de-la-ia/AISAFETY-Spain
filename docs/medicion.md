@@ -32,7 +32,9 @@ Las inscripciones definitivas al curso se cuentan en Jotform; Umami mide cuánta
 
 ## De qué canal viene cada inscripción
 
-Al pulsar un enlace al formulario de voluntariado o a la lista de interés, `Layout.astro` rellena el campo «Origen web» de Airtable con `utm_source / utm_campaign` o, si no hay etiqueta, con la web de procedencia. Se ve en el formulario y la persona puede borrarlo. No se guarda nada en su dispositivo, así que quien pasa antes por otra página nuestra sale como `aisafety.es`. El formulario de Jotform del curso todavía no recibe el origen.
+Al pulsar un enlace al formulario de voluntariado o a la lista de interés, `Layout.astro` rellena el campo «Origen web» de Airtable con `utm_source / utm_campaign` o, si no hay etiqueta, con la web de procedencia. Se ve en el formulario y la persona puede borrarlo. No se guarda nada en su dispositivo, así que quien pasa antes por otra página nuestra sale como `aisafety.es`. El formulario de Jotform, que solo se usó para la cohorte de enero de 2027, no recibe el origen.
+
+Los enlaces al boletín (`seguridaddelaia.substack.com`) reciben al pulsarlos `utm_source=aisafety_web` y, en `utm_campaign`, la página de la que salen (`portada`, `delegaciones-madrid`…), salvo que ya lleven etiqueta propia, como los de la guía de fiestas. Las altas por fuente se ven en Substack, en Analíticas → Fuentes.
 
 ## Qué no se mide
 
