@@ -44,7 +44,7 @@ const { Content } = await render(ficha ?? paper);
   ogImageAlt={`${ficha.data.title}, iaS`}
   soloEspanol
 >
-  <DetalleFicha title={ficha.data.title} etiqueta={ficha.data.etiqueta} client:load>
+  <DetalleFicha title={ficha.data.title} etiqueta={ficha.data.etiqueta} autora={{ nombre: ficha.data.writtenBy, url: ficha.data.writtenByUrl, bio: ficha.data.authorBio }} client:load>
     <Content />
   </DetalleFicha>
 </Layout>

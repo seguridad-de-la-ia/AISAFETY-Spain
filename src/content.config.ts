@@ -56,6 +56,9 @@ const fichasCollection = defineCollection({
     fecha: z.string(),
     publishDate: z.date(),
     originalUrl: z.string().url(),
+    writtenBy: z.string(),
+    writtenByUrl: z.string().url(),
+    authorBio: z.string(),
   }),
 });
 
