@@ -13,9 +13,9 @@ export const calendarioRedUrl = 'https://luma.com/rediaS';
 
 export const redContent = {
   es: {
-    seoTitle: 'Red | iaS',
+    seoTitle: 'Red internacional de seguridad de la IA en español | iaS',
     description:
-      'La red de iaS: grupos locales donde conocer, en español, a personas que trabajan en seguridad de la IA, y nodos y redes aliados en el resto del mundo.',
+      'La red internacional de iaS conecta en español a quienes trabajan en seguridad de la IA, con sedes en Madrid, Valencia y Barcelona y aliados en otros países.',
     canonical: 'https://aisafety.es/red',
     mapTitle: 'El español en el mundo',
     // Párrafo de contexto bajo el mapa. Cada trozo con `href` es un enlace a la fuente
