@@ -3,7 +3,9 @@
 // frontmatter de ese archivo (la página lo comprueba al compilar). Solo existe en español.
 export const queEsLaSeguridadDeLaIaContent = {
   es: {
-    seoTitle: 'Por qué importa la seguridad de la IA | iaS',
+    seoTitle: 'Qué es la seguridad de la IA y qué riesgos aborda | iaS',
+    // Descripción para buscadores (la entradilla visible es `subtitle`)
+    seoDescription: 'La seguridad de la IA busca evitar que los sistemas avanzados causen daños graves. Te explicamos sus tres grandes riesgos, con ejemplos y en español.',
     breadcrumbParent: 'Aprender',
     breadcrumbParentHref: '/#eventos',
     breadcrumbCurrent: 'Qué es la seguridad de la IA',
