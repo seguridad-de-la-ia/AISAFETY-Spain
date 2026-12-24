@@ -104,6 +104,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
         // Artículo introductorio: solo existe en español
         ...(lang === 'es' ? [
           { label: "Qué es la seguridad de la IA", path: "/que-es-la-seguridad-de-la-ia", highlight: true },
+          { label: "Riesgos de la IA", path: "/riesgos-de-la-ia" },
           { label: "Mapa conceptual", path: "/mapa-conceptual" },
         ] : []),
         { label: t.seminario?.submenu || "Seminario BlueDot", path: "/seminario-bluedot-impact" },
