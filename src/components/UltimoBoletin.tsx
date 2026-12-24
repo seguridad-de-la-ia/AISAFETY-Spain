@@ -20,9 +20,12 @@ const UltimoBoletin: React.FC<{ lang: 'es' | 'en' }> = ({ lang }) => (
     rel="noopener noreferrer"
     className="inline-flex items-center gap-2 max-w-full mb-4 md:mb-6 bajo:mb-2 px-3 py-1.5 rounded-2xl sm:rounded-full border border-secundarios-dark/15 dark:border-secundarios-light/20 bg-white/70 dark:bg-white/5 font-sans text-sm text-secundarios-dark dark:text-secundarios-light no-underline hover:border-principal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal"
   >
-    <span className="shrink-0 font-bold text-principal-texto">Semana iaS</span>
-    <span className="shrink-0 font-semibold">{fechaBoletin(lang)}</span>
-    <span className="min-w-0 text-left line-clamp-2 sm:line-clamp-1">{boletin.titulo}</span>
+    {/* En el móvil, todo seguido como un texto para que el titular se lea entero; desde sm, en una sola línea */}
+    <span className="min-w-0 text-left sm:flex sm:items-center sm:gap-2">
+      <span className="shrink-0 whitespace-nowrap font-bold text-principal-texto">Semana iaS</span>{' '}
+      <span className="shrink-0 whitespace-nowrap font-semibold">{fechaBoletin(lang)}</span>{' '}
+      <span className="min-w-0 sm:line-clamp-1">{boletin.titulo}</span>
+    </span>
     <span className="sr-only">{lang === 'es' ? '(se abre en una pestaña nueva)' : '(opens in a new tab; in Spanish)'}</span>
     <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-principal-texto" />
   </a>
