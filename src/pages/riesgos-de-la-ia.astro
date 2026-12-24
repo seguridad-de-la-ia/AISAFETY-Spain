@@ -1,0 +1,56 @@
+---
+// src/pages/riesgos-de-la-ia.astro
+// El texto está en src/content/que-es-la-seguridad-de-la-ia/riesgos.md: comparte carpeta con ese artículo para usar
+// la misma colección y el mismo formato (ver src/plugins/hast-vision.mjs). Solo existe en español.
+import { getEntry, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import DocumentPage from '../components/pages/DocumentPage.tsx';
+import { slugSinTildes } from '../utils/slugSinTildes.mjs';
+
+const entry = (await getEntry('queEsLaSeguridadDeLaIa', 'riesgos'))!;
+const { title, description, canonical } = entry.data;
+const seoTitle = 'Riesgos de la IA: cuáles son y qué se sabe de ellos | iaS';
+const datePublished = '2026-12-25';
+const { Content, headings } = await render(entry);
+// Índice: solo las secciones (h2)
+const entradas = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ depth: 2 as const, slug: slugSinTildes(h.text), text: h.text }));
+const header = {
+  breadcrumbParent: 'Qué es la seguridad de la IA',
+  breadcrumbParentHref: '/que-es-la-seguridad-de-la-ia',
+  breadcrumbCurrent: title,
+  eyebrow: 'Seguridad de la IA',
+  title,
+  subtitle: description,
+};
+
+// Datos estructurados del artículo (schema.org), para buscadores
+const articuloJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'es',
+  datePublished,
+  mainEntityOfPage: canonical,
+  url: canonical,
+  author: { '@type': 'Organization', name: 'iaS', url: 'https://aisafety.es' },
+  publisher: { '@type': 'Organization', name: 'iaS', url: 'https://aisafety.es' },
+};
+---
+
+<Layout lang="es" title={seoTitle} description={description} ogTitle={seoTitle} ogDescription={description} canonicalUrl={canonical} soloEspanol>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articuloJsonLd)} />
+  </Fragment>
+  <DocumentPage
+    lang="es"
+    header={header}
+    subject="Nuevo suscriptor desde Riesgos de la IA"
+    indice={{ titulo: 'Contenido', entradas }}
+    client:load
+  >
+    <Content />
+  </DocumentPage>
+</Layout>
