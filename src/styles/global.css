@@ -12,12 +12,12 @@
 
   --color-principal: #ff4500;
   /* PROHIBIDO en la versión clara: los grises #333333 y #f2f2f2 solo se usan en la versión oscura (ver .dark y docs/kit-de-marca.md).
-     Aquí «dark» es el color del texto y «light», el del fondo de la página: el amarillo de la marca muy rebajado, para que las tarjetas blancas destaquen. */
+     Aquí «dark» es el color del texto y «light», el del fondo de la página. El color lo ponen los degradados suaves (.suave-*). */
   --color-secundarios-dark: #000000;
-  --color-secundarios-light: #fff7e1;
-  /* Fondo de franjas, fotos con texto encima y botones oscuros: morado en claro, gris oscuro en oscuro */
-  --color-fondo-fuerte: #662d91;
-  --color-secundarios-gray: #ffe7a8;
+  --color-secundarios-light: #ffffff;
+  /* Fondo de botones y filtros activos con texto blanco: naranja oscuro en claro, gris oscuro en oscuro */
+  --color-fondo-fuerte: #ad2f00;
+  --color-secundarios-gray: #e4e7ec;
   --color-terciarios-green: #aeef0f;
   --color-terciarios-blue: #0b0bf4;
   --color-cuartos-yellow: #ffc00b;
@@ -78,6 +78,23 @@ body {
 .dark h2.como-h4,
 .dark h3.como-h4 {
   color: var(--color-principal-texto) !important;
+}
+
+/* Degradados suaves de la versión clara: de un gris casi blanco a un tono muy rebajado de la paleta, siempre con texto negro.
+   En la versión oscura no se aplican: cada bloque pone su fondo con dark:. */
+html:not(.dark) .suave-gris, html:not(.dark) .tarjetas-suaves > div { background-image: linear-gradient(180deg, #f8f9fb, #eceff4); }
+html:not(.dark) .suave-naranja { background-image: linear-gradient(180deg, #f8f9fb, #ffe0d5); }
+html:not(.dark) .suave-morado { background-image: linear-gradient(180deg, #f8f9fb, #e6dcf2); }
+html:not(.dark) .suave-rosa { background-image: linear-gradient(180deg, #f8f9fb, #ffe0f3); }
+html:not(.dark) .suave-verde { background-image: linear-gradient(180deg, #f8f9fb, #e6f5c6); }
+html:not(.dark) .suave-melocoton { background-image: linear-gradient(180deg, #f8f9fb, #ffe8cf); }
+html:not(.dark) .bg-secundarios-gray { background: linear-gradient(180deg, #f8f9fb, #ece9f4); }
+/* Cabecera de cada página: el mismo degradado, que se funde con el blanco */
+html:not(.dark) main { background-image: linear-gradient(180deg, #f8f9fb 0, #ffeae2 34rem, #ffffff 62rem); background-repeat: no-repeat; }
+/* Bloques escritos para fondo oscuro que en la versión clara llevan foto o degradado claro: el texto blanco pasa a negro, menos en los botones */
+@layer base { /* en «base», su !important gana al de las utilidades (!text-white) */
+  html:not(.dark) .texto-claro-a-negro [class*='text-white']:not(.bg-principal),
+  html:not(.dark) .texto-claro-a-negro[class*='text-white'] { color: #000000 !important; }
 }
 
 /* El nombre de la marca no se transforma nunca a mayúsculas ("iaS", no "IAS") */
