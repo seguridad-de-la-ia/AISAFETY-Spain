@@ -26,13 +26,15 @@ interface DocumentPageProps {
   subject: string;
   // Índice de contenidos opcional (columna fija a la izquierda en escritorio; desplegable arriba en móvil)
   indice?: { titulo: string; entradas: readonly EntradaIndice[] };
+  // Foto de la cabecera (las páginas legales no llevan)
+  foto?: { src: string; width: number; height: number; alt: string };
   children: React.ReactNode;
 }
 
 // Página de un documento fundacional (Visión, Teoría del Cambio...). Cabecera con migas, sobretítulo, H1 y subtítulo;
 // debajo, el documento en Markdown (children, ya renderizado en la compilación) en una columna centrada. Misma
 // estructura que la página de visión de Safe AI Netherlands, con los tokens de diseño de iaS.
-const DocumentPage: React.FC<DocumentPageProps> = ({ lang, header: content, subject, indice, children }) => {
+const DocumentPage: React.FC<DocumentPageProps> = ({ lang, header: content, subject, indice, foto, children }) => {
   const t = translations[lang];
   const langPrefix = lang === 'es' ? '' : '/en';
   const [showModal, setShowModal] = useState(false);
@@ -42,8 +44,8 @@ const DocumentPage: React.FC<DocumentPageProps> = ({ lang, header: content, subj
       <Navbar lang={lang} />
 
       <main className="bg-secundarios-light dark:bg-secundarios-dark min-h-screen transition-colors duration-300">
-        <header className="pt-36 pb-16 md:pt-44 md:pb-20 px-6 md:px-12 lg:px-8 bg-secundarios-gray/50 dark:bg-white/5">
-          <div className="mx-auto w-full max-w-7xl">
+        <header className="pt-32 md:pt-40 px-6 md:px-12 lg:px-8">
+          <div className={`mx-auto w-full max-w-7xl ${foto ? 'grid lg:grid-cols-[6fr_5fr] gap-8 lg:gap-12 items-center' : ''}`}>
             <div className="max-w-3xl">
               <nav
                 aria-label="breadcrumb"
@@ -66,11 +68,12 @@ const DocumentPage: React.FC<DocumentPageProps> = ({ lang, header: content, subj
                 {content.subtitle}
               </p>
             </div>
+            {foto && <img src={foto.src} width={foto.width} height={foto.height} alt={foto.alt} fetchPriority="high" className="w-full aspect-[3/2] rounded-[28px] object-cover" />}
           </div>
         </header>
 
         {indice ? (
-          <div className="px-6 md:px-12 lg:px-8 py-20">
+          <div className="px-6 md:px-12 lg:px-8 py-14 md:py-20">
             <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
               <aside className="hidden lg:block">
                 <IndiceContenido titulo={indice.titulo} entradas={indice.entradas} />
@@ -84,8 +87,8 @@ const DocumentPage: React.FC<DocumentPageProps> = ({ lang, header: content, subj
             </div>
           </div>
         ) : (
-          <div className="px-6 md:px-12 lg:px-8 py-20">
-            <div className="mx-auto max-w-3xl">
+          <div className="px-6 md:px-12 lg:px-8 py-14 md:py-20">
+            <div className="mx-auto max-w-4xl">
               <article className="doc-prose">{children}</article>
             </div>
           </div>
