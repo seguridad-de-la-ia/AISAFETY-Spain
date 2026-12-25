@@ -168,7 +168,7 @@ const ImpactFigures: React.FC<ImpactFiguresProps> = ({ data, sinTitulo = false }
     <div className={`${sinTitulo ? '' : 'mt-16 md:mt-24 space-y-6'} w-full`}>
       {!sinTitulo && <h4 className="text-secundarios-dark dark:text-secundarios-light">{data.title}</h4>}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-6">
         {items.map((item, idx) => {
           const isLastItem = idx === 4;
 
@@ -176,7 +176,7 @@ const ImpactFigures: React.FC<ImpactFiguresProps> = ({ data, sinTitulo = false }
             <div
               key={idx}
               className={`p-6 rounded-anthro bg-white dark:bg-white/5 border border-secundarios-dark/15 dark:border-secundarios-light/15 space-y-3 ${
-                isLastItem ? 'md:col-span-2' : ''
+                isLastItem ? 'sm:col-span-2 lg:col-span-3' : idx === 3 ? 'lg:col-span-3' : 'lg:col-span-2'
               }`}
             >
               {item.value.animate ? (
@@ -185,7 +185,7 @@ const ImpactFigures: React.FC<ImpactFiguresProps> = ({ data, sinTitulo = false }
                 <FadeInMilestone figure={item.value} delay={idx * 100} />
               )}
 
-              <p className="text-neutral-600 dark:text-white text-sm leading-relaxed line-clamp-4">
+              <p className="text-secundarios-dark dark:text-white text-sm leading-relaxed line-clamp-4">
                 {item.description}
               </p>
             </div>
