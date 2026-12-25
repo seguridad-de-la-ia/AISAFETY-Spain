@@ -109,6 +109,8 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
           { test: /instagram\.com/i, evento: 'click-instagram' }
         ];
         var pagina = function () { return location.pathname; };
+        // Dominios de las iniciativas que se enlazan en /red y en las delegaciones
+        var red = /(^|\.)(aismx\.org|aisafetycolombia\.org|aisafety\.pe|chais\.cl|baish\.com\.ar|enais\.co|aisafety\.com|women4aisafety\.com|lisbonaisafetyhub\.org|safeainetherlands\.org|cesia\.org|cegia\.org\.br|unyaisafety\.org|aisbar\.org)$/i;
 
         // El equipo no cuenta: abrir una vez aisafety.es/?medir=no en cada navegador (?medir=si lo deshace).
         // Umami lee esa marca; a los visitantes no se les guarda nada en el dispositivo.
@@ -170,6 +172,14 @@ const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https:
               track(reglas[i].evento, { pagina: pagina(), destino: url.hostname + url.pathname });
               return;
             }
+          }
+          // Iniciativas de la red: se etiqueta el enlace para que cada una vea en sus analíticas cuánta gente llega desde iaS
+          // (los enlaces llevan noreferrer y, sin etiqueta, la visita les sale como directa). No lleva ningún dato personal.
+          if (red.test(url.hostname) && !url.searchParams.has('utm_source')) {
+            url.searchParams.set('utm_source', 'aisafety.es');
+            url.searchParams.set('utm_medium', 'web');
+            url.searchParams.set('utm_campaign', pagina().replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'portada');
+            a.href = url.toString();
           }
           track('click-externo', { pagina: pagina(), destino: url.hostname });
         };
