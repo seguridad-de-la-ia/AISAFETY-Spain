@@ -21,6 +21,9 @@ export const redContent = {
     // Párrafo de contexto bajo el mapa. Cada trozo con `href` es un enlace a la fuente
     context: [
       { text: 'El mundo hispanohablante tiene peso propio en el debate internacional sobre la IA: una veintena de Estados con voto en la ONU, donde se celebra el Diálogo Global sobre la gobernanza de la IA.' },
+      { text: ' ' },
+      { text: 'Consulta qué iniciativas hay en cada país', href: '/seguridad-ia-en-espanol' },
+      { text: '.' },
     ],
     peopleLabel: 'Personas',
     orgsLabel: 'Organizaciones',

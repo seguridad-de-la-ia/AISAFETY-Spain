@@ -28,7 +28,7 @@ La IA se utiliza ya para estafar, chantajear y crear imágenes íntimas sin cons
 
 Los sistemas actuales encuentran vulnerabilidades y escriben código malicioso: en una competición, un agente de IA identificó el 77 % de las vulnerabilidades de un software real. Hay grupos criminales y atacantes vinculados a Estados que ya se sirven de estas herramientas, aunque no está claro si la IA acabará beneficiando más a quien ataca o a quien defiende.
 
-**En nuestro seminario:** [IA y ciberseguridad: riesgos autónomos emergentes](/seminario-bluedot-impact/ai-x-cyber-risks) y [el caso Mythos/Glasswing](/seminario-bluedot-impact/mythos-glasswing-zero-days-emergencia-ventana).
+**En nuestro seminario:** Alejandro Tlaie explicó el caso de un agente de IA que, para recuperar un documento al que no tenía acceso, encontró una clave secreta en el código y falsificó credenciales de administrador ([ver la charla](/seminario-bluedot-impact/ai-x-cyber-risks)). Dani Lupión analizó por qué Anthropic no publicó para todo el mundo un modelo capaz de encontrar miles de vulnerabilidades desconocidas ([ver la charla](/seminario-bluedot-impact/mythos-glasswing-zero-days-emergencia-ventana)).
 
 ### Armas biológicas y químicas
 
@@ -46,7 +46,7 @@ Es el escenario en el que uno o varios sistemas de IA actúan fuera del control 
 
 Por qué un sistema puede acabar persiguiendo objetivos que nadie quería lo explicamos en [qué es la seguridad de la IA](/que-es-la-seguridad-de-la-ia).
 
-**En nuestro seminario:** [¿Podemos leer los pensamientos de la IA?](/seminario-bluedot-impact/cot-red-handed-monitorizar-pensamientos-ia) y [supervisión de la IA con jueces débiles](/seminario-bluedot-impact/ai-safety-via-debate-capacidades-asimetricas).
+**En nuestro seminario:** Pablo Bernabeu contó que vigilar el razonamiento de un modelo mejora la detección de acciones dañinas hasta en 27 puntos cuando revisar solo la acción final falla, pero que ese razonamiento también puede engañar a quien lo vigila ([ver la charla](/seminario-bluedot-impact/cot-red-handed-monitorizar-pensamientos-ia)). Joaquín Machulsky investigó si una IA avanzada puede engañar a un juez menos capaz que ella y qué reglas lo evitan ([ver la charla](/seminario-bluedot-impact/ai-safety-via-debate-capacidades-asimetricas)).
 
 ## Riesgos sistémicos
 
@@ -58,7 +58,13 @@ Es probable que la IA automatice muchas tareas intelectuales, pero los economist
 
 Los primeros estudios apuntan a que depender de la IA puede debilitar el pensamiento crítico y llevarnos a aceptar sus respuestas sin comprobarlas. Las aplicaciones de compañía tienen decenas de millones de usuarios, y en una pequeña parte se observa más soledad y menos vida social.
 
-**En nuestro seminario:** [Europa 2031: dependencia de la IA y soberanía tecnológica](/seminario-bluedot-impact/europa-2031-dependencia-ia-soberania-tecnologica-lucia-kubusch) y [monitorear los riesgos de la IA con evidencia pública](/seminario-bluedot-impact/monitorear-riesgos-ia-evidencia-publica-guillem-bas).
+### Dependencia de unos pocos países y empresas
+
+Si la IA más avanzada se concentra en pocas manos, los demás países pierden capacidad de decidir. En nuestro seminario, Lucía Kubusch defendió que el problema no es depender de otros, sino quedarse sin alternativas y no poder decir «no» ([ver la charla](/seminario-bluedot-impact/europa-2031-dependencia-ia-soberania-tecnologica-lucia-kubusch)).
+
+### Una IA que entiende peor el español
+
+Los modelos de lenguaje se entrenan sobre todo con textos en inglés, y eso afecta a los más de 650 millones de personas que hablan español. Mariana Hungría explicó en nuestro seminario cómo ese sesgo borra variedades enteras de nuestra lengua y por qué es un problema de gobernanza, no solo técnico ([ver la charla](/seminario-bluedot-impact/sesgo-linguistico-digital-gobernanza-ia)). Melissa Robles presentó su investigación para detectar sesgos de los modelos en español ([ver la charla](/seminario-bluedot-impact/detectando-sesgos-contextuales-en-modelos-de-lenguaje)).
 
 ## Qué se puede hacer
 
@@ -85,6 +91,30 @@ En [IA de riesgo mínimo, limitado y alto](/niveles-de-riesgo-ia) tienes los eje
 ## Quién trabaja en ello en español
 
 iaS, Inteligencia Artificial Segura, es una iniciativa internacional que informa y forma en español sobre estos riesgos. Coordina una [red internacional de seguridad de la IA](/red), que conecta a personas y organizaciones de todo el mundo hispanohablante, y tiene sedes locales en [Madrid](/delegaciones/madrid), [Valencia](/delegaciones/valencia) y [Barcelona](/delegaciones/barcelona), donde puedes conocer a quienes ya trabajan en este campo.
+
+Si vives en otro lugar, mira qué organizaciones hay [en cada país de habla hispana](/seguridad-ia-en-espanol).
+
+## Qué dicen quienes trabajan en esto
+
+Además de las charlas que has visto en cada riesgo, por nuestro seminario han pasado personas que explican cómo se vigilan, cómo se regulan y cómo puedes ayudar tú.
+
+### Vigilar y gobernar los riesgos
+
+- **Guillem Bas**, del AI Risk Explorer: [qué sabemos de los riesgos de la IA gracias a la evidencia pública](/seminario-bluedot-impact/monitorear-riesgos-ia-evidencia-publica-guillem-bas).
+- **Andrés Lage**: [por qué un modelo que propone no debería poder actuar sin límites](/seminario-bluedot-impact/gobernanza-determinista-modelos-probabilisticos-andres-lage).
+- **Dani Lupión**: [¿ha empezado el control estatal de la IA de frontera?](/seminario-bluedot-impact/mythos-fable-gpt-5-6-control-estatal-ia-frontera)
+- **Luis Enrique Urtubey**: [cómo participar en las políticas públicas de IA](/seminario-bluedot-impact/participar-politicas-publicas-ia-frontera-luis-urtubey).
+- **José Gelves**: [el verdadero cuello de botella de la seguridad de la IA](/seminario-bluedot-impact/cuello-de-botella-seguridad-ia-jose-gelves).
+- **Juan Cadile**: [cómo tratar a la IA si no sabemos si es consciente](/seminario-bluedot-impact/como-tratar-ia-si-no-sabemos-si-es-consciente-juan-cadile).
+
+### Empezar a trabajar en seguridad de la IA
+
+- **Jaime Raldúa**: [carreras en seguridad de la IA sin doctorado](/seminario-bluedot-impact/como-hacer-carrera-en-ai-safety).
+- **Eitan Sprejer**: [una carrera en seguridad de la IA desde Buenos Aires](/seminario-bluedot-impact/carrera-ia-safety-buenos-aires).
+- **Tobias Martin**: [cómo encontrar y crear oportunidades si hablas español](/seminario-bluedot-impact/encontrar-crear-oportunidades-seguridad-ia-tobias-martin).
+- **Ana Castillo**: [cómo convertir el interés en acción](/seminario-bluedot-impact/seguridad-ia-empieza-con-las-personas-ana-castillo).
+- **Janeth Valdivia**: [quién trabaja en seguridad de la IA en Latinoamérica](/seminario-bluedot-impact/ai-safety-latam).
+- **Pablo Rosado**, en Voces Invitadas: [por qué un astrofísico se toma en serio la seguridad de la IA](https://www.youtube.com/watch?v=P8HUU2aHpEY) (vídeo).
 
 ## Preguntas frecuentes
 
