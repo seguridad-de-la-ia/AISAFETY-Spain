@@ -28,6 +28,8 @@ La IA se utiliza ya para estafar, chantajear y crear imágenes íntimas sin cons
 
 Los sistemas actuales encuentran vulnerabilidades y escriben código malicioso: en una competición, un agente de IA identificó el 77 % de las vulnerabilidades de un software real. Hay grupos criminales y atacantes vinculados a Estados que ya se sirven de estas herramientas, aunque no está claro si la IA acabará beneficiando más a quien ataca o a quien defiende.
 
+**En nuestro seminario:** [IA y ciberseguridad: riesgos autónomos emergentes](/seminario-bluedot-impact/ai-x-cyber-risks) y [el caso Mythos/Glasswing](/seminario-bluedot-impact/mythos-glasswing-zero-days-emergencia-ventana).
+
 ### Armas biológicas y químicas
 
 En 2025, varios desarrolladores publicaron sus modelos con protecciones adicionales porque no podían descartar que ayudaran a personas sin experiencia a fabricar este tipo de armas. Sigue siendo difícil saber cuánto frenan los obstáculos materiales, como conseguir los equipos y las sustancias.
@@ -44,6 +46,8 @@ Es el escenario en el que uno o varios sistemas de IA actúan fuera del control 
 
 Por qué un sistema puede acabar persiguiendo objetivos que nadie quería lo explicamos en [qué es la seguridad de la IA](/que-es-la-seguridad-de-la-ia).
 
+**En nuestro seminario:** [¿Podemos leer los pensamientos de la IA?](/seminario-bluedot-impact/cot-red-handed-monitorizar-pensamientos-ia) y [supervisión de la IA con jueces débiles](/seminario-bluedot-impact/ai-safety-via-debate-capacidades-asimetricas).
+
 ## Riesgos sistémicos
 
 ### Empleo
@@ -53,6 +57,8 @@ Es probable que la IA automatice muchas tareas intelectuales, pero los economist
 ### Autonomía de las personas
 
 Los primeros estudios apuntan a que depender de la IA puede debilitar el pensamiento crítico y llevarnos a aceptar sus respuestas sin comprobarlas. Las aplicaciones de compañía tienen decenas de millones de usuarios, y en una pequeña parte se observa más soledad y menos vida social.
+
+**En nuestro seminario:** [Europa 2031: dependencia de la IA y soberanía tecnológica](/seminario-bluedot-impact/europa-2031-dependencia-ia-soberania-tecnologica-lucia-kubusch) y [monitorear los riesgos de la IA con evidencia pública](/seminario-bluedot-impact/monitorear-riesgos-ia-evidencia-publica-guillem-bas).
 
 ## Qué se puede hacer
 
@@ -73,6 +79,8 @@ El [Reglamento europeo de IA](https://digital-strategy.ec.europa.eu/es/policies/
 - **Riesgo mínimo:** sin obligaciones nuevas, como los filtros de correo no deseado.
 
 Las obligaciones de los sistemas de alto riesgo se han aplazado al 2 de diciembre de 2027 y, para la IA integrada en productos regulados, al 2 de agosto de 2028.
+
+En [IA de riesgo mínimo, limitado y alto](/niveles-de-riesgo-ia) tienes los ejemplos, las obligaciones y las multas de cada nivel.
 
 ## Quién trabaja en ello en español
 

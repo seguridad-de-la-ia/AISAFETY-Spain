@@ -1,0 +1,56 @@
+---
+// src/pages/niveles-de-riesgo-ia.astro
+// El texto está en src/content/que-es-la-seguridad-de-la-ia/niveles-de-riesgo.md (misma colección y formato que
+// /riesgos-de-la-ia). Solo existe en español.
+import { getEntry, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import DocumentPage from '../components/pages/DocumentPage.tsx';
+import { slugSinTildes } from '../utils/slugSinTildes.mjs';
+
+const entry = (await getEntry('queEsLaSeguridadDeLaIa', 'niveles-de-riesgo'))!;
+const { title, description, canonical } = entry.data;
+const seoTitle = 'IA de riesgo mínimo, limitado y alto: qué es cada una | iaS';
+const datePublished = '2026-12-25';
+const { Content, headings } = await render(entry);
+// Índice: solo las secciones (h2)
+const entradas = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ depth: 2 as const, slug: slugSinTildes(h.text), text: h.text }));
+const header = {
+  breadcrumbParent: 'Riesgos de la IA',
+  breadcrumbParentHref: '/riesgos-de-la-ia',
+  breadcrumbCurrent: 'Niveles de riesgo',
+  eyebrow: 'Reglamento europeo de IA',
+  title,
+  subtitle: description,
+};
+
+// Datos estructurados del artículo (schema.org), para buscadores
+const articuloJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'es',
+  datePublished,
+  mainEntityOfPage: canonical,
+  url: canonical,
+  author: { '@type': 'Organization', name: 'iaS', url: 'https://aisafety.es' },
+  publisher: { '@type': 'Organization', name: 'iaS', url: 'https://aisafety.es' },
+};
+---
+
+<Layout lang="es" title={seoTitle} description={description} ogTitle={seoTitle} ogDescription={description} canonicalUrl={canonical} soloEspanol>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articuloJsonLd)} />
+  </Fragment>
+  <DocumentPage
+    lang="es"
+    header={header}
+    subject="Nuevo suscriptor desde Niveles de riesgo de la IA"
+    indice={{ titulo: 'Contenido', entradas }}
+    client:load
+  >
+    <Content />
+  </DocumentPage>
+</Layout>
