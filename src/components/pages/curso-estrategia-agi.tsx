@@ -101,7 +101,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
       <main className="pt-[72px] md:pt-[114px] bg-secundarios-light dark:bg-secundarios-dark min-h-screen transition-colors duration-300">
         {/* La foto empieza bajo la barra de navegación (transparente arriba del todo), para que el logo no se pierda */}
         {/* Portada: foto real de un evento de iaS a toda la anchura, título a la izquierda y tarjeta con la inscripción a la derecha */}
-        <section className="relative isolate overflow-hidden">
+        <section className="texto-claro-a-negro relative isolate overflow-hidden">
           <img
             src={fotoPortada.src}
             width={fotoPortada.width}
@@ -110,14 +110,15 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
             className="absolute inset-0 -z-10 h-full w-full object-cover"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-fondo-fuerte/95 via-fondo-fuerte/80 to-fondo-fuerte/50" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/90 to-white/85 lg:to-white/20 dark:from-secundarios-dark/95 dark:via-secundarios-dark/80 dark:to-secundarios-dark/40" aria-hidden="true" />
 
           <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24 pb-14 md:pb-20 grid grid-cols-1 xl:grid-cols-[1fr_24rem] gap-10 xl:gap-16 items-end">
             <div>
               {/* Logo de BlueDot (blanco: la portada es oscura en los dos modos). El SVG trae margen transparente (lienzo 261×101), que se compensa con margen negativo, como en la portada de la web */}
               <a href={CURSO_BLUEDOT} target="_blank" rel="noopener noreferrer" className="mb-8 inline-flex flex-col items-start gap-1 no-underline transition-opacity hover:opacity-80">
                 <span className="font-sans text-xs font-bold uppercase tracking-[0.12em] text-white/70">{content.curriculoDe}</span>
-                <img src={logoBlueDotBlanco.src} alt="BlueDot Impact" width={261} height={101} className="w-[200px] h-auto -my-[24px] -mx-[11px]" />
+                <img src={logoBlueDot.src} alt="BlueDot Impact" width={261} height={101} className="w-[200px] h-auto -my-[24px] -mx-[11px] dark:hidden" />
+                <img src={logoBlueDotBlanco.src} alt="BlueDot Impact" width={261} height={101} className="w-[200px] h-auto -my-[24px] -mx-[11px] hidden dark:block" />
               </a>
               <h5 className="mb-4 uppercase !text-white/90">{content.eyebrow}</h5>
               <h1 className="como-h2 mb-6 leading-tight tracking-tight text-balance !text-white">{content.pageTitle}</h1>
@@ -131,7 +132,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
               </p>
             </div>
 
-            <div className="rounded-anthro border border-white/15 bg-fondo-fuerte/85 backdrop-blur p-6 text-white shadow-anthro-elevated">
+            <div className="rounded-anthro border border-secundarios-gray dark:border-white/15 bg-white/90 dark:bg-secundarios-dark/85 backdrop-blur p-6 text-white shadow-anthro-elevated">
               <p className="font-sans font-semibold leading-snug mb-6">{content.heroCard}</p>
               <ProximaCohorte texto={textoCohorte} oscuro />
               <div className="mt-6 border-t border-white/15 pt-4">
@@ -261,7 +262,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
         </section>
 
         {/* Franja oscura con la llamada a inscribirse */}
-        <section className="bg-fondo-fuerte dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
+        <section className="suave-naranja texto-claro-a-negro dark:bg-secundarios-dark dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
           <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 text-center">
             <p className="font-sans text-white/80 mb-4">{content.bandaEyebrow}</p>
             <h2 className="!text-3xl md:!text-5xl !leading-tight text-balance !text-white mb-8">{content.bandaTitle}</h2>

@@ -146,7 +146,7 @@ const Red: React.FC<RedProps> = ({ lang }) => {
 
           {/* Cierre: tres formas de entrar en la red, diferenciadas por quién eres. Personas → directorio (acción principal);
               organizaciones → pedir que las añadamos; si no hay nodo cerca → crear una delegación */}
-          <section className="mt-16 md:mt-28 grid xl:grid-cols-3 gap-6 max-w-xl mx-auto xl:max-w-none [&>div]:flex [&>div]:flex-col [&>div]:items-center [&>div]:text-center [&>div]:px-5 [&>div]:py-8 md:[&>div]:px-6 [&>div]:rounded-anthro [&>div]:border [&>div]:border-secundarios-dark/10 dark:[&>div]:border-white/10 [&>div]:bg-white dark:[&>div]:bg-white/5">
+          <section className="tarjetas-suaves mt-16 md:mt-28 grid xl:grid-cols-3 gap-6 max-w-xl mx-auto xl:max-w-none [&>div]:flex [&>div]:flex-col [&>div]:items-center [&>div]:text-center [&>div]:px-5 [&>div]:py-8 md:[&>div]:px-6 [&>div]:rounded-[28px] dark:[&>div]:border dark:[&>div]:border-white/10 dark:[&>div]:bg-white/5">
             <div>
               <span className={etiqueta}>{content.peopleLabel}</span>
               <h2 className={tituloTarjeta}>{content.directoryTitle}</h2>
