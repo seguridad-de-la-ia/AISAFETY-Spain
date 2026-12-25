@@ -12,11 +12,11 @@
 
   --color-principal: #ff4500;
   /* PROHIBIDO en la versión clara: los grises #333333 y #f2f2f2 solo se usan en la versión oscura (ver .dark y docs/kit-de-marca.md).
-     Aquí «dark» es el color del texto y «light», el del fondo de la página. El color lo ponen los degradados suaves (.suave-*). */
+     Aquí «dark» es el color del texto y «light», el del fondo de la página. Es liso en todas las páginas: el color va solo en tarjetas y paneles (.suave-*). */
   --color-secundarios-dark: #000000;
-  --color-secundarios-light: #ffffff;
-  /* Fondo de botones y filtros activos con texto blanco: naranja oscuro en claro, gris oscuro en oscuro */
-  --color-fondo-fuerte: #ad2f00;
+  --color-secundarios-light: #f7f8fa;
+  /* Filtros activos con texto blanco: morado en claro, gris oscuro en oscuro */
+  --color-fondo-fuerte: #662d91;
   --color-secundarios-gray: #e4e7ec;
   --color-terciarios-green: #aeef0f;
   --color-terciarios-blue: #0b0bf4;
@@ -82,15 +82,25 @@ body {
 
 /* Degradados suaves de la versión clara: de un gris casi blanco a un tono muy rebajado de la paleta, siempre con texto negro.
    En la versión oscura no se aplican: cada bloque pone su fondo con dark:. */
-html:not(.dark) .suave-gris, html:not(.dark) .tarjetas-suaves > div { background-image: linear-gradient(180deg, #f8f9fb, #eceff4); }
-html:not(.dark) .suave-naranja { background-image: linear-gradient(180deg, #f8f9fb, #ffe0d5); }
-html:not(.dark) .suave-morado { background-image: linear-gradient(180deg, #f8f9fb, #e6dcf2); }
-html:not(.dark) .suave-rosa { background-image: linear-gradient(180deg, #f8f9fb, #ffe0f3); }
-html:not(.dark) .suave-verde { background-image: linear-gradient(180deg, #f8f9fb, #e6f5c6); }
-html:not(.dark) .suave-melocoton { background-image: linear-gradient(180deg, #f8f9fb, #ffe8cf); }
-html:not(.dark) .bg-secundarios-gray { background: linear-gradient(180deg, #f8f9fb, #ece9f4); }
-/* Cabecera de cada página: el mismo degradado, que se funde con el blanco */
-html:not(.dark) main { background-image: linear-gradient(180deg, #f8f9fb 0, #ffeae2 34rem, #ffffff 62rem); background-repeat: no-repeat; }
+html:not(.dark) .suave-naranja { background-image: linear-gradient(180deg, #ffffff, #ffc79f); }
+html:not(.dark) .suave-morado { background-image: linear-gradient(180deg, #ffffff, #d8c6ee); }
+html:not(.dark) .suave-rosa { background-image: linear-gradient(180deg, #ffffff, #ffc8e8); }
+html:not(.dark) .suave-verde { background-image: linear-gradient(180deg, #ffffff, #d6efa0); }
+html:not(.dark) .suave-melocoton { background-image: linear-gradient(180deg, #ffffff, #ffdac4); }
+/* Tarjetas en cuadrícula: cada una toma un tono según su posición, sin tocar cada componente */
+html:not(.dark) main .grid > :nth-child(5n + 1), html:not(.dark) main .tarjetas-suaves > :nth-child(3n + 1) { --tono: #ffc79f; }
+html:not(.dark) main .grid > :nth-child(5n + 2), html:not(.dark) main .tarjetas-suaves > :nth-child(3n + 2) { --tono: #d8c6ee; }
+html:not(.dark) main .grid > :nth-child(5n + 3), html:not(.dark) main .tarjetas-suaves > :nth-child(3n + 3) { --tono: #d6efa0; }
+html:not(.dark) main .grid > :nth-child(5n + 4) { --tono: #cfd9ea; }
+html:not(.dark) main .grid > :nth-child(5n + 5) { --tono: #ffc79f; }
+html:not(.dark) main :is(.rounded-anthro, .rounded-md).border.bg-white:not(input, button, textarea),
+html:not(.dark) main :is(.suave-gris, .tarjetas-suaves > div) {
+  background-image: linear-gradient(180deg, #ffffff, var(--tono, #d9dfea));
+  background-origin: border-box;
+  border-color: transparent;
+  border-radius: 24px;
+}
+html:not(.dark) main .bg-secundarios-gray { background: #e9ecf2; }
 /* Bloques escritos para fondo oscuro que en la versión clara llevan foto o degradado claro: el texto blanco pasa a negro, menos en los botones */
 @layer base { /* en «base», su !important gana al de las utilidades (!text-white) */
   html:not(.dark) .texto-claro-a-negro [class*='text-white']:not(.bg-principal),
@@ -596,3 +606,53 @@ h5,
 
 /* La cinta se mueve también con «reducir movimiento» activado (decisión de iaS): es un desplazamiento lento
    y el botón «Pausar fotos» permite pararla. */
+
+/* Documentos en bloques cortos (src/utils/plegarDocumento.mjs): cada apartado, una tarjeta con su idea a la vista y el resto plegado */
+.doc-prose:has(.doc-ficha) { max-width: none; }
+.doc-prose:has(.doc-ficha) .table-wrap,
+.doc-prose:has(.doc-ficha) :is(.mapa-idioma, .foto-doc) { margin-inline: 0; }
+.doc-prose .doc-ficha { border-radius: 28px; padding: 1.5rem; }
+.dark .doc-prose .doc-ficha { background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.15); }
+.doc-prose .doc-ficha > h2, .doc-prose .doc-seccion > h2 { margin-top: 0; }
+.doc-prose .doc-ficha > h3 { margin-top: 0; font-size: 1.375rem !important; line-height: 1.25 !important; }
+.doc-prose .doc-seccion { margin-top: 4rem; }
+.doc-prose .doc-seccion > .doc-fichas { margin-top: 1.75rem; }
+.doc-prose .doc-fichas { display: grid; gap: 1.25rem; align-items: start; }
+.doc-prose .doc-idea { font-size: 1.1875rem !important; line-height: 1.5 !important; }
+.doc-prose .doc-idea + *, .doc-prose .doc-mas + *, .doc-prose * + .doc-mas, .doc-prose .doc-puntos + p, .doc-prose .doc-ficha .table-wrap { margin-top: 1rem; }
+.doc-prose .doc-ficha .table-wrap { background: var(--color-secundarios-light); }
+.dark .doc-prose .doc-ficha .table-wrap { background: transparent; }
+.doc-prose .doc-ficha ul, .doc-prose .doc-ficha ol { margin-top: 0.75rem; }
+.doc-mas > summary { display: inline-flex; align-items: center; gap: 0.375rem; cursor: pointer; list-style: none; font-family: var(--font-sans); font-weight: 700; font-size: 1.0625rem; color: var(--color-principal-texto); }
+.doc-mas > summary::-webkit-details-marker { display: none; }
+.doc-mas > summary::after { content: ''; flex: none; width: 0.5rem; height: 0.5rem; margin-top: -0.25rem; border-right: 2.5px solid; border-bottom: 2.5px solid; rotate: 45deg; }
+.doc-mas[open] > summary::after { margin-top: 0.25rem; rotate: 225deg; }
+.doc-mas > div { padding-top: 0.75rem; }
+.doc-mas > div > * + * { margin-top: 1em; }
+.doc-puntos { display: grid; gap: 0.625rem; margin-top: 1.25rem; align-items: start; }
+.doc-puntos > .doc-mas { border-radius: 18px; padding: 1rem 1.25rem; background: #ffffff; }
+.dark .doc-puntos > .doc-mas { background: rgb(255 255 255 / 0.07); }
+.doc-puntos > .doc-mas > summary { display: flex; justify-content: space-between; gap: 1rem; color: inherit; }
+@media (min-width: 768px) {
+  .doc-prose .doc-ficha { padding: 2rem; }
+  .doc-prose .doc-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* La tarjeta que se abre ocupa todo el ancho, para leer sin columnas estrechas */
+  .doc-prose .doc-fichas > .doc-ficha:has(.doc-mas[open]), .doc-prose .doc-fichas > .doc-ficha:has(.table-wrap) { grid-column: 1 / -1; }
+  /* Si la última queda sola en su fila, la ocupa entera */
+  .doc-prose .doc-fichas > .doc-ficha:last-child:nth-child(odd), .doc-puntos > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .doc-puntos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doc-puntos > .doc-mas[open] { grid-column: 1 / -1; }
+}
+.doc-prose .doc-puntos > * { margin-top: 0; }
+.doc-enlace { border-radius: 18px; padding: 1rem 1.25rem; background: #ffffff; font-family: var(--font-sans); }
+.dark .doc-enlace { background: rgb(255 255 255 / 0.07); }
+.doc-prose .doc-enlace > p { font-family: var(--font-sans); font-weight: 700; line-height: 1.35 !important; }
+.doc-prose .doc-enlace > .doc-mas { margin-top: 0.5rem; }
+.doc-prose .doc-nota { margin-top: 1.5rem; }
+.doc-prose .doc-nota p { font-family: var(--font-sans); font-size: 0.9375rem !important; line-height: 1.5 !important; }
+.doc-prose .doc-breve > * + * { margin-top: 1.25em; }
+.doc-prose .doc-breve p { font-size: 1.375rem !important; line-height: 1.5 !important; max-width: none; }
+/* Al leer, líneas de ancho cómodo */
+.doc-prose .doc-ficha :is(p, li), .doc-prose .doc-seccion > p, .doc-intro :is(p, li) { max-width: 44rem; }
+/* En papel, todo desplegado */
+@media print { .doc-mas::details-content { content-visibility: visible; block-size: auto; } }
