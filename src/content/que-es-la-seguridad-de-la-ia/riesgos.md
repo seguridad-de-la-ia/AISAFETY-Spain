@@ -94,6 +94,28 @@ iaS, Inteligencia Artificial Segura, es una iniciativa internacional que informa
 
 Si vives en otro lugar, mira qué organizaciones hay [en cada país de habla hispana](/seguridad-ia-en-espanol).
 
+## Qué dicen quienes trabajan en esto
+
+Además de las charlas que has visto en cada riesgo, por nuestro seminario han pasado personas que explican cómo se vigilan, cómo se regulan y cómo puedes ayudar tú.
+
+### Vigilar y gobernar los riesgos
+
+- **Guillem Bas**, del AI Risk Explorer: [qué sabemos de los riesgos de la IA gracias a la evidencia pública](/seminario-bluedot-impact/monitorear-riesgos-ia-evidencia-publica-guillem-bas).
+- **Andrés Lage**: [por qué un modelo que propone no debería poder actuar sin límites](/seminario-bluedot-impact/gobernanza-determinista-modelos-probabilisticos-andres-lage).
+- **Dani Lupión**: [¿ha empezado el control estatal de la IA de frontera?](/seminario-bluedot-impact/mythos-fable-gpt-5-6-control-estatal-ia-frontera)
+- **Luis Enrique Urtubey**: [cómo participar en las políticas públicas de IA](/seminario-bluedot-impact/participar-politicas-publicas-ia-frontera-luis-urtubey).
+- **José Gelves**: [el verdadero cuello de botella de la seguridad de la IA](/seminario-bluedot-impact/cuello-de-botella-seguridad-ia-jose-gelves).
+- **Juan Cadile**: [cómo tratar a la IA si no sabemos si es consciente](/seminario-bluedot-impact/como-tratar-ia-si-no-sabemos-si-es-consciente-juan-cadile).
+
+### Empezar a trabajar en seguridad de la IA
+
+- **Jaime Raldúa**: [carreras en seguridad de la IA sin doctorado](/seminario-bluedot-impact/como-hacer-carrera-en-ai-safety).
+- **Eitan Sprejer**: [una carrera en seguridad de la IA desde Buenos Aires](/seminario-bluedot-impact/carrera-ia-safety-buenos-aires).
+- **Tobias Martin**: [cómo encontrar y crear oportunidades si hablas español](/seminario-bluedot-impact/encontrar-crear-oportunidades-seguridad-ia-tobias-martin).
+- **Ana Castillo**: [cómo convertir el interés en acción](/seminario-bluedot-impact/seguridad-ia-empieza-con-las-personas-ana-castillo).
+- **Janeth Valdivia**: [quién trabaja en seguridad de la IA en Latinoamérica](/seminario-bluedot-impact/ai-safety-latam).
+- **Pablo Rosado**, en Voces Invitadas: [por qué un astrofísico se toma en serio la seguridad de la IA](https://www.youtube.com/watch?v=P8HUU2aHpEY) (vídeo).
+
 ## Preguntas frecuentes
 
 ### ¿Qué es una IA segura?
