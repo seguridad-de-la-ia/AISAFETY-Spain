@@ -26,6 +26,6 @@ Copia del documento «Kit de marca y guía de estilos visuales». Quien cambie e
 
 ## Prohibido
 
-**Los grises #333333 y #f2f2f2 no se usan en la versión clara**: ni en fondos, ni en textos, ni en bordes, iconos, logos o imágenes. En la versión clara, el fondo es blanco y el texto, negro. El color lo ponen degradados suaves, de un gris casi blanco (#f8f9fb) a un tono muy rebajado de la paleta (clases `suave-` de `global.css`). Nada de bloques grandes de color plano ni de fondos amarillos. Tampoco se sustituyen por bloques negros.
+**Los grises #333333 y #f2f2f2 no se usan en la versión clara**: ni en fondos, ni en textos, ni en bordes, iconos, logos o imágenes. En la versión clara, el texto es negro y el color lo ponen degradados suaves, de blanco a un tono rebajado de la paleta, solo en tarjetas y paneles (ver `global.css`). El fondo de la página es liso (#f7f8fa), nunca un degradado. Las páginas largas van en bloques cortos con «Leer más», no en texto seguido. Nada de tarjetas blancas con borde gris. Los logos de otras organizaciones van siempre en su color. Nada de bloques grandes de color plano ni de fondos amarillos. Tampoco se sustituyen por bloques negros.
 
 En el código, estos colores están en `src/styles/global.css`.
