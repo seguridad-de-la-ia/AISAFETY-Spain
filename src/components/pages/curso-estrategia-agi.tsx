@@ -110,7 +110,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
             className="absolute inset-0 -z-10 h-full w-full object-cover"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-secundarios-dark/95 via-secundarios-dark/80 to-secundarios-dark/50" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-fondo-fuerte/95 via-fondo-fuerte/80 to-fondo-fuerte/50" aria-hidden="true" />
 
           <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24 pb-14 md:pb-20 grid grid-cols-1 xl:grid-cols-[1fr_24rem] gap-10 xl:gap-16 items-end">
             <div>
@@ -131,7 +131,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
               </p>
             </div>
 
-            <div className="rounded-anthro border border-white/15 bg-secundarios-dark/85 backdrop-blur p-6 text-white shadow-anthro-elevated">
+            <div className="rounded-anthro border border-white/15 bg-fondo-fuerte/85 backdrop-blur p-6 text-white shadow-anthro-elevated">
               <p className="font-sans font-semibold leading-snug mb-6">{content.heroCard}</p>
               <ProximaCohorte texto={textoCohorte} oscuro />
               <div className="mt-6 border-t border-white/15 pt-4">
@@ -261,7 +261,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
         </section>
 
         {/* Franja oscura con la llamada a inscribirse */}
-        <section className="bg-secundarios-dark dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
+        <section className="bg-fondo-fuerte dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
           <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 text-center">
             <p className="font-sans text-white/80 mb-4">{content.bandaEyebrow}</p>
             <h2 className="!text-3xl md:!text-5xl !leading-tight text-balance !text-white mb-8">{content.bandaTitle}</h2>
