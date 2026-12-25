@@ -11,8 +11,12 @@
   --font-serif: "Alegreya", serif;
 
   --color-principal: #ff4500;
-  --color-secundarios-dark: #333333;
-  --color-secundarios-light: #f2f2f2;
+  /* PROHIBIDO en la versión clara: los grises #333333 y #f2f2f2 solo se usan en la versión oscura (ver .dark y docs/kit-de-marca.md).
+     Aquí «dark» es el color del texto y «light», el del fondo de la página. */
+  --color-secundarios-dark: #000000;
+  --color-secundarios-light: #ffffff;
+  /* Fondo de franjas, fotos con texto encima y botones oscuros: morado en claro, gris oscuro en oscuro */
+  --color-fondo-fuerte: #662d91;
   --color-secundarios-gray: #e3e5e5;
   --color-terciarios-green: #aeef0f;
   --color-terciarios-blue: #0b0bf4;
@@ -61,6 +65,9 @@ body {
 /* Modo oscuro: tonos de texto con contraste suficiente (WCAG AA, 4,5:1) también sobre las tarjetas,
    que son más claras que el fondo (#474747): #ffa27f da 4,75:1 y #b4b9c2, 4,72:1 */
 .dark {
+  --color-secundarios-dark: #333333;
+  --color-secundarios-light: #f2f2f2;
+  --color-fondo-fuerte: #333333;
   --color-principal-texto: #ffa27f;
   --color-label-gray: #b4b9c2;
 }
@@ -232,13 +239,13 @@ h5,
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f2f2f2;
+  background: #ffffff;
 }
 .dark ::-webkit-scrollbar-track {
   background: #333333;
 }
 ::-webkit-scrollbar-thumb {
-  background: #333333;
+  background: var(--color-fondo-fuerte);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
