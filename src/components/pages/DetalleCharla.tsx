@@ -41,6 +41,19 @@ const DetalleCharla: React.FC<DetalleCharlaProps> = ({ lang, charlaId }) => {
       <Navbar lang={lang} />
       <main className="bg-secundarios-light dark:bg-secundarios-dark transition-colors duration-300">
         <CharlasSection charlaActivaProp={charlaActiva} lang={lang} />
+        {/* Enlaces a los artículos de fondo, que solo existen en español */}
+        {lang === 'es' && (
+          <section className="px-6 md:px-12 lg:px-8 pb-20">
+            <div className="mx-auto w-full max-w-7xl">
+              <p className="!mb-0 !text-lg !leading-relaxed text-secundarios-dark dark:text-secundarios-light">
+                Para situar esta charla, lee{' '}
+                <a href="/que-es-la-seguridad-de-la-ia" className="font-semibold underline underline-offset-4 hover:text-principal transition-colors">qué es la seguridad de la IA</a>
+                {' '}y cuáles son los{' '}
+                <a href="/riesgos-de-la-ia" className="font-semibold underline underline-offset-4 hover:text-principal transition-colors">riesgos de la IA</a>.
+              </p>
+            </div>
+          </section>
+        )}
       </main>
       
       <JoinModal
