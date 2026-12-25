@@ -1,0 +1,38 @@
+---
+// src/pages/seguridad-ia-en-espanol.astro
+// Iniciativas de seguridad de la IA en los 21 territorios donde el español es lengua oficial. El texto está en
+// src/content/que-es-la-seguridad-de-la-ia/paises.md (misma colección y formato que /riesgos-de-la-ia). Solo en español.
+import { getEntry, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import DocumentPage from '../components/pages/DocumentPage.tsx';
+import { slugSinTildes } from '../utils/slugSinTildes.mjs';
+
+const entry = (await getEntry('queEsLaSeguridadDeLaIa', 'paises'))!;
+const { title, description, canonical } = entry.data;
+const seoTitle = 'Seguridad de la IA en español, país por país | iaS';
+const { Content, headings } = await render(entry);
+// Índice: continentes (h2) y países (h3)
+const entradas = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ depth: h.depth as 2 | 3, slug: slugSinTildes(h.text), text: h.text }));
+const header = {
+  breadcrumbParent: 'Red iaS',
+  breadcrumbParentHref: '/red',
+  breadcrumbCurrent: 'País por país',
+  eyebrow: 'Red internacional',
+  title,
+  subtitle: description,
+};
+---
+
+<Layout lang="es" title={seoTitle} description={description} ogTitle={seoTitle} ogDescription={description} canonicalUrl={canonical} soloEspanol>
+  <DocumentPage
+    lang="es"
+    header={header}
+    subject="Nuevo suscriptor desde Seguridad de la IA país por país"
+    indice={{ titulo: 'Contenido', entradas }}
+    client:load
+  >
+    <Content />
+  </DocumentPage>
+</Layout>
