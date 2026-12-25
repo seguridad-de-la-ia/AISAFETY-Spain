@@ -70,7 +70,7 @@ export const BotonFormulario: React.FC<{ texto: string; href?: string }> = ({ te
 export const BandaNingunPuesto: React.FC<{ lang: Language }> = ({ lang }) => {
   const c = voluntariadoContent[lang];
   return (
-    <section className="bg-secundarios-dark dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
+    <section className="bg-fondo-fuerte dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
       <div className="max-w-4xl mx-auto px-6 md:px-12 lg:px-8 text-center">
         <h2 className="!text-3xl md:!text-5xl !leading-tight text-balance !text-white mb-6">{c.bandaTitulo}</h2>
         <p className="font-serif text-lg text-white/90 mb-8">{c.bandaTexto}</p>
@@ -104,7 +104,7 @@ const Voluntariado: React.FC<VoluntariadoProps> = ({ lang }) => {
             className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_35%]"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-secundarios-dark/95 via-secundarios-dark/85 to-secundarios-dark/50" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-fondo-fuerte/95 via-fondo-fuerte/85 to-fondo-fuerte/50" aria-hidden="true" />
 
           <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24 pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-[1fr_24rem] gap-10 lg:gap-16 items-end">
             <div>
@@ -117,7 +117,7 @@ const Voluntariado: React.FC<VoluntariadoProps> = ({ lang }) => {
 
             <nav
               aria-label={c.puestosAbiertos}
-              className="rounded-anthro border border-white/15 bg-secundarios-dark/85 backdrop-blur p-6 text-white shadow-anthro-elevated"
+              className="rounded-anthro border border-white/15 bg-fondo-fuerte/85 backdrop-blur p-6 text-white shadow-anthro-elevated"
             >
               <p className="!font-sans !text-xs !font-bold uppercase !tracking-widest !text-white/70 !mb-4">{c.puestosAbiertos}</p>
               <ul className="space-y-3">

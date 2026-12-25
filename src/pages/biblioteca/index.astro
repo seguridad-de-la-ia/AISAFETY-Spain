@@ -9,6 +9,6 @@ const papers = allPapers.sort((a, b) => b.data.publishDate.getTime() - a.data.pu
 const fichas = (await getCollection('fichas')).sort((a, b) => a.data.numero.localeCompare(b.data.numero));
 ---
 
-<Layout lang="es" title="Biblioteca abierta | Seguridad de la IA España" description="Editoriales y fichas informativas de iaS sobre seguridad de la IA, en español y en abierto." ogImage="/og/biblioteca.jpg" ogImageAlt="Biblioteca abierta, iaS">
+<Layout lang="es" title="Biblioteca de seguridad de la IA en español | iaS" description="Editoriales y fichas informativas de iaS sobre seguridad de la IA, en español y en abierto." ogImage="/og/biblioteca.jpg" ogImageAlt="Biblioteca abierta, iaS">
   <BibliotecaHub lang="es" papers={papers} fichas={fichas} client:load />
 </Layout>

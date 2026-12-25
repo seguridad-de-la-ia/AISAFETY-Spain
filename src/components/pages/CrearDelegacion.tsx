@@ -68,19 +68,19 @@ const CrearDelegacion: React.FC<CrearDelegacionProps> = ({ lang }) => {
             className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_40%]"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-secundarios-dark/95 via-secundarios-dark/80 to-secundarios-dark/40" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-fondo-fuerte/95 via-fondo-fuerte/80 to-fondo-fuerte/40" aria-hidden="true" />
 
           <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-8 pt-16 md:pt-24 pb-14 md:pb-20 grid grid-cols-1 lg:grid-cols-[1fr_24rem] gap-10 lg:gap-16 items-end">
             <div>
               <h5 className="mb-4 uppercase !text-white/90">{content.eyebrow}</h5>
               <h1 className="como-h2 mb-6 leading-tight tracking-tight text-balance !text-white">
-                {content.titleDark} <span className="text-principal">{content.titleAccent}</span>
+                {content.titleDark} <span className="text-cuartos-yellow dark:text-principal">{content.titleAccent}</span>
               </h1>
               <p className="bajadapages !mb-3 max-w-2xl !text-white/90 leading-relaxed">{content.subtitle}</p>
               <p className="font-serif font-bold text-lg md:text-xl text-white">{content.subtitleHighlight}</p>
             </div>
 
-            <div className="rounded-anthro border border-white/15 bg-secundarios-dark/85 backdrop-blur p-6 text-white shadow-anthro-elevated">
+            <div className="rounded-anthro border border-white/15 bg-fondo-fuerte/85 backdrop-blur p-6 text-white shadow-anthro-elevated">
               <p className="font-sans font-semibold leading-snug mb-6">{content.cardText}</p>
               <BotonEscribir texto={content.ctaLabel} />
               <p className="mt-4 font-sans text-sm text-white/80">{content.cardEmail}</p>
@@ -153,7 +153,7 @@ const CrearDelegacion: React.FC<CrearDelegacionProps> = ({ lang }) => {
         </section>
 
         {/* Franja oscura con el botón */}
-        <section className="bg-secundarios-dark dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
+        <section className="bg-fondo-fuerte dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
           <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 text-center">
             <h2 className="!text-3xl md:!text-5xl !leading-tight text-balance !text-white mb-8">{content.bandaTitle}</h2>
             <BotonEscribir texto={content.ctaLabel} />

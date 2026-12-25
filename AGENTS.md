@@ -1,3 +1,12 @@
+## Marca
+
+Antes de cambiar un color, una letra o el diseño de una página, lee `docs/kit-de-marca.md`.
+
+- **PROHIBIDO usar los grises `#333333` y `#f2f2f2` en la versión clara.** Solo van en la oscura (`.dark`). En la clara, fondo blanco y texto negro, sin bloques negros.
+- El azul `#0b0bf4` es solo para lo que se hace con BlueDot.
+- No se usan colores que no estén en el kit.
+- Contraste mínimo: 4,5:1 en texto normal; 3:1 en texto grande y en gráficos.
+
 ## Development
 
 When starting the dev server, use background mode:

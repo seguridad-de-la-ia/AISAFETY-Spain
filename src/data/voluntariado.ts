@@ -92,7 +92,7 @@ export interface VoluntariadoContent {
 
 export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
   es: {
-    metaTitle: 'Vacantes | Seguridad de la IA España',
+    metaTitle: 'Voluntariado en seguridad de la IA | iaS',
     metaDescription:
       'Vacantes de voluntariado en iaS: diseño gráfico y REDiaS. Un único formulario y respuesta en un máximo de 7 días hábiles.',
     imageAlt: 'Personas de iaS en un encuentro en Madrid',

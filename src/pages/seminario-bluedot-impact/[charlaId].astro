@@ -3,6 +3,7 @@
 import Layout from '../../layouts/Layout.astro';
 import DetalleCharla from '../../components/pages/DetalleCharla.tsx';
 import { listaDeCharlas } from '../../data/charlas';
+import { tituloSeo, descripcionSeo } from '../../utils/seo';
 
 export async function getStaticPaths() {
   return listaDeCharlas.map((charla) => ({
@@ -12,8 +13,8 @@ export async function getStaticPaths() {
 
 const { charlaId } = Astro.params;
 const charla = listaDeCharlas.find((c) => c.id === charlaId);
-const title = charla ? `${charla.tituloEs} | Seminario de seguridad de la IA` : "Detalle de charla | Seminario de seguridad de la IA";
-const description = charla ? charla.descripcionCortaEs : "Detalle de la charla organizada por Seguridad de la IA España.";
+const title = charla ? tituloSeo(charla.id, charla.tituloEs) : "Detalle de charla | Seminario de seguridad de la IA";
+const description = charla ? descripcionSeo(charla.descripcionCortaEs) : "Detalle de la charla organizada por iaS.";
 ---
 
 <Layout lang="es" title={title} description={description} {...(charla?.ogImage ? { ogImage: charla.ogImage, ogImageAlt: `${charla.tituloEs}, con ${charla.expositor.nombre} ${charla.expositor.apellido}` } : {})}>

@@ -1,0 +1,31 @@
+# Kit de marca de iaS
+
+Copia del documento «Kit de marca y guía de estilos visuales». Quien cambie el diseño de la web, persona o IA, lo lee antes de elegir un color o una letra.
+
+## Tipografía
+
+| Categoría | Fuente | Uso principal |
+| --- | --- | --- |
+| Títulos | Overpass, sans-serif | Títulos (H1-H6), encabezados y elementos de interfaz destacados |
+| Cuerpo | Alegreya, serif | Párrafos continuos, bajadas, textos descriptivos y notas de menor tamaño |
+
+## Paleta de colores
+
+| Categoría | Color | Código | Aplicación y rol |
+| --- | --- | --- | --- |
+| Principal | Orange | #ff4500 | Color identitario primario, botones de acción, acentos H4 y hovers |
+| Secundario Dark | Dark Charcoal | #333333 | Solo en la versión oscura: fondo. **Prohibido en la versión clara** |
+| Secundario Light | Off-White | #f2f2f2 | Solo en la versión oscura: texto. **Prohibido en la versión clara** |
+| Secundario Gray | Light Gray | #e3e5e5 | Bordes de tarjetas, divisores y superficies neutras |
+| Terciario Green | Lime Green | #aeef0f | Color auxiliar |
+| Terciario Blue | Electric Blue | #0b0bf4 | Cuando hacemos cosas con BlueDot |
+| Cuartario Yellow | Warm Yellow | #ffc00b | Color auxiliar |
+| Cuartario Pink | Vibrant Pink | #ff5fc2 | Color auxiliar |
+| Cuartario Purple | Deep Purple | #662d91 | Color auxiliar |
+| Label Gray | Muted Gray | #9ca3af | Color auxiliar |
+
+## Prohibido
+
+**Los grises #333333 y #f2f2f2 no se usan en la versión clara**: ni en fondos, ni en textos, ni en bordes, iconos, logos o imágenes. En la versión clara, el fondo es blanco (#ffffff) y el texto, negro (#000000). Tampoco se sustituyen por bloques negros.
+
+En el código, estos colores están en `src/styles/global.css`.

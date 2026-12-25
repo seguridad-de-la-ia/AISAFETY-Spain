@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { LuMail, LuMapPin } from 'react-icons/lu';
 import SocialFooter from './SocialFooter';
 import { translations } from '../locales/translations';
-import logo from '../assets/logo_blanco_con_leyenda.svg';
+import logo from '../assets/logo_color_con_leyenda.svg';
 import logoWhite from '../assets/logo-ias-blanco.svg';
 import { parseText } from '../utils/parseText';
 
@@ -48,15 +48,15 @@ const Footer: React.FC<FooterProps> = ({ lang, onSubscribeClick }) => {
   const activeLogo = theme === 'dark' ? getImageSrc(logoWhite) : getImageSrc(logo);
 
   return (
-    <footer className="px-4 md:px-8 bg-secundarios-dark text-secundarios-light/40 py-12 border-t border-white/5">
+    <footer className="px-4 md:px-8 bg-secundarios-light dark:bg-secundarios-dark text-secundarios-dark dark:text-secundarios-light/40 py-12 border-t-4 border-principal dark:border-t dark:border-white/5">
       <div className="max-w-7xl mx-auto text-center md:text-left">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col-reverse md:flex-row gap-12 items-start justify-between">
             <div className="flex-1 items-center md:items-start w-full md:w-auto">
-              <p className="bajada !text-secundarios-light max-w-xs mb-6 text-center md:text-left mx-auto md:mx-0">
+              <p className="bajada !text-secundarios-dark dark:!text-secundarios-light max-w-xs mb-6 text-center md:text-left mx-auto md:mx-0">
                 {parseText(t.footer.text2)}
               </p>
-              <p className="!text-secundarios-light max-w-xs mb-6 text-center md:text-left mx-auto md:mx-0">
+              <p className="!text-secundarios-dark dark:!text-secundarios-light max-w-xs mb-6 text-center md:text-left mx-auto md:mx-0">
                 {parseText(t.footer.tagline)}
               </p>
               {onSubscribeClick && (
@@ -82,12 +82,12 @@ const Footer: React.FC<FooterProps> = ({ lang, onSubscribeClick }) => {
                 <SocialFooter />
               </div>
               <div className="whitespace-pre-wrap text-center md:text-right flex flex-col gap-2">
-                <span className="como-h5 !text-secundarios-light !mb-0 !leading-snug tracking-tight inline text-sm font-medium">{t.footer.text1}</span>
+                <span className="como-h5 !text-secundarios-dark dark:!text-secundarios-light !mb-0 !leading-snug tracking-tight inline text-sm font-medium">{t.footer.text1}</span>
                 <a 
                   href={`mailto:${t.footer.email}`} 
-                  className="inline-flex items-center justify-center md:justify-end gap-2 hover:!text-secundarios-light/80 transition-colors"
+                  className="inline-flex items-center justify-center md:justify-end gap-2 hover:opacity-80 transition-colors"
                 >
-                  <span className="como-h5 !text-secundarios-light !mb-0 inline-flex items-center gap-2 !leading-snug tracking-tight text-sm font-medium">
+                  <span className="como-h5 !text-secundarios-dark dark:!text-secundarios-light !mb-0 inline-flex items-center gap-2 !leading-snug tracking-tight text-sm font-medium">
                     <LuMail size={20} />
                     {t.footer.email}
                   </span>
@@ -97,9 +97,9 @@ const Footer: React.FC<FooterProps> = ({ lang, onSubscribeClick }) => {
                   href={t.footer.dirUrl} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="inline-flex items-center justify-center md:justify-end gap-2 hover:!text-secundarios-light/80 transition-colors"
+                  className="inline-flex items-center justify-center md:justify-end gap-2 hover:opacity-80 transition-colors"
                 >
-                  <span className="como-h5 !text-secundarios-light !mb-0 inline-flex items-center gap-2 !leading-none tracking-tight text-sm font-medium">
+                  <span className="como-h5 !text-secundarios-dark dark:!text-secundarios-light !mb-0 inline-flex items-center gap-2 !leading-none tracking-tight text-sm font-medium">
                     <LuMapPin size={18} />
                     {t.footer.dir}
                   </span>
@@ -108,18 +108,18 @@ const Footer: React.FC<FooterProps> = ({ lang, onSubscribeClick }) => {
             </div>
           </div>
         </div>
-        <div className="pt-8 mt-8 border-t border-white/5 text-center text-xs tracking-widest uppercase text-white/60 font-medium">
+        <div className="pt-8 mt-8 border-t border-secundarios-gray dark:border-white/5 text-center text-xs tracking-widest uppercase text-secundarios-dark dark:text-white/60 font-medium">
           © {t.footer.copyright}.
           {' '}<span className="mx-1" aria-hidden="true">·</span>{' '}
-          <a href={`${langPrefix}/cookies`} className="hover:text-principal transition-colors">
+          <a href={`${langPrefix}/cookies`} className="hover:text-principal-texto dark:hover:text-principal transition-colors">
             Cookies
           </a>
           {' '}<span className="mx-1" aria-hidden="true">·</span>{' '}
-          <a href={`${langPrefix}/privacidad`} className="hover:text-principal transition-colors">
+          <a href={`${langPrefix}/privacidad`} className="hover:text-principal-texto dark:hover:text-principal transition-colors">
             {lang === 'es' ? 'Privacidad' : 'Privacy'}
           </a>
           {' '}<span className="mx-1" aria-hidden="true">·</span>{' '}
-          <a href={`${langPrefix}/aviso-legal`} className="hover:text-principal transition-colors">
+          <a href={`${langPrefix}/aviso-legal`} className="hover:text-principal-texto dark:hover:text-principal transition-colors">
             {lang === 'es' ? 'Aviso legal' : 'Legal notice'}
           </a>
         </div>

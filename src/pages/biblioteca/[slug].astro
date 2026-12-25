@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { tituloSeo, descripcionSeo } from '../../utils/seo';
 import DetallePaperWrapper from '../../components/pages/DetallePaperWrapper.tsx';
 import DetalleFicha from '../../components/pages/DetalleFicha.tsx';
 
@@ -38,7 +39,7 @@ const { Content } = await render(ficha ?? paper);
 {ficha ? (
 <Layout
   lang="es"
-  title={`${ficha.data.title} | Biblioteca abierta | iaS`}
+  title={tituloSeo(ficha.id, ficha.data.title)}
   description={`Ficha informativa ${ficha.data.numero} de iaS (${ficha.data.fuente}): qué dice, qué no dice, qué no se puede comprobar y por qué importa en España.`}
   ogImage={`/og/${ficha.id}.jpg`}
   ogImageAlt={`${ficha.data.title}, iaS`}
@@ -51,8 +52,8 @@ const { Content } = await render(ficha ?? paper);
 ) : (
 <Layout 
   lang="es" 
-  title={`${paper.data.title} | Biblioteca abierta | Seguridad de la IA España`}
-  description={paper.data.summary}
+  title={tituloSeo(paper.id, paper.data.title)}
+  description={descripcionSeo(paper.data.summary)}
 >
   <DetallePaperWrapper lang="es" paper={paper} client:load>
     <Content />
