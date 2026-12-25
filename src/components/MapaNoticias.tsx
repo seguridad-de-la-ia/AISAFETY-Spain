@@ -18,8 +18,8 @@ const rotulos: Record<string, [number, number, 'start' | 'end']> = {
 const colores = [
   ['suave-naranja', 'fill-principal'],
   ['suave-morado', 'fill-cuartos-purple dark:fill-cuartos-pink'],
-  ['suave-rosa', 'fill-cuartos-pink'],
-  ['suave-melocoton', 'fill-cuartos-yellow'],
+  ['suave-gris', 'fill-cuartos-purple dark:fill-cuartos-pink'],
+  ['suave-verde', 'fill-cuartos-purple dark:fill-cuartos-yellow'],
   ['suave-naranja', 'fill-principal'],
 ];
 // Encuadre de la silueta de un país: los límites de su trazado, con un margen
