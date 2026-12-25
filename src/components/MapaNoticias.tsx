@@ -37,7 +37,7 @@ const MapaNoticias: React.FC = () => {
                   strokeLinejoin="round"
                   onClick={pulsable ? () => abrirPais(p.id) : undefined}
                   className={`stroke-secundarios-dark transition-colors duration-300 ${
-                    p.id === activo ? 'fill-principal cursor-pointer' : pulsable ? 'fill-principal/50 hover:fill-principal cursor-pointer' : p.es ? 'fill-white/25' : 'fill-white/[0.07]'
+                    p.id === activo ? 'fill-cuartos-yellow cursor-pointer' : pulsable ? 'fill-principal hover:fill-cuartos-yellow cursor-pointer' : p.es ? 'fill-white/25' : 'fill-white/[0.07]'
                   }`}
                 />
               );
