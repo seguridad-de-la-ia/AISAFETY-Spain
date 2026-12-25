@@ -1,29 +1,31 @@
 ---
 // src/pages/riesgos-de-la-ia.astro
-// El texto está en src/content/que-es-la-seguridad-de-la-ia/riesgos.md: comparte carpeta con ese artículo para usar
-// la misma colección y el mismo formato (ver src/plugins/hast-vision.mjs). Solo existe en español.
-import { getEntry, render } from 'astro:content';
+// El diseño y los resúmenes están en Riesgos.tsx; el texto completo de cada riesgo, en
+// src/content/que-es-la-seguridad-de-la-ia/riesgos.md (un apartado ### por riesgo o pregunta). Solo existe en español.
+import { getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import DocumentPage from '../components/pages/DocumentPage.tsx';
-import { slugSinTildes } from '../utils/slugSinTildes.mjs';
+import Riesgos, { type Ponente } from '../components/pages/Riesgos.tsx';
+import { listaDeCharlas } from '../data/charlas';
 
 const entry = (await getEntry('queEsLaSeguridadDeLaIa', 'riesgos'))!;
 const { title, description, canonical } = entry.data;
 const seoTitle = 'Riesgos de la IA: cuáles son y qué se sabe de ellos | iaS';
 const datePublished = '2026-12-25';
-const { Content, headings } = await render(entry);
-// Índice: solo las secciones (h2)
-const entradas = headings
-  .filter((h) => h.depth === 2)
-  .map((h) => ({ depth: 2 as const, slug: slugSinTildes(h.text), text: h.text }));
-const header = {
-  breadcrumbParent: 'Qué es la seguridad de la IA',
-  breadcrumbParentHref: '/que-es-la-seguridad-de-la-ia',
-  breadcrumbCurrent: title,
-  eyebrow: 'Seguridad de la IA',
-  title,
-  subtitle: description,
-};
+
+// Párrafos con enlaces y negritas de Markdown a HTML (el .md es nuestro, no lleva nada más complejo)
+const aHtml = (md: string) =>
+  md.split(/\n{2,}/).map((p) => p.trim()).filter((p) => p && !p.startsWith('**En nuestro seminario'))
+    .map((p) => `<p>${p.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>`).join('');
+const textos: Record<string, string> = {};
+for (const parte of (entry.body ?? '').split(/^### /m).slice(1)) {
+  const [encabezado, ...resto] = parte.split('\n');
+  textos[encabezado.trim()] = aHtml(resto.join('\n').split(/^## /m)[0]);
+}
+// Solo lo que se pinta de cada charla: así no viaja al navegador el texto de todas
+const ponentes: Record<string, Ponente> = Object.fromEntries(listaDeCharlas.map((c) => [c.id, {
+  id: c.id, titulo: c.tituloEs, imagen: c.imagen || c.expositor.imagen, href: `/seminario-bluedot-impact/${c.id}`,
+  nombre: `${c.expositor.nombre} ${c.expositor.apellido}`,
+}]));
 
 // Datos estructurados del artículo (schema.org), para buscadores
 const articuloJsonLd = {
@@ -44,13 +46,5 @@ const articuloJsonLd = {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articuloJsonLd)} />
   </Fragment>
-  <DocumentPage
-    lang="es"
-    header={header}
-    subject="Nuevo suscriptor desde Riesgos de la IA"
-    indice={{ titulo: 'Contenido', entradas }}
-    client:load
-  >
-    <Content />
-  </DocumentPage>
+  <Riesgos textos={textos} ponentes={ponentes} client:load />
 </Layout>
