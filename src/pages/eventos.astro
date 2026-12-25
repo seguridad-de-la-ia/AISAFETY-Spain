@@ -2,10 +2,15 @@
 // src/pages/eventos.astro
 import Layout from '../layouts/Layout.astro';
 import Eventos, { eventosContent } from '../components/pages/Eventos.tsx';
+import { listaDeCharlas } from '../data/charlas';
 
 const c = eventosContent.es;
+// Las cuatro charlas más recientes; solo lo que se pinta
+const charlas = [...listaDeCharlas].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 4).map((c) => ({
+  id: c.id, titulo: c.tituloEs, nombre: `${c.expositor.nombre} ${c.expositor.apellido}`, imagen: c.imagen || c.expositor.imagen,
+}));
 ---
 
 <Layout lang="es" title={c.seoTitle} description={c.description}>
-  <Eventos lang="es" client:load />
+  <Eventos lang="es" charlas={charlas} client:load />
 </Layout>
