@@ -62,7 +62,6 @@ Es el único país africano donde el español es lengua oficial. Todavía no con
 
 ## Redes para toda América Latina
 
-- **[LANAIS](https://lanais-website.pages.dev/)**, la red latinoamericana de seguridad de la IA, tiene un directorio de personas y contactos por ciudad.
 - **[Observatorio de Riesgos Catastróficos Globales](https://www.orcg.info/)**, una red que investiga y asesora en español sobre grandes riesgos, entre ellos los de la IA.
 - **[Carreras con Impacto](https://carrerasconimpacto.org/)**, que forma y orienta a quienes quieren trabajar en estos problemas.
 
