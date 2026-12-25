@@ -11,6 +11,7 @@ import { teoriaDelCambioContent } from '@data/teoria-del-cambio';
 import { emphasizeBrand } from '@utils/emphasizeBrand';
 import { keepBrandCase } from '@utils/keepBrandCase';
 import { parseText } from '@utils/parseText';
+import foto from '@assets/madrid/primer-evento-guillem.webp';
 
 type Language = 'es' | 'en';
 
@@ -35,20 +36,23 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
     <>
       <Navbar lang={lang} />
       
-      <main className="pt-36 md:pt-44 px-8 md:px-20 lg:px-40 bg-secundarios-light dark:bg-secundarios-dark min-h-screen transition-colors duration-300">
+      <main className="pt-36 md:pt-44 px-6 md:px-8 pb-20 md:pb-28 bg-secundarios-light dark:bg-secundarios-dark min-h-screen transition-colors duration-300">
         {/* Cabecera: título visible con el mismo estilo que el resto de páginas y la misión como entradilla.
             Antes la misión ocupaba sola una pantalla entera y quien llegaba no veía qué hacemos hasta bajar */}
-        <header className="mx-auto mb-16 md:mb-20 w-full max-w-3xl">
+        <header className="mx-auto mb-16 md:mb-20 w-full max-w-[1100px] grid lg:grid-cols-[6fr_5fr] items-center gap-8 lg:gap-12">
+          <div>
           <h1 className="como-h2 text-secundarios-dark dark:text-white !mb-6">{lang === 'es' ? 'Qué hacemos' : 'What we do'}</h1>
-          <p className="bajada !mb-0 text-secundarios-dark dark:text-secundarios-light">{content.missionText}</p>
+          <p className="!mb-0 !text-xl md:!text-2xl !leading-snug text-secundarios-dark dark:text-secundarios-light">{content.missionText}</p>
+          </div>
+          <img src={foto.src} width={foto.width} height={foto.height} alt={lang === 'es' ? 'Primer encuentro de iaS en Madrid, con un ponente en pantalla' : 'First iaS meetup in Madrid, with a speaker on screen'} fetchPriority="high" className="w-full aspect-[3/2] rounded-[28px] object-cover" />
         </header>
 
         {/* Documentos fundacionales: debajo de la misión, como en Safe AI Netherlands. Una tarjeta por documento. */}
         <section
           id={content.docsSectionId}
-          className="scroll-mt-navbar mx-auto mb-20 md:mb-24 w-full max-w-3xl border-t border-secundarios-dark/15 dark:border-secundarios-light/15 pt-12"
+          className="scroll-mt-navbar mx-auto mb-16 md:mb-20 w-full max-w-[1100px]"
         >
-          <h2 className="!mb-10 text-center !text-2xl md:!text-3xl !leading-tight !font-bold text-secundarios-dark dark:text-secundarios-light">
+          <h2 className="!mb-8 !text-3xl md:!text-4xl !leading-tight !font-bold text-secundarios-dark dark:text-secundarios-light">
             {content.docsTitle}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -74,10 +78,10 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
           </div>
         </section>
 
-        <div className="max-w-3xl mx-auto text-left w-full">
+        <div className="max-w-[1100px] mx-auto text-left w-full">
           
           {/* Hero Section */}
-          <section className="mb-20 md:mb-16">
+          <section className="mb-6 rounded-[28px] p-7 md:p-10 suave-gris dark:bg-white/5">
             <h2 className="como-h4 text-secundarios-dark dark:text-white mb-6 text-balance">
               {content.heroTitle}
             </h2>
@@ -87,7 +91,7 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
           </section>
 
           {/* Universidades: destacado, como el de Safe AI Germany. Está en preparación, por eso va en futuro */}
-          <section id="universidades" className="scroll-mt-navbar mb-20 md:mb-16 rounded-anthro border-2 border-principal bg-white dark:bg-white/5 p-6 md:p-8">
+          <section id="universidades" className="scroll-mt-navbar mb-6 rounded-[28px] p-7 md:p-10 suave-naranja dark:bg-white/5">
             <p className="!mb-3 font-sans text-xs font-bold uppercase tracking-[0.12em] text-principal-texto">
               {lang === 'es' ? 'Próximamente' : 'Coming soon'}
             </p>
@@ -106,7 +110,7 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
           </section>
 
           {/* Impact Section */}
-          <section className="mb-20 md:mb-16">
+          <section className="mb-16 md:mb-20 rounded-[28px] p-7 md:p-10 suave-verde dark:bg-white/5">
             <h2 className="como-h4 text-secundarios-dark dark:text-secundarios-light mb-6 text-balance">
               {content.impactTitle}
             </h2>
@@ -116,7 +120,7 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
           </section>
 
           {/* Vídeo del primer evento */}
-          <section className="mb-20 md:mb-16">
+          <section>
             <p className="text-small text-secundarios-dark dark:text-secundarios-light">
               {lang === 'es'
                 ? 'Así fue el primer evento de seguridad de la IA en español, en Madrid.'
@@ -133,7 +137,6 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
             />
           </section>
 
-          <section className="mb-20 md:mb-52"></section>
         </div>
       </main>
       
