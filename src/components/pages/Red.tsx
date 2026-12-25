@@ -10,6 +10,7 @@ import EmbedAlPulsar from '@components/EmbedAlPulsar';
 import { redContent, directorioFormUrl, directorioEmbedUrl, calendarioRedUrl } from '@data/red';
 import ProximosEventos, { conUtm, type Evento } from '@components/ProximosEventos';
 import eventosRedJson from '@data/eventos-red.json';
+import fotoRed from '@assets/madrid/w4ais-sala-cabecera.webp';
 
 const eventosRed = eventosRedJson as Evento[];
 import { parseText } from '@utils/parseText';
@@ -25,22 +26,6 @@ interface RedProps {
   lang: Language;
 }
 
-// Esbozo abstracto del directorio (filas de perfil sin datos), difuminado detrás del botón «Mostrar el directorio»
-const EsbozoDirectorio: React.FC = () => (
-  <div className="h-full w-full p-6 md:p-8 blur-[3px] opacity-60">
-    <div className="mb-6 h-8 w-1/3 rounded-lg bg-secundarios-dark/10 dark:bg-white/10" />
-    {Array.from({ length: 8 }, (_, i) => (
-      <div key={i} className="flex items-center gap-4 py-3 border-b border-secundarios-dark/10 dark:border-white/10">
-        <div className="h-10 w-10 shrink-0 rounded-full bg-principal/25" />
-        <div className={`h-3 rounded bg-secundarios-dark/15 dark:bg-white/15 ${['w-32', 'w-40', 'w-28', 'w-36'][i % 4]}`} />
-        <div className="hidden md:block h-3 w-24 rounded bg-secundarios-dark/10 dark:bg-white/10" />
-        <div className="hidden md:block h-6 w-20 rounded-full bg-principal/15" />
-        <div className="ml-auto h-3 w-16 rounded bg-secundarios-dark/10 dark:bg-white/10" />
-      </div>
-    ))}
-  </div>
-);
-
 // Página «Red», como la de ENAIS: a quién puedes conocer y dónde. Los textos de los grupos y del mapa
 // son los mismos que los del resumen de la portada (`translations.collaborators`).
 const Red: React.FC<RedProps> = ({ lang }) => {
@@ -55,11 +40,12 @@ const Red: React.FC<RedProps> = ({ lang }) => {
 
       <main className="pt-36 md:pt-44 px-8 md:px-20 lg:px-24 pb-20 md:pb-32 bg-secundarios-light dark:bg-secundarios-dark min-h-screen transition-colors duration-300 text-secundarios-dark dark:text-secundarios-light">
         <div className="max-w-[1100px] mx-auto">
-          <header className="max-w-2xl mx-auto text-center">
+          <header className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="text-center lg:text-left">
             <h1 className="como-h2 text-secundarios-dark dark:text-white !mb-6">{c.title}</h1>
             <p className="text-balance">{parseText(c.text)}</p>
             {/* Acción principal de la página: apuntarse al directorio; la secundaria baja a ver quién está */}
-            <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 md:gap-4">
               <a href={directorioFormUrl} target="_blank" rel="noopener noreferrer" className={botonPrincipal}>
                 {content.heroButton}
                 <ArrowUpRight size={20} aria-hidden="true" />
@@ -69,6 +55,15 @@ const Red: React.FC<RedProps> = ({ lang }) => {
                 <ArrowDown size={20} aria-hidden="true" />
               </a>
             </div>
+            </div>
+            <img
+              src={fotoRed.src}
+              width={fotoRed.width}
+              height={fotoRed.height}
+              alt={lang === 'es' ? 'Público de un encuentro de la red en Madrid, durante una charla' : 'Audience at a network meetup in Madrid during a talk'}
+              className="w-full aspect-[3/2] rounded-anthro object-cover"
+              fetchPriority="high"
+            />
           </header>
 
           {/* Noticias por país, elegidas y contrastadas a mano (src/data/noticias-paises.ts); solo en español */}
@@ -100,8 +95,8 @@ const Red: React.FC<RedProps> = ({ lang }) => {
               proveedor="airtable"
               src={directorioEmbedUrl}
               title={content.membersFrameTitle}
+              classNameCerrado="h-40 rounded-anthro border border-secundarios-gray dark:border-white/10 bg-white dark:bg-white/5"
               className="h-[533px] md:h-[640px] rounded-anthro border border-secundarios-dark/15 dark:border-white/10 bg-white/30 dark:bg-white/5 overflow-hidden"
-              previa={<EsbozoDirectorio />}
             />
           </section>
 
@@ -151,7 +146,7 @@ const Red: React.FC<RedProps> = ({ lang }) => {
 
           {/* Cierre: tres formas de entrar en la red, diferenciadas por quién eres. Personas → directorio (acción principal);
               organizaciones → pedir que las añadamos; si no hay nodo cerca → crear una delegación */}
-          <section className="mt-16 md:mt-28 grid xl:grid-cols-3 gap-6 max-w-xl mx-auto xl:max-w-none [&>div]:flex [&>div]:flex-col [&>div]:items-center [&>div]:text-center [&>div]:px-5 [&>div]:py-8 md:[&>div]:px-6 [&>div]:rounded-anthro [&>div]:border [&>div]:border-secundarios-dark/10 dark:[&>div]:border-white/10 [&>div]:bg-white/30 dark:[&>div]:bg-white/5">
+          <section className="mt-16 md:mt-28 grid xl:grid-cols-3 gap-6 max-w-xl mx-auto xl:max-w-none [&>div]:flex [&>div]:flex-col [&>div]:items-center [&>div]:text-center [&>div]:px-5 [&>div]:py-8 md:[&>div]:px-6 [&>div]:rounded-anthro [&>div]:border [&>div]:border-secundarios-dark/10 dark:[&>div]:border-white/10 [&>div]:bg-white dark:[&>div]:bg-white/5">
             <div>
               <span className={etiqueta}>{content.peopleLabel}</span>
               <h2 className={tituloTarjeta}>{content.directoryTitle}</h2>
