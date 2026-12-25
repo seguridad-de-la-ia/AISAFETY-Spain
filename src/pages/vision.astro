@@ -3,6 +3,8 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import DocumentPage from '../components/pages/DocumentPage.tsx';
+import DocumentoPlegado from '../components/DocumentoPlegado.astro';
+import foto from '../assets/madrid/primer-evento-grupo.webp';
 import { visionContent } from '../data/vision';
 
 const entry = await getEntry('vision', 'es');
@@ -20,7 +22,7 @@ const alternates = { es: visionContent.es.canonical, en: visionContent.en.canoni
   canonicalUrl={c.canonical}
   alternates={alternates}
 >
-  <DocumentPage lang="es" header={c} subject="Nuevo suscriptor desde Visión" client:load>
-    <Content />
+  <DocumentPage lang="es" foto={{ ...foto, alt: 'Grupo de asistentes al primer encuentro de iaS en Madrid' }} header={c} subject="Nuevo suscriptor desde Visión" client:load>
+    <DocumentoPlegado><Content /></DocumentoPlegado>
   </DocumentPage>
 </Layout>
