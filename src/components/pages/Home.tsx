@@ -343,7 +343,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                     <h3 className="bajada flex-1 !text-secundarios-dark dark:!text-white !mb-0 text-left">
                         {parseText(t.mission.text)}
                     </h3>
-                    <button data-alta onClick={() => openModal('subscribe')} className="shrink-0 px-10 py-4 rounded-xl bg-fondo-fuerte dark:bg-secundarios-light text-white dark:text-secundarios-dark font-bold hover:bg-principal dark:hover:bg-principal dark:hover:text-white transition-all cursor-pointer">
+                    <button data-alta onClick={() => openModal('subscribe')} className="shrink-0 px-10 py-4 rounded-xl bg-principal dark:bg-secundarios-light text-white dark:text-secundarios-dark font-bold hover:bg-principal dark:hover:bg-principal dark:hover:text-white transition-all cursor-pointer">
                         {t.hero.ctaSecondary}
                     </button>
                 </div>
