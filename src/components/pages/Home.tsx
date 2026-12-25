@@ -34,7 +34,7 @@ type Language = 'es' | 'en';
 // Sistema de la portada: todas las secciones comparten el mismo ancho (el de <Section>), el mismo borde izquierdo
 // y el mismo encabezado (título grande en tinta, enlace secundario a la derecha). El naranja queda para la acción.
 export const tituloSeccion = "!text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] !leading-tight !mb-0 !font-bold text-secundarios-dark dark:text-secundarios-light text-balance";
-export const tarjeta = "rounded-anthro border border-secundarios-dark/15 dark:border-secundarios-light/15 bg-white dark:bg-white/5";
+export const tarjeta = "rounded-[28px] suave-gris dark:border dark:border-secundarios-light/15 dark:bg-white/5";
 
 const EncabezadoSeccion: React.FC<{ titulo: string; enlace?: { href: string; texto: string; externo?: boolean }; children?: React.ReactNode }> = ({ titulo, enlace, children }) => (
     <div className="mb-6 md:mb-10">
@@ -208,15 +208,15 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                 <Section id="te-necesitamos" className="!pt-10 md:!pt-16 !pb-0">
                     {/* Bloque en el naranja de iaS para que destaque. Contraste: el blanco sobre #ff4500 (3,4:1) solo se usa en texto
                         grande o en negrita de 19 px o más; el enlace general va como botón blanco y las tarjetas, en blanco (oscuro: gris) */}
-                    <div className="rounded-anthro bg-principal text-white p-6 sm:p-8 lg:p-12 shadow-md">
+                    <div className="rounded-[28px] suave-naranja text-black dark:bg-principal dark:text-white p-6 sm:p-8 lg:p-12">
                         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-8 mb-6 md:mb-8">
                             <div>
-                                <h2 className={`${tituloSeccion} !text-white !text-[clamp(2rem,1.3rem+2.4vw,3.25rem)]`}>
+                                <h2 className={`${tituloSeccion} dark:!text-white !text-[clamp(2rem,1.3rem+2.4vw,3.25rem)]`}>
                                     {lang === 'es' ? 'Te necesitamos' : 'We need you'}
                                 </h2>
-                                {dedicacionComun && <p className="!mt-3 !mb-0 !font-sans font-bold !text-[1.1875rem] md:!text-xl text-white">{dedicacionComun}.</p>}
+                                {dedicacionComun && <p className="!mt-3 !mb-0 !font-sans font-bold !text-[1.1875rem] md:!text-xl">{dedicacionComun}.</p>}
                             </div>
-                            <a href={lang === 'es' ? '/vacantes' : '/en/open-positions'} className="self-start md:self-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-2xl bg-white text-[#ad2f00] font-bold text-[1.1875rem] no-underline shadow-sm hover:bg-secundarios-light transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-principal">
+                            <a href={lang === 'es' ? '/vacantes' : '/en/open-positions'} className="self-start md:self-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-2xl bg-principal text-white dark:bg-white dark:text-[#ad2f00] font-bold text-[1.1875rem] no-underline hover:opacity-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-principal">
                                 {vacantes.todasLasVacantes} <ArrowRight size={20} aria-hidden="true" />
                             </a>
                         </div>
