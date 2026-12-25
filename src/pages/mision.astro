@@ -3,6 +3,8 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import DocumentPage from '../components/pages/DocumentPage.tsx';
+import DocumentoPlegado from '../components/DocumentoPlegado.astro';
+import foto from '../assets/madrid/w4ais-encuentro.webp';
 import { misionContent } from '../data/mision';
 
 const entry = await getEntry('mision', 'es');
@@ -22,7 +24,7 @@ const alternates = { es: misionContent.es.canonical, en: misionContent.en.canoni
   canonicalUrl={c.canonical}
   alternates={alternates}
 >
-  <DocumentPage lang="es" header={c} subject="Nuevo suscriptor desde Misión" client:load>
-    <Content />
+  <DocumentPage lang="es" foto={{ ...foto, alt: 'Osmani Redondo, de iaS, con el público de un encuentro en Madrid' }} header={c} subject="Nuevo suscriptor desde Misión" client:load>
+    <DocumentoPlegado><Content /></DocumentoPlegado>
   </DocumentPage>
 </Layout>
