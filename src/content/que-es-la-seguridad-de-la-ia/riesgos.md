@@ -74,6 +74,8 @@ El [Reglamento europeo de IA](https://digital-strategy.ec.europa.eu/es/policies/
 
 Las obligaciones de los sistemas de alto riesgo se han aplazado al 2 de diciembre de 2027 y, para la IA integrada en productos regulados, al 2 de agosto de 2028.
 
+En [IA de riesgo mínimo, limitado y alto](/niveles-de-riesgo-ia) tienes los ejemplos, las obligaciones y las multas de cada nivel.
+
 ## Quién trabaja en ello en español
 
 iaS, Inteligencia Artificial Segura, es una iniciativa internacional que informa y forma en español sobre estos riesgos. Coordina una [red internacional de seguridad de la IA](/red), que conecta a personas y organizaciones de todo el mundo hispanohablante, y tiene sedes locales en [Madrid](/delegaciones/madrid), [Valencia](/delegaciones/valencia) y [Barcelona](/delegaciones/barcelona), donde puedes conocer a quienes ya trabajan en este campo.
