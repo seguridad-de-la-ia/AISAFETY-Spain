@@ -38,6 +38,8 @@ Todavía no conocemos ninguna organización dedicada a la seguridad de la IA en 
 
 [CHAIS](https://chais.cl/) impulsa la seguridad de la IA en Chile, y [AI Safety Initiative @ UC Chile](https://aisuc.dev/) reúne a estudiantes de la Universidad Católica.
 
+**La ley de IA avanza, pero falta lo más importante (diciembre de 2026).** El Senado aprobó el 22 de diciembre, con 34 votos a favor y cuatro abstenciones, la idea de regular la IA. Todavía no es una ley. El proyecto que llegó de la Cámara de Diputados clasifica los sistemas en [cuatro niveles de riesgo](/niveles-de-riesgo-ia), como la ley europea; el Gobierno propone otro texto que elimina esos niveles y las obligaciones especiales para los sistemas de alto riesgo, y sobre él trabajará ahora la comisión. Los cambios se pueden presentar hasta el 8 de enero de 2027. Fuentes: [Diario Financiero](https://www.df.cl/df-lab/tech-empresas/senado-aprueba-idea-de-legislar-el-proyecto-de-ley-que-regula-los-sistemas) y [Poder y Liderazgo](https://www.poderyliderazgo.cl/regulacion-de-inteligencia-artificial-enfrenta-diferencias-entre-el-gobierno-y-el-congreso/).
+
 ### Colombia
 
 [AI Safety Colombia](https://aisafetycolombia.org/) organiza seminarios con debate en español, hackatones y encuentros en Bogotá.
