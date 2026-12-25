@@ -86,6 +86,8 @@ En [IA de riesgo mínimo, limitado y alto](/niveles-de-riesgo-ia) tienes los eje
 
 iaS, Inteligencia Artificial Segura, es una iniciativa internacional que informa y forma en español sobre estos riesgos. Coordina una [red internacional de seguridad de la IA](/red), que conecta a personas y organizaciones de todo el mundo hispanohablante, y tiene sedes locales en [Madrid](/delegaciones/madrid), [Valencia](/delegaciones/valencia) y [Barcelona](/delegaciones/barcelona), donde puedes conocer a quienes ya trabajan en este campo.
 
+Si vives en otro lugar, mira qué organizaciones hay [en cada país de habla hispana](/seguridad-ia-en-espanol).
+
 ## Preguntas frecuentes
 
 ### ¿Qué es una IA segura?
