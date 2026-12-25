@@ -12,12 +12,12 @@
 
   --color-principal: #ff4500;
   /* PROHIBIDO en la versión clara: los grises #333333 y #f2f2f2 solo se usan en la versión oscura (ver .dark y docs/kit-de-marca.md).
-     Aquí «dark» es el color del texto y «light», el del fondo de la página. */
+     Aquí «dark» es el color del texto y «light», el del fondo de la página: el amarillo de la marca muy rebajado, para que las tarjetas blancas destaquen. */
   --color-secundarios-dark: #000000;
-  --color-secundarios-light: #ffffff;
+  --color-secundarios-light: #fff7e1;
   /* Fondo de franjas, fotos con texto encima y botones oscuros: morado en claro, gris oscuro en oscuro */
   --color-fondo-fuerte: #662d91;
-  --color-secundarios-gray: #e3e5e5;
+  --color-secundarios-gray: #ffe7a8;
   --color-terciarios-green: #aeef0f;
   --color-terciarios-blue: #0b0bf4;
   --color-cuartos-yellow: #ffc00b;
@@ -67,6 +67,7 @@ body {
 .dark {
   --color-secundarios-dark: #333333;
   --color-secundarios-light: #f2f2f2;
+  --color-secundarios-gray: #e3e5e5;
   --color-fondo-fuerte: #333333;
   --color-principal-texto: #ffa27f;
   --color-label-gray: #b4b9c2;
@@ -239,7 +240,7 @@ h5,
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: var(--color-secundarios-light);
 }
 .dark ::-webkit-scrollbar-track {
   background: #333333;
