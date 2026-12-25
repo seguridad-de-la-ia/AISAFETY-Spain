@@ -12,7 +12,7 @@ const conNoticias = new Set(noticias.map((n) => n.pais));
 const hispanos = mapa.paises.filter((p) => p.es);
 // Dónde va el nombre de cada país en el mapa (x, y, alineación). Al añadir un país nuevo, añadir aquí su posición.
 const rotulos: Record<string, [number, number, 'start' | 'end']> = {
-  MEX: [92, 172, 'end'], ESP: [504, 38, 'end'], BOL: [300, 306, 'start'], CHL: [196, 424, 'end'], ARG: [308, 424, 'start'],
+  MEX: [100, 176, 'end'], ESP: [504, 38, 'end'], BOL: [300, 306, 'start'], CHL: [196, 424, 'end'], ARG: [308, 424, 'start'],
 };
 // Colores de la paleta para la silueta de cada tarjeta: fondo y país
 const colores = [
@@ -20,7 +20,7 @@ const colores = [
   ['bg-cuartos-pink', 'fill-cuartos-purple'],
   ['bg-terciarios-green', 'fill-cuartos-purple'],
   ['bg-principal', 'fill-cuartos-yellow'],
-  ['bg-cuartos-purple', 'fill-cuartos-pink'],
+  ['bg-cuartos-purple', 'fill-cuartos-yellow'],
 ];
 // Encuadre de la silueta de un país: los límites de su trazado, con un margen
 const encuadre = (d: string) => {
@@ -33,27 +33,28 @@ const encuadre = (d: string) => {
 
 const MapaNoticias: React.FC = () => {
   const enlace = 'font-bold text-principal-texto underline underline-offset-4 decoration-2 hover:no-underline';
+  const enlaceMapa = 'font-bold text-white underline underline-offset-4 decoration-2 decoration-cuartos-yellow hover:no-underline';
 
   return (
     <div>
-      <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-10 md:mb-14">
+      <div className="mb-6 grid md:grid-cols-[6fr_5fr] gap-6 md:gap-8 items-center rounded-anthro bg-cuartos-purple text-white p-6 md:p-10">
         <div>
-          <h2 className="!text-4xl md:!text-6xl !leading-[1.05] !mt-0 !mb-5 text-balance">Qué está decidiendo cada país sobre la IA</h2>
-          <p className="!mb-6">Las últimas noticias de regulación en el mundo hispanohablante, explicadas en dos frases. Pulsa un país o baja para leerlas.</p>
-          <div className="flex flex-col items-start gap-3 font-sans text-lg">
-            <a href="/riesgos-de-la-ia" className={enlace}>Entiende los riesgos de la IA</a>
-            <a href="/seguridad-ia-en-espanol" className={enlace}>Quién trabaja en esto en tu país</a>
+          <h2 className="!text-white !text-3xl lg:!text-4xl !leading-tight !mt-0 !mb-4 text-balance">Qué está decidiendo cada país sobre la IA</h2>
+          <p className="!mb-5">Las últimas noticias de regulación en español, explicadas en dos frases. Pulsa un país para leer la suya.</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 font-sans text-base md:text-lg">
+            <a href="/riesgos-de-la-ia" className={enlaceMapa}>Entiende los riesgos</a>
+            <a href="/seguridad-ia-en-espanol" className={enlaceMapa}>Quién trabaja en esto en tu país</a>
           </div>
         </div>
-        <svg viewBox="0 0 600 515" role="group" aria-label="Mapa de noticias por país" className="block w-full h-auto">
+        <svg viewBox="0 0 600 515" role="group" aria-label="Mapa de noticias por país" className="block w-full max-w-sm mx-auto h-auto">
           {hispanos.filter((p) => !conNoticias.has(p.id)).map((p) => (
-            <path key={p.id} d={p.d} fillRule="evenodd" strokeWidth={0.8} className="fill-principal/25 dark:fill-white/25 stroke-secundarios-light dark:stroke-secundarios-dark" />
+            <path key={p.id} d={p.d} fillRule="evenodd" strokeWidth={0.8} className="fill-white/30 stroke-cuartos-purple" />
           ))}
           {hispanos.filter((p) => conNoticias.has(p.id)).map((p) => (
             <a key={p.id} href={`#noticia-${p.id}`} aria-label={`Noticia de ${paises[p.id]}`} className="group">
-              <path d={p.d} fillRule="evenodd" strokeWidth={0.8} className="fill-principal stroke-secundarios-light dark:stroke-secundarios-dark transition-colors group-hover:fill-cuartos-yellow" />
+              <path d={p.d} fillRule="evenodd" strokeWidth={0.8} className="fill-cuartos-yellow stroke-cuartos-purple transition-colors group-hover:fill-white" />
               {rotulos[p.id] && (
-                <text x={rotulos[p.id][0]} y={rotulos[p.id][1]} textAnchor={rotulos[p.id][2]} className="fill-current font-sans font-bold text-[24px] group-hover:underline">
+                <text x={rotulos[p.id][0]} y={rotulos[p.id][1]} textAnchor={rotulos[p.id][2]} className="fill-white font-sans font-bold text-[26px] group-hover:underline">
                   {paises[p.id]}
                 </text>
               )}
@@ -72,7 +73,7 @@ const MapaNoticias: React.FC = () => {
               id={`noticia-${n.pais}`}
               className={`scroll-mt-navbar flex flex-col overflow-hidden rounded-anthro border-2 border-secundarios-gray dark:border-white/15 bg-white dark:bg-white/5 ${i === 0 ? 'md:col-span-2 lg:flex-row' : ''}`}
             >
-              <div className={`${fondo} flex items-center justify-center p-6 h-44 ${i === 0 ? 'lg:h-auto lg:w-2/5' : ''}`}>
+              <div className={`${fondo} flex items-center justify-center p-6 h-36 ${i === 0 ? 'lg:h-auto lg:w-2/5' : ''}`}>
                 {pais && (
                   <svg viewBox={encuadre(pais.d)} aria-hidden="true" className={`h-full w-full ${i === 0 ? 'lg:max-h-72' : ''}`}>
                     <path d={pais.d} fillRule="evenodd" className={figura} />
@@ -83,7 +84,7 @@ const MapaNoticias: React.FC = () => {
                 <p className="!mb-2 !font-sans !text-base font-bold">
                   {paises[n.pais]}, <time dateTime={n.fecha}>{fecha(n.fecha, { day: 'numeric', month: 'long' })}</time>
                 </p>
-                <h3 className={`!font-bold !leading-tight !mt-0 !mb-3 text-balance ${i === 0 ? '!text-2xl md:!text-4xl' : '!text-2xl'}`}>{n.titular}</h3>
+                <h3 className={`!font-bold !leading-tight !mt-0 !mb-3 text-balance ${i === 0 ? '!text-2xl md:!text-3xl' : '!text-2xl'}`}>{n.titular}</h3>
                 <p className="!mb-5">{n.texto}</p>
                 <a href={n.fuente.url} target="_blank" rel="noopener noreferrer" className={`mt-auto inline-flex items-center gap-1 self-start font-sans text-base ${enlace}`}>
                   {n.fuente.nombre} <ArrowUpRight size={18} aria-hidden="true" />
