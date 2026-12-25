@@ -5,6 +5,8 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import DocumentPage from '../components/pages/DocumentPage.tsx';
+import DocumentoPlegado from '../components/DocumentoPlegado.astro';
+import foto from '../assets/madrid/primer-evento-publico.webp';
 import { slugSinTildes } from '../utils/slugSinTildes.mjs';
 
 const entry = (await getEntry('queEsLaSeguridadDeLaIa', 'paises'))!;
@@ -27,12 +29,12 @@ const header = {
 
 <Layout lang="es" title={seoTitle} description={description} ogTitle={seoTitle} ogDescription={description} canonicalUrl={canonical} soloEspanol>
   <DocumentPage
-    lang="es"
+    lang="es" foto={{ ...foto, alt: 'Público del primer encuentro de iaS en Madrid' }}
     header={header}
     subject="Nuevo suscriptor desde Seguridad de la IA país por país"
     indice={{ titulo: 'Contenido', entradas }}
     client:load
   >
-    <Content />
+    <DocumentoPlegado><Content /></DocumentoPlegado>
   </DocumentPage>
 </Layout>

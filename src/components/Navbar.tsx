@@ -205,8 +205,8 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
                               onClick={closeMenus}
                               className={`block px-3 py-2 rounded-lg text-sm transition-colors duration-200 ${
                                 sublink.highlight
-                                  ? 'bg-principal/10 text-principal-texto font-semibold hover:bg-principal hover:text-white'
-                                  : 'text-secundarios-dark dark:text-secundarios-light hover:bg-principal/10 hover:text-principal-texto'
+                                  ? 'text-principal-texto font-bold hover:bg-secundarios-dark/5 dark:hover:bg-secundarios-light/5'
+                                  : 'text-secundarios-dark dark:text-secundarios-light hover:bg-secundarios-dark/5 dark:hover:bg-secundarios-light/5'
                               }`}
                             >
                               {sublink.label}
@@ -221,7 +221,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
                             onClick={closeMenus}
                             className={`group/item flex items-start gap-3 p-3 rounded-xl transition-colors duration-200 ${
                               sublink.highlight
-                                ? 'bg-principal/10 hover:bg-principal/15'
+                                ? 'hover:bg-secundarios-dark/5 dark:hover:bg-secundarios-light/5'
                                 : 'hover:bg-secundarios-dark/5 dark:hover:bg-secundarios-light/5'
                             }`}
                           >

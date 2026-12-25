@@ -3,6 +3,8 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import DocumentPage from '../../components/pages/DocumentPage.tsx';
+import DocumentoPlegado from '../../components/DocumentoPlegado.astro';
+import foto from '../../assets/madrid/codemeet-gobernanza.webp';
 import { teoriaDelCambioContent } from '../../data/teoria-del-cambio';
 
 const entry = await getEntry('teoriaDelCambio', 'en');
@@ -26,7 +28,7 @@ const alternates = { es: teoriaDelCambioContent.es.canonical, en: teoriaDelCambi
   canonicalUrl={c.canonical}
   alternates={alternates}
 >
-  <DocumentPage lang="en" header={c} subject="New subscriber from Theory of Change" client:load>
-    <Content />
+  <DocumentPage lang="en" foto={{ ...foto, alt: 'iaS talk on AI governance in Madrid' }} header={c} subject="New subscriber from Theory of Change" client:load>
+    <DocumentoPlegado leerMas="Read more"><Content /></DocumentoPlegado>
   </DocumentPage>
 </Layout>
