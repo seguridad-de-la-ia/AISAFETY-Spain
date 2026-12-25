@@ -1,0 +1,8 @@
+---
+// Envuelve el <Content /> de un documento y lo convierte en bloques cortos con «Leer más» (ver src/utils/plegarDocumento.mjs)
+import { plegarDocumento } from '../utils/plegarDocumento.mjs';
+interface Props { leerMas?: string }
+const html = plegarDocumento(await Astro.slots.render('default'), Astro.props.leerMas);
+---
+
+<Fragment set:html={html} />
