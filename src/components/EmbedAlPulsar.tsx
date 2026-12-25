@@ -10,6 +10,8 @@ interface EmbedAlPulsarProps {
   title: string;
   // Tamaño y borde del marco: se aplican igual antes y después de pulsar, para que la página no salte
   className?: string;
+  // Tamaño y borde antes de pulsar, si conviene que ocupe menos que el marco ya cargado
+  classNameCerrado?: string;
   // Solo YouTube: imagen de fondo del botón
   miniatura?: string;
   allow?: string;
@@ -20,14 +22,14 @@ interface EmbedAlPulsarProps {
 // Contenido de terceros (vídeo de YouTube, calendario de Luma, directorio de Airtable) que no se descarga hasta que la persona pulsa.
 // Antes de pulsar, se avisa de que el tercero guardará datos en el dispositivo (Guía de cookies de la AEPD, 3.2.3 d):
 // así no hace falta banner. El aviso enlaza a la política de cookies.
-const EmbedAlPulsar: React.FC<EmbedAlPulsarProps> = ({ lang, proveedor, src, title, className = '', miniatura, allow, previa }) => {
+const EmbedAlPulsar: React.FC<EmbedAlPulsarProps> = ({ lang, proveedor, src, title, className = '', classNameCerrado, miniatura, allow, previa }) => {
   const [cargado, setCargado] = useState(false);
   const textos = embedsAlPulsar[proveedor][lang];
   const langPrefix = lang === 'es' ? '' : '/en';
 
   return (
     <div className="w-full">
-      <div className={`relative ${className}`}>
+      <div className={`relative ${cargado ? className : classNameCerrado ?? className}`}>
         {cargado ? (
           <iframe
             className="absolute inset-0 h-full w-full"
