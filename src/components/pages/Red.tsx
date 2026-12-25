@@ -71,6 +71,13 @@ const Red: React.FC<RedProps> = ({ lang }) => {
             </div>
           </header>
 
+          {/* Noticias por país, elegidas y contrastadas a mano (src/data/noticias-paises.ts); solo en español */}
+          {lang === 'es' && (
+            <section id="noticias" className="scroll-mt-navbar mt-12 md:mt-20 -mx-4 md:mx-0">
+              <MapaNoticias />
+            </section>
+          )}
+
           {/* Directorio público de personas (vista compartida de Airtable), justo tras la cabecera: ver a otras personas es lo que más
               anima a apuntarse. Se carga al pulsar (Airtable guarda cookies); mientras tanto, un esbozo difuminado y la llamada a registrarse */}
           <section id="personas" className="scroll-mt-navbar mt-12 md:mt-20">
@@ -111,18 +118,9 @@ const Red: React.FC<RedProps> = ({ lang }) => {
             <ProximosEventos lang={lang} campana="red" lista={eventosRed} calendario={calendarioRedUrl} />
           </section>
 
-          {/* Noticias por país, elegidas y contrastadas a mano (src/data/noticias-paises.ts); solo en español */}
-          {lang === 'es' && (
-            <section id="noticias" className="scroll-mt-navbar mt-16 md:mt-28">
-              <h2 className="!text-2xl md:!text-3xl !leading-tight mb-3 text-balance">Noticias de la IA, país por país</h2>
-              <p className="mb-6 md:mb-8 text-balance">Qué deciden sobre la IA los países donde se habla español. Pulsa un país para ver las suyas.</p>
-              <MapaNoticias />
-            </section>
-          )}
-
           <section className="mt-16 md:mt-28">
             <h2 className="sr-only">{content.mapTitle}</h2>
-            <MapaEspanol lang={lang} />
+            {lang === 'en' && <MapaEspanol lang={lang} />}
             {/* Contexto con fuentes: por qué importa el mundo hispanohablante en el debate sobre la IA */}
             <p className="max-w-2xl mx-auto mt-10 md:mt-14 text-center text-balance">
               {content.context.map((parte, i) =>

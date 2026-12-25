@@ -1,91 +1,94 @@
-// Mapa de noticias de seguridad y regulación de la IA en los 21 territorios donde el español es lengua oficial.
-// Al pulsar un país (en el mapa o en la lista de nombres) se filtran sus noticias. Sin JavaScript se ven todas.
+// Noticias de regulación de la IA en los países donde se habla español (página «Red»).
+// Solo se pueden pulsar los países con noticia; el resto se ve de fondo. Una noticia abierta cada vez.
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import mapa from '@data/mapa-hispanohablante.json';
 import { noticias, paises, revisado } from '@data/noticias-paises';
 
-const fechaLarga = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const conNoticias = new Set(noticias.map((n) => n.pais));
-const nombres = Object.entries(paises).sort((a, b) => a[1].localeCompare(b[1], 'es'));
+const fecha = (iso: string, opciones: Intl.DateTimeFormatOptions) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { ...opciones, timeZone: 'UTC' });
 const ordenadas = [...noticias].sort((a, b) => b.fecha.localeCompare(a.fecha));
+const conNoticias = new Set(noticias.map((n) => n.pais));
+// Dónde va el nombre de cada país en el mapa (x, y, alineación). Al añadir un país nuevo, añadir aquí su posición.
+const rotulos: Record<string, [number, number, 'start' | 'end']> = {
+  MEX: [84, 168, 'end'], ESP: [506, 34, 'end'], BOL: [296, 312, 'start'], CHL: [198, 420, 'end'], ARG: [306, 420, 'start'],
+};
 
 const MapaNoticias: React.FC = () => {
-  const [activo, setActivo] = useState<string | null>(null);
-  const elegir = (id: string) => setActivo((actual) => (actual === id ? null : id));
-  const visibles = activo ? ordenadas.filter((n) => n.pais === activo) : ordenadas;
-  const chip = (encendido: boolean, tiene: boolean) =>
-    `rounded-full border px-3 py-1 font-sans text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal ${
-      encendido
-        ? 'border-principal bg-principal text-white font-bold'
-        : tiene
-          ? 'border-principal text-principal-texto font-bold hover:bg-principal/10'
-          : 'border-secundarios-dark/20 dark:border-white/20 opacity-75 hover:opacity-100'
-    }`;
+  const [abierta, setAbierta] = useState(0);
+  const activo = ordenadas[abierta]?.pais;
+  const abrirPais = (id: string) => setAbierta(ordenadas.findIndex((n) => n.pais === id));
+  const enlace = 'text-white underline underline-offset-4 decoration-principal decoration-2 hover:no-underline';
 
   return (
-    <div className="lg:grid lg:grid-cols-2 lg:gap-12">
-      <div>
-        <svg viewBox={`0 0 ${mapa.w} ${mapa.h}`} aria-hidden="true" className="block w-full h-auto">
-          <g className="fill-secundarios-dark/[0.07] dark:fill-white/10 stroke-white dark:stroke-secundarios-dark">
-            {mapa.paises.filter((p) => !p.es).map((p) => (
-              <path key={p.id} d={p.d} fillRule="evenodd" strokeWidth={0.6} strokeLinejoin="round" />
-            ))}
-          </g>
-          <g className="stroke-white dark:stroke-secundarios-dark">
-            {mapa.paises.filter((p) => p.es).map((p) => (
-              <path
-                key={p.id}
-                d={p.d}
-                fillRule="evenodd"
-                strokeWidth={0.6}
-                strokeLinejoin="round"
-                onClick={() => elegir(p.id)}
-                className={`cursor-pointer transition-opacity fill-principal ${
-                  activo ? (activo === p.id ? 'opacity-100' : 'opacity-25 hover:opacity-60') : conNoticias.has(p.id) ? 'opacity-100 hover:opacity-80' : 'opacity-35 hover:opacity-60'
-                }`}
+    <div className="rounded-anthro bg-secundarios-dark dark:bg-white/5 text-white px-5 py-8 md:p-12">
+      <div className="lg:grid lg:grid-cols-2 lg:gap-12">
+        <div className="flex flex-col justify-between">
+          <h2 className="!text-white !text-3xl md:!text-5xl !leading-[1.05] !mt-0 !mb-8 md:!mb-10 text-balance">Qué está decidiendo cada país sobre la IA</h2>
+          <svg viewBox="0 0 630 515" aria-hidden="true" className="block w-full h-auto max-lg:mb-8 [mask-image:linear-gradient(to_right,transparent,black_3%,black_88%,transparent)]">
+            {mapa.paises.map((p) => {
+              const pulsable = conNoticias.has(p.id);
+              return (
+                <path
+                  key={p.id}
+                  d={p.d}
+                  fillRule="evenodd"
+                  strokeWidth={0.8}
+                  strokeLinejoin="round"
+                  onClick={pulsable ? () => abrirPais(p.id) : undefined}
+                  className={`stroke-secundarios-dark transition-colors duration-300 ${
+                    p.id === activo ? 'fill-principal cursor-pointer' : pulsable ? 'fill-principal/50 hover:fill-principal cursor-pointer' : p.es ? 'fill-white/25' : 'fill-white/[0.07]'
+                  }`}
+                />
+              );
+            })}
+            {[...conNoticias].filter((id) => rotulos[id]).map((id) => (
+              <text
+                key={id}
+                x={rotulos[id][0]}
+                y={rotulos[id][1]}
+                textAnchor={rotulos[id][2]}
+                onClick={() => abrirPais(id)}
+                className={`cursor-pointer font-sans text-[19px] transition-opacity ${id === activo ? 'fill-white font-bold' : 'fill-white opacity-70'}`}
               >
-                <title>{paises[p.id]}</title>
-              </path>
+                {paises[id]}
+              </text>
             ))}
-          </g>
-        </svg>
-        <div role="group" aria-label="Elige un país" className="mt-6 flex flex-wrap gap-2">
-          <button type="button" aria-pressed={!activo} onClick={() => setActivo(null)} className={chip(!activo, true)}>Todos</button>
-          {nombres.map(([id, nombre]) => (
-            <button key={id} type="button" aria-pressed={activo === id} onClick={() => elegir(id)} className={chip(activo === id, conNoticias.has(id))}>
-              {nombre}
-            </button>
+          </svg>
+        </div>
+
+        <div>
+          {ordenadas.map((n, i) => (
+            <article key={n.fuente.url} className="border-t border-white/20 last:border-b">
+              <h3 className="!m-0 !text-white">
+                <button
+                  type="button"
+                  aria-expanded={i === abierta}
+                  aria-controls={`noticia-${i}`}
+                  onClick={() => setAbierta(i)}
+                  className="w-full text-left py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal"
+                >
+                  <span className="flex justify-between gap-4 font-sans text-sm font-normal opacity-80">
+                    <span>{paises[n.pais]}</span>
+                    <time dateTime={n.fecha}>{fecha(n.fecha, { day: 'numeric', month: 'long' })}</time>
+                  </span>
+                  <span className={`block mt-1 font-sans font-bold leading-tight text-balance ${i === abierta ? 'text-xl md:text-2xl' : 'text-lg opacity-80 hover:opacity-100'}`}>{n.titular}</span>
+                </button>
+              </h3>
+              <div id={`noticia-${i}`} hidden={i !== abierta} className="pb-6">
+                <p className="!mt-0 !mb-3 !text-white">{n.texto}</p>
+                <a href={n.fuente.url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 font-sans text-base ${enlace}`}>
+                  {n.fuente.nombre} <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
           ))}
         </div>
       </div>
-
-      <div aria-live="polite" className="mt-10 lg:mt-0">
-        {visibles.length === 0 && activo && (
-          <p>
-            Todavía no hemos publicado ninguna noticia de {paises[activo]}. Si conoces alguna, escríbenos a{' '}
-            <a href="mailto:hola@aisafety.es" className="text-principal-texto underline underline-offset-4 hover:no-underline">hola@aisafety.es</a>.
-          </p>
-        )}
-        {visibles.map((n) => (
-          <article key={n.fuente.url} className="mb-8">
-            <p className="!mb-1 !font-sans !text-sm font-bold text-principal-texto">
-              {paises[n.pais]} · <time dateTime={n.fecha}>{fechaLarga(n.fecha)}</time>
-            </p>
-            <h3 className="!text-xl !leading-tight !mt-0 !mb-2 text-balance">{n.titular}</h3>
-            <p className="!mb-1">{n.texto}</p>
-            <a href={n.fuente.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-sans text-sm underline underline-offset-4 hover:no-underline">
-              Fuente: {n.fuente.nombre} <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </article>
-        ))}
-        <p className="!mb-0 !text-base">
-          Para entenderlas:{' '}
-          <a href="/niveles-de-riesgo-ia" className="text-principal-texto underline underline-offset-4 hover:no-underline">qué son los niveles de riesgo</a> y{' '}
-          <a href="/riesgos-de-la-ia" className="text-principal-texto underline underline-offset-4 hover:no-underline">qué riesgos tiene la IA</a>.
-        </p>
-        <small className="block mt-3 font-sans text-xs opacity-80">Última revisión: {fechaLarga(revisado)}.</small>
+      <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 font-sans text-base">
+        <a href="/riesgos-de-la-ia" className={enlace}>Entiende los riesgos de la IA</a>
+        <a href="/seguridad-ia-en-espanol" className={enlace}>Quién trabaja en esto en tu país</a>
+        <small className="text-sm opacity-70">Revisado el {fecha(revisado, { day: 'numeric', month: 'long', year: 'numeric' })}</small>
       </div>
     </div>
   );
