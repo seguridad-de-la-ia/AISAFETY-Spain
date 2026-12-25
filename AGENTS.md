@@ -2,7 +2,7 @@
 
 Antes de cambiar un color, una letra o el diseño de una página, lee `docs/kit-de-marca.md`.
 
-- **PROHIBIDO usar los grises `#333333` y `#f2f2f2` en la versión clara.** Solo van en la oscura (`.dark`). En la clara, fondo blanco, texto negro y degradados suaves (clases `suave-` de `global.css`), sin bloques negros ni bloques grandes de color plano.
+- **PROHIBIDO usar los grises `#333333` y `#f2f2f2` en la versión clara.** Solo van en la oscura (`.dark`). En la clara, texto negro y degradados suaves en tarjetas y paneles (ver `global.css`), fondo de página liso, texto largo en bloques cortos con «Leer más», logos en su color, sin bloques negros ni bloques grandes de color plano.
 - El azul `#0b0bf4` es solo para lo que se hace con BlueDot.
 - No se usan colores que no estén en el kit.
 - Contraste mínimo: 4,5:1 en texto normal; 3:1 en texto grande y en gráficos.
