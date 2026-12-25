@@ -18,10 +18,10 @@ const MapaNoticias: React.FC = () => {
   const [abierta, setAbierta] = useState(0);
   const activo = ordenadas[abierta]?.pais;
   const abrirPais = (id: string) => setAbierta(ordenadas.findIndex((n) => n.pais === id));
-  const enlace = 'text-white underline underline-offset-4 decoration-principal decoration-2 hover:no-underline';
+  const enlace = 'text-white underline underline-offset-4 decoration-cuartos-yellow decoration-2 hover:no-underline';
 
   return (
-    <div className="rounded-anthro bg-secundarios-dark dark:bg-white/5 text-white px-5 py-8 md:p-12">
+    <div className="rounded-anthro bg-terciarios-blue text-white px-5 py-8 md:p-12">
       <div className="lg:grid lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col justify-between">
           <h2 className="!text-white !text-3xl md:!text-5xl !leading-[1.05] !mt-0 !mb-8 md:!mb-10 text-balance">Qué está decidiendo cada país sobre la IA</h2>
@@ -36,8 +36,8 @@ const MapaNoticias: React.FC = () => {
                   strokeWidth={0.8}
                   strokeLinejoin="round"
                   onClick={pulsable ? () => abrirPais(p.id) : undefined}
-                  className={`stroke-secundarios-dark transition-colors duration-300 ${
-                    p.id === activo ? 'fill-cuartos-yellow cursor-pointer' : pulsable ? 'fill-principal hover:fill-cuartos-yellow cursor-pointer' : p.es ? 'fill-white/25' : 'fill-white/[0.07]'
+                  className={`stroke-terciarios-blue transition-colors duration-300 ${
+                    p.id === activo ? 'fill-white cursor-pointer' : pulsable ? 'fill-cuartos-yellow hover:fill-white cursor-pointer' : p.es ? 'fill-white/25' : 'fill-white/[0.07]'
                   }`}
                 />
               );
@@ -66,7 +66,7 @@ const MapaNoticias: React.FC = () => {
                   aria-expanded={i === abierta}
                   aria-controls={`noticia-${i}`}
                   onClick={() => setAbierta(i)}
-                  className="w-full text-left py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal"
+                  className="w-full text-left py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cuartos-yellow"
                 >
                   <span className="flex justify-between gap-4 font-sans text-sm font-normal opacity-80">
                     <span>{paises[n.pais]}</span>
