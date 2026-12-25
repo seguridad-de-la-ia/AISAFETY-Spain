@@ -4,6 +4,7 @@ import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import JoinModal from '@components/JoinModal';
 import { GrupoHubs, MapaEspanol } from '@components/RedHubs';
+import MapaNoticias from '@components/MapaNoticias';
 import { translations } from '@locales/translations';
 import EmbedAlPulsar from '@components/EmbedAlPulsar';
 import { redContent, directorioFormUrl, directorioEmbedUrl, calendarioRedUrl } from '@data/red';
@@ -109,6 +110,15 @@ const Red: React.FC<RedProps> = ({ lang }) => {
             <p className="mb-5 md:mb-6 text-balance">{content.eventsText}</p>
             <ProximosEventos lang={lang} campana="red" lista={eventosRed} calendario={calendarioRedUrl} />
           </section>
+
+          {/* Noticias por país, elegidas y contrastadas a mano (src/data/noticias-paises.ts); solo en español */}
+          {lang === 'es' && (
+            <section id="noticias" className="scroll-mt-navbar mt-16 md:mt-28">
+              <h2 className="!text-2xl md:!text-3xl !leading-tight mb-3 text-balance">Noticias de la IA, país por país</h2>
+              <p className="mb-6 md:mb-8 text-balance">Qué deciden sobre la IA los países donde se habla español. Pulsa un país para ver las suyas.</p>
+              <MapaNoticias />
+            </section>
+          )}
 
           <section className="mt-16 md:mt-28">
             <h2 className="sr-only">{content.mapTitle}</h2>
