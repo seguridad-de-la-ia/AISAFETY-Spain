@@ -217,7 +217,7 @@ const ProximosEventos: React.FC<{
       aria-pressed={filtro === valor}
       className={`px-4 py-1.5 rounded-full border font-sans text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal ${
         filtro === valor
-          ? 'bg-secundarios-dark text-secundarios-light border-secundarios-dark dark:bg-secundarios-light dark:text-secundarios-dark dark:border-secundarios-light'
+          ? 'bg-fondo-fuerte text-secundarios-light border-fondo-fuerte dark:bg-secundarios-light dark:text-secundarios-dark dark:border-secundarios-light'
           : 'border-secundarios-dark/20 dark:border-secundarios-light/30 text-secundarios-dark dark:text-secundarios-light hover:border-principal'
       }`}
     >
