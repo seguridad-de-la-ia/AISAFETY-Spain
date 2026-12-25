@@ -46,6 +46,13 @@ body {
   font-family: 'Overpass', sans-serif;
 }
 
+/* Alegreya en 400 queda fina en pantalla: los párrafos van en 500 y sin transparencia. En «base», para que font-bold siga mandando */
+@layer base {
+  p, li {
+    font-weight: 500;
+  }
+}
+
 /* Evita que el Navbar tape el inicio de la sección cuando llegas */
 [id] {
   scroll-margin-top: 0px;
@@ -80,7 +87,6 @@ p {
   line-height: 1.45 !important; 
   font-size: 1.15rem !important;
   margin-bottom: 1.5rem;
-  opacity: 0.95;
   text-wrap: pretty; 
 }
 
@@ -99,23 +105,21 @@ p {
   font-family: 'Alegreya', serif !important; 
   font-size: clamp(1.2rem, 5vw, 2.0rem) !important;
   line-height: 1.4 !important;
-  font-weight: 400 !important; 
+  font-weight: 500 !important; 
   color: inherit; 
   /* Reducimos un poco el margen en celular para que no flote tanto */
   margin-bottom: 1.8rem; 
   text-wrap: balance;
-  opacity: 0.9; 
 }
 
 .bajadapages {
   font-family: 'Alegreya', serif !important; 
   font-size: clamp(1.0rem, 4vw, 1.5rem) !important;
   line-height: 1.4 !important;
-  font-weight: 300 !important; 
+  font-weight: 500 !important; 
   color: inherit; 
   margin-bottom: 1.8rem; 
   text-wrap: balance;
-  opacity: 0.9; 
 }
 
 
@@ -123,7 +127,6 @@ p {
   font-family: 'Alegreya', serif !important;
   font-size: 0.90rem !important;
   line-height: 1.4 !important;
-  opacity: 0.7;
 }
 
 h1, h2, h3, h4, h5, h6, .font-heading {
