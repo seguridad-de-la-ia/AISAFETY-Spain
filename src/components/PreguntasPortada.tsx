@@ -30,13 +30,13 @@ export const preguntasPortada: Record<Language, { titulo: string; lista: Pregunt
   },
 };
 
-// Curso: es la página a la que más gente manda ChatGPT (Umami, diciembre de 2026). Búsquedas de las que salen: «what is agi strategy»,
+// Curso: en inglés, es la segunda página a la que más gente mandan los asistentes de IA (Umami, octubre a diciembre de 2026). Búsquedas de las que salen: «what is agi strategy»,
 // «bluedot agi strategy course», «agi course cost», «ما هي شروط القبول» (requisitos de admisión), «agi españa» y «agi safety fundamentals».
 export const preguntasCurso: Record<Language, { titulo: string; lista: Pregunta[] }> = {
   es: {
     titulo: 'Dudas rápidas',
     lista: [
-      { q: '¿Hay algún curso gratis de seguridad de la IA en español?', a: 'Sí, este. El **curso de Estrategia ante la IAG de iaS** es gratuito, en línea y en español, dura cinco semanas y no pide conocimientos técnicos. La próxima cohorte empieza a partir de marzo de 2027.' },
+      { q: '¿Hay algún curso gratis de seguridad de la IA en español?', a: 'Sí, este. El **curso de Estrategia ante la IAG de iaS** es gratuito, en línea y **en español de principio a fin**: las lecturas, los ejercicios y los debates. Dura cinco semanas y no pide conocimientos técnicos ni saber inglés. La próxima cohorte empieza a partir de marzo de 2027.' },
       { q: '¿Qué es la estrategia ante la IAG?', a: 'La **estrategia ante la IAG** estudia qué hacer ante una inteligencia artificial general, es decir, una IA capaz de igualar o superar a las personas en la mayoría de las tareas intelectuales: qué impulsa su avance, qué puede salir mal y qué pueden hacer gobiernos, empresas y personas para que la transición salga bien.' },
       { q: '¿Es el curso AGI Strategy de BlueDot Impact?', a: 'Es el mismo currículo, el de **BlueDot Impact**, impartido por iaS **en español**. Si lo prefieres en inglés, BlueDot ofrece el suyo; tienes el enlace en esta página.' },
       { q: '¿Cuánto cuesta?', a: 'Nada: el curso es **gratuito**. Lo que pide es tiempo, unas 25 horas en total: cinco reuniones en línea de 2 horas y unas 3 horas a la semana de lecturas y ejercicios.' },
@@ -50,7 +50,7 @@ export const preguntasCurso: Record<Language, { titulo: string; lista: Pregunta[
     titulo: 'Quick questions',
     lista: [
       { q: 'What is AGI strategy?', a: '**AGI strategy** looks at how to prepare for artificial general intelligence, AI that can match or surpass people at most intellectual tasks: what drives its progress, what could go wrong, and what governments, companies and individuals can do to make the transition go well.' },
-      { q: 'Is this the BlueDot Impact AGI Strategy course?', a: 'It uses the same curriculum, by **BlueDot Impact**, and iaS runs it **in Spanish**. If you prefer English, BlueDot runs its own; the link is on this page.', enlace: { href: '/curso-estrategia-agi', texto: 'Ver esta página en español' } },
+      { q: 'Is this the BlueDot Impact AGI Strategy course?', a: 'It uses the same curriculum, by **BlueDot Impact**, and iaS runs it **in Spanish from start to finish**: readings, exercises and discussions. If you prefer English, BlueDot runs its own; the link is on this page.', enlace: { href: '/curso-estrategia-agi', texto: 'Ver esta página en español' } },
       { q: 'How much does the course cost?', a: 'Nothing: the course is **free**. What it takes is time, about 25 hours in total: five 2-hour online meetings plus around 3 hours a week of readings and exercises.' },
       { q: 'What are the admission requirements?', a: 'No technical background is needed. You join **by application**, in groups of 4 to 10 people, and sessions are in Spanish. Leave us your email and we will let you know when applications open for the next cohort, which will start after March 1, 2027.' },
       { q: 'Do I get a certificate?', a: 'Yes, a **certificate from iaS**, based on the BlueDot Impact curriculum.' },
