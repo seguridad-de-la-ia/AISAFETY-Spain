@@ -52,7 +52,7 @@ const niveles = [
   ['Hay que avisar', 'Chatbots y contenido generado con IA', 'bg-[#ffc79f] text-black'],
   ['Sin obligaciones nuevas', 'Filtros de correo no deseado', 'bg-[#d6efa0] text-black'],
 ];
-const preguntas = ['¿Qué es una IA segura?', '¿Cuál es el riesgo más grave de la IA?', '¿Cómo puedo aprender más sobre los riesgos de la IA en español?'];
+const preguntas = ['¿Qué es una IA segura?', '¿Qué riesgos tiene utilizar la IA en el día a día?', '¿Cuáles son los peligros de la IA para la humanidad?', '¿Qué beneficios y riesgos tiene la IA?', '¿Cuál es el riesgo más grave de la IA?', '¿Cómo puedo aprender más sobre los riesgos de la IA en español?'];
 const voces = ['monitorear-riesgos-ia-evidencia-publica-guillem-bas', 'gobernanza-determinista-modelos-probabilisticos-andres-lage', 'mythos-fable-gpt-5-6-control-estatal-ia-frontera', 'participar-politicas-publicas-ia-frontera-luis-urtubey', 'cuello-de-botella-seguridad-ia-jose-gelves', 'como-tratar-ia-si-no-sabemos-si-es-consciente-juan-cadile', 'como-hacer-carrera-en-ai-safety', 'carrera-ia-safety-buenos-aires', 'encontrar-crear-oportunidades-seguridad-ia-tobias-martin', 'seguridad-ia-empieza-con-las-personas-ana-castillo', 'ai-safety-latam'];
 
 const seccion = 'mx-auto max-w-[1100px] px-6 md:px-8 mt-20 md:mt-28';
@@ -151,7 +151,7 @@ const Riesgos: React.FC<Props> = ({ textos, ponentes }) => {
               </li>
             ))}
           </ol>
-          <p className="!mt-6 !mb-0">iaS pide frenar la IA más avanzada hasta que se demuestre que es segura. <a href="/teoria-del-cambio" className="font-bold text-principal-texto underline underline-offset-4">Por qué</a></p>
+          <p className="!mt-6 !mb-0">iaS pide frenar la IA más avanzada hasta que se demuestre que es segura. <a href="/pausar-la-ia" className="font-bold text-principal-texto underline underline-offset-4">Por qué</a></p>
         </section>
 
         <section className={seccion}>

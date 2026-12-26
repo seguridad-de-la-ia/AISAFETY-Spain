@@ -73,7 +73,7 @@ Los modelos de lenguaje se entrenan sobre todo con textos en inglés, y eso afec
 - **Normas obligatorias.** En 2025, doce empresas publicaron o actualizaron sus marcos de seguridad, pero la mayoría de estas iniciativas siguen siendo voluntarias.
 - **Decidir sin certeza.** Actuar demasiado pronto puede llevar a medidas ineficaces, y esperar a tener pruebas concluyentes deja a la sociedad expuesta.
 
-iaS pide que se frene la IA más avanzada hasta que se pueda demostrar que es segura; los motivos están en nuestra [Teoría del Cambio](/teoria-del-cambio).
+iaS pide [pausar la IA](/pausar-la-ia) más avanzada hasta que se pueda demostrar que es segura; los motivos están en nuestra [Teoría del Cambio](/teoria-del-cambio).
 
 ## Los riesgos de la IA en la ley europea
 
@@ -121,6 +121,18 @@ Además de las charlas que has visto en cada riesgo, por nuestro seminario han p
 ### ¿Qué es una IA segura?
 
 Una IA segura, o inteligencia artificial segura, es la que hace lo que queremos que haga, se puede supervisar y corregir, y no causa daños graves ni por un fallo ni porque alguien la utilice mal. Todavía no hay un método que lo garantice en los sistemas más avanzados, y de resolverlo se ocupa la seguridad de la IA.
+
+### ¿Qué riesgos tiene utilizar la IA en el día a día?
+
+Los más habituales son que se invente datos, que dé malos consejos y que te fíes de ella sin comprobarlo. También crecen las estafas hechas con IA. Comprueba lo importante en otra fuente y no le des datos personales que no darías a un desconocido.
+
+### ¿Cuáles son los peligros de la IA para la humanidad?
+
+Los que más preocupan son perder el control de sistemas muy avanzados, que ayuden a fabricar armas biológicas y que concentren el poder en pocas manos. Todavía no se han materializado y no hay acuerdo sobre su probabilidad, pero podrían ser irreversibles.
+
+### ¿Qué beneficios y riesgos tiene la IA?
+
+Puede ahorrar tiempo y ayudar en la medicina, la ciencia o la educación. Los riesgos van desde los errores y las estafas de hoy hasta la pérdida de control, por eso pedimos que se compruebe que es segura antes de lanzarla.
 
 ### ¿Cuál es el riesgo más grave de la IA?
 

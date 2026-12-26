@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
 const { charlaId } = Astro.params;
 const charla = listaDeCharlas.find((c) => c.id === charlaId);
-const title = charla ? `${charla.tituloEn} | AI safety seminar` : "Talk Details | AI safety seminar";
+const title = charla ? `${charla.tituloEn} | iaS` : "Talk Details | iaS";
 const description = charla ? charla.descripcionCortaEn : "Details of the talk organized by iaS.";
 ---
 

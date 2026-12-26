@@ -7,6 +7,10 @@ Antes de cambiar un color, una letra o el diseño de una página, lee `docs/kit-
 - No se usan colores que no estén en el kit.
 - Contraste mínimo: 4,5:1 en texto normal; 3:1 en texto grande y en gráficos.
 
+## Despliegues
+
+Vercel limita los despliegues diarios. Los cambios se juntan y se prueban en local (`astro build` y capturas en ordenador, móvil y versión oscura) y se suben una sola vez: **un commit y una PR**. Vercel solo despliega `main` (ver `git.deploymentEnabled` en `vercel.json`), así que las PR no tienen vista previa. No se fusiona sin permiso.
+
 ## Development
 
 When starting the dev server, use background mode:
