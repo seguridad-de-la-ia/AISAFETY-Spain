@@ -2,6 +2,7 @@
 // src/pages/en/biblioteca/[slug].astro
 import { getCollection, render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
+import { tituloSeoEn, descripcionSeo } from '../../../utils/seo';
 import DetallePaperWrapper from '../../../components/pages/DetallePaperWrapper.tsx';
 
 export const prerender = true;
@@ -26,13 +27,14 @@ export async function getStaticPaths() {
 }
 
 const { paper } = Astro.props;
+const { slug } = Astro.params;
 const { Content } = await render(paper);
 ---
 
 <Layout
   lang="en"
-  title={`${paper.data.title} | Open access library | iaS`}
-  description={paper.data.summary}
+  title={tituloSeoEn(slug, paper.data.title)}
+  description={descripcionSeo(paper.data.summary)}
 >
   <DetallePaperWrapper lang="en" paper={paper} client:load>
     <Content />

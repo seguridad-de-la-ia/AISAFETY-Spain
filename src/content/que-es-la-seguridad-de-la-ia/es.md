@@ -93,6 +93,9 @@ Para que esas decisiones tengan en cuenta los riesgos de esta página, el públi
 ## Para seguir leyendo
 
 - **[Riesgos de la IA](/riesgos-de-la-ia)**. Cuáles son, qué pruebas hay de cada uno y qué se puede hacer, con datos del Informe Internacional sobre la Seguridad de la IA de 2026.
+- **[IA de alto riesgo](/niveles-de-riesgo-ia)**. Los niveles de la ley europea, con ejemplos, obligaciones y multas.
+- **[Pausar la IA](/pausar-la-ia)**. Quién lo pide, qué se dice en contra y cómo participar.
+- **[Seguridad de la IA, país por país](/seguridad-ia-en-espanol)**. Qué organizaciones hay en España, América Latina y Guinea Ecuatorial.
 - **[Mapa conceptual de la seguridad de la IA](/mapa-conceptual)**. El paso siguiente a esta página: los conceptos clave del campo en cinco ramas, desde los fundamentos y los modelos de amenaza hasta los enfoques de alineación, la evaluación y la gobernanza. Cada entrada da una definición práctica, los artículos clave y los problemas abiertos donde puede aportar nueva investigación.
 - **[«La revolución de la IA: el camino hacia la superinteligencia»](https://altruismoeficaz.net/articulos/la-revolucion-de-la-ia-el-camino-hacia-la-superinteligencia), de Tim Urban.** La famosa serie de *Wait But Why* que dio a conocer la idea de superinteligencia a millones de personas. Se escribió en 2015 y sus argumentos sobre el ritmo del progreso y la dificultad de la alineación no han hecho más que ganar vigencia.
 - **Para profundizar en cada tipo de riesgo:** [«¿Qué es la alineación de la inteligencia artificial?»](https://altruismoeficaz.net/articulos/que-es-la-alineacion-de-la-inteligencia-artificial) y [«Introducción al control de la IA»](https://altruismoeficaz.net/articulos/introduccion-al-control-de-la-ia), sobre la desalineación, y [«Pérdida gradual de poder: resumen»](https://altruismoeficaz.net/articulos/perdida-gradual-de-poder-resumen), sobre el riesgo sistémico.

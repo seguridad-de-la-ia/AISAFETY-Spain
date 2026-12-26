@@ -34,6 +34,8 @@ También trabajan en ello otras organizaciones, como [PauseAI España](https://p
 
 No hay consenso entre los especialistas: algunos creen que una pausa es el instrumento equivocado o que no se podría hacer cumplir.
 
+En nuestra biblioteca hay dos fichas sobre este debate: [¿podremos detener el desarrollo de la IA si deja de ser seguro?](/biblioteca/ficha-informativa-002-paul-christiano) y [qué pueden hacer las potencias medias ante la carrera por la superinteligencia](/biblioteca/ficha-informativa-003-amadori-y-otros).
+
 ## Qué puedes hacer
 
 - **Infórmate cada semana** con [Semana iaS](https://seguridaddelaia.substack.com), gratis y en español.

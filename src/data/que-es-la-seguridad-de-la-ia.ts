@@ -5,7 +5,7 @@ export const queEsLaSeguridadDeLaIaContent = {
   es: {
     seoTitle: 'Seguridad de la inteligencia artificial (IA): qué es | iaS',
     // Descripción para buscadores (la entradilla visible es `subtitle`)
-    seoDescription: 'La seguridad de la inteligencia artificial, o AI safety, busca evitar que los sistemas avanzados causen daños graves. Te explicamos sus tres grandes riesgos, con ejemplos y en español.',
+    seoDescription: 'La seguridad de la inteligencia artificial, o AI safety, busca evitar que los sistemas avanzados causen daños graves. Estos son sus tres grandes riesgos.',
     breadcrumbParent: 'Aprender',
     breadcrumbParentHref: '/#eventos',
     breadcrumbCurrent: 'Qué es la seguridad de la IA',

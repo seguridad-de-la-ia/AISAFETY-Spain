@@ -2,6 +2,7 @@
 // src/pages/seminario-bluedot-impact/[charlaId].astro
 import Layout from '../../layouts/Layout.astro';
 import DetalleCharla from '../../components/pages/DetalleCharla.tsx';
+import { migasJsonLd, videoJsonLd } from '../../utils/datosEstructurados';
 import { listaDeCharlas } from '../../data/charlas';
 import { tituloSeo, descripcionSeo } from '../../utils/seo';
 
@@ -15,8 +16,13 @@ const { charlaId } = Astro.params;
 const charla = listaDeCharlas.find((c) => c.id === charlaId);
 const title = charla ? tituloSeo(charla.id, charla.tituloEs) : "Detalle de charla | Seminario de seguridad de la IA";
 const description = charla ? descripcionSeo(charla.descripcionCortaEs) : "Detalle de la charla organizada por iaS.";
+const video = charla ? videoJsonLd(charla, 'es') : null;
 ---
 
 <Layout lang="es" title={title} description={description} {...(charla?.ogImage ? { ogImage: charla.ogImage, ogImageAlt: `${charla.tituloEs}, con ${charla.expositor.nombre} ${charla.expositor.apellido}` } : {})}>
+  <Fragment slot="head">
+    {charla && <script type="application/ld+json" set:html={JSON.stringify(migasJsonLd('es', [['Seminario', '/seminario-bluedot-impact'], [charla.tituloEs, `/seminario-bluedot-impact/${charla.id}`]]))} />}
+    {video && <script type="application/ld+json" set:html={JSON.stringify(video)} />}
+  </Fragment>
   {charlaId && <DetalleCharla lang="es" charlaId={charlaId} client:load />}
 </Layout>

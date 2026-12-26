@@ -56,7 +56,7 @@ export const redContent = {
     joinHref: '/delegaciones/crear-una-delegacion',
   },
   en: {
-    seoTitle: 'Network | iaS',
+    seoTitle: 'Spanish-speaking AI safety network | iaS',
     description:
       'The iaS network: local groups where you can meet, in Spanish, people working on AI safety, and partner hubs and networks around the world.',
     canonical: 'https://aisafety.es/en/network',
