@@ -50,7 +50,7 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
                   key={paper.id}
                   href={`${lang === 'en' ? '/en' : ''}/biblioteca/${paper.id}`}
                   /* Aumentamos el padding aquí con p-8 md:p-10 */
-                  className="group border border-neutral-300 dark:border-neutral-800 rounded-md p-8 md:p-10 flex flex-col justify-between bg-white dark:bg-transparent shadow-sm hover:shadow-lg transition-all"
+                  className="group border border-neutral-300 dark:border-white/15 rounded-md p-8 md:p-10 flex flex-col justify-between bg-white dark:bg-white/5 shadow-sm hover:shadow-lg transition-all"
                 >
                   <div>
                     {/* Encabezado: Etiquetas (máximo 2) + Botón con Flecha */}
@@ -60,7 +60,7 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
                         {keywords.slice(0, 2).map((keyword, idx) => (
                           <span 
                             key={idx}
-                            className="font-sans text-xs text-neutral-600 dark:text-neutral-400 uppercase"
+                            className="font-sans text-xs text-neutral-600 dark:text-neutral-300 uppercase"
                           >
                             {keyword}
                             {idx < Math.min(keywords.length, 2) - 1 && " •"}
@@ -69,7 +69,7 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
                       </div>
 
                       {/* Icono de Flecha animado al hover */}
-                      <span className="w-8 h-8 shrink-0 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center rounded-md group-hover:bg-black group-hover:text-white group-hover:border-black dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
+                      <span className="w-8 h-8 shrink-0 border border-neutral-200 dark:border-white/15 flex items-center justify-center rounded-md group-hover:bg-black group-hover:text-white group-hover:border-black dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
                         <ArrowUpRight size={14} />
                       </span>
                     </div>
@@ -95,7 +95,7 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
                   </div>
 
                   {/* Traductores / Escritores */}
-                  <div className="border-t border-neutral-100 dark:border-neutral-800 pt-3 mt-3 text-xs text-neutral-600 dark:text-neutral-400 space-y-1">
+                  <div className="border-t border-neutral-100 dark:border-white/15 pt-3 mt-3 text-xs text-neutral-600 dark:text-neutral-300 space-y-1">
                     <p>
                       <strong>{t.biblioteca.writtenBy}:</strong> {writtenBy}
                     </p>
@@ -105,7 +105,7 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
             })
           ) : (
             <div className="col-span-full text-center py-12">
-              <p className="text-neutral-600 dark:text-neutral-400">
+              <p className="text-neutral-600 dark:text-neutral-300">
                 {t.biblioteca.noPapers}
               </p>
             </div>

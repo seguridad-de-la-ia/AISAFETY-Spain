@@ -631,7 +631,7 @@ h5,
 .doc-mas > div > * + * { margin-top: 1em; }
 .doc-puntos { display: grid; gap: 0.625rem; margin-top: 1.25rem; align-items: start; }
 .doc-puntos > .doc-mas { border-radius: 18px; padding: 1rem 1.25rem; background: #ffffff; }
-.dark .doc-puntos > .doc-mas { background: rgb(255 255 255 / 0.07); }
+.dark .doc-puntos > .doc-mas { background: rgb(255 255 255 / 0.05); }
 .doc-puntos > .doc-mas > summary { display: flex; justify-content: space-between; gap: 1rem; color: inherit; }
 @media (min-width: 768px) {
   .doc-prose .doc-ficha { padding: 2rem; }

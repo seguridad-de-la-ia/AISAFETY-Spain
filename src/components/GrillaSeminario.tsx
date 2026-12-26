@@ -35,14 +35,14 @@ const GrillaSeminario: React.FC<GrillaSeminarioProps> = ({ charlas, lang }) => {
                 <a 
                   href={`${langPrefix}/seminario-bluedot-impact/${charla.id}`} 
                   key={charla.id} 
-                  className="group border border-neutral-300 dark:border-neutral-800 rounded-md p-6 flex flex-col justify-between transition-all hover:shadow-lg bg-white dark:bg-transparent"
+                  className="group border border-neutral-300 dark:border-white/15 rounded-md p-6 flex flex-col justify-between transition-all hover:shadow-lg bg-white dark:bg-white/5"
                 >
                   <div>
                     <div className="flex justify-between items-start mb-4">
-                      <span className="font-sans text-xs text-neutral-600 dark:text-neutral-400 uppercase">
+                      <span className="font-sans text-xs text-neutral-600 dark:text-neutral-300 uppercase">
                         {tagText || (lang === 'es' ? 'Seminario' : 'Seminar')}
                       </span>
-                      <span className="w-8 h-8 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center rounded-md group-hover:bg-black group-hover:text-white group-hover:border-black dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
+                      <span className="w-8 h-8 border border-neutral-200 dark:border-white/15 flex items-center justify-center rounded-md group-hover:bg-black group-hover:text-white group-hover:border-black dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
                         <ArrowUpRight size={14} />
                       </span>
                     </div>
@@ -73,7 +73,7 @@ const GrillaSeminario: React.FC<GrillaSeminarioProps> = ({ charlas, lang }) => {
 
                   {/* Pie de la tarjeta */}
                   <div className="mt-6">
-                    <h5 className="text-xs text-neutral-600 dark:text-neutral-400 uppercase">
+                    <h5 className="text-xs text-neutral-600 dark:text-neutral-300 uppercase">
                       {charla.fecha 
                         ? new Date(charla.fecha).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', lang === 'es' ? { timeZone: 'UTC' } : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) 
                         : (lang === 'es' ? 'Por confirmar' : 'TBD')}
@@ -84,7 +84,7 @@ const GrillaSeminario: React.FC<GrillaSeminarioProps> = ({ charlas, lang }) => {
             })
           ) : (
             <div className="col-span-full text-center py-12">
-              <p className="text-neutral-600 dark:text-neutral-400">
+              <p className="text-neutral-600 dark:text-neutral-300">
                 {lang === 'es' ? 'No hay charlas disponibles' : 'No talks available'}
               </p>
             </div>

@@ -239,7 +239,7 @@ const ProximosEventos: React.FC<{
       )}
 
       {visibles.length === 0 ? (
-        <div className="rounded-anthro border border-secundarios-dark/15 dark:border-secundarios-light/15 bg-white dark:bg-transparent p-6 md:p-8 text-center">
+        <div className="rounded-anthro border border-secundarios-dark/15 dark:border-secundarios-light/15 bg-white dark:bg-white/5 p-6 md:p-8 text-center">
           <p className="!mb-4">{tx.vacio}</p>
           <a href={conUtm(calendario, campana)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-3 px-6 rounded-xl bg-principal text-white font-sans font-bold text-[1.1875rem] no-underline hover:bg-principal/90 transition-all">
             {tx.seguir} <ArrowUpRight size={18} aria-hidden="true" />
