@@ -51,4 +51,4 @@ Today we do this with a volunteer team: Semana iaS every week, events, translati
 
 Our goal is for this knowledge, before the end of 2027, to be used in Spanish and for at least one institution to build it into its decisions, as a Spanish-speaking contribution to the global effort to prevent advanced AI from causing a catastrophe.
 
-**Join us.** What is decided in the coming years will affect us all, and there is room for everyone: as a reader, translator, speaker or funder.
+**Join us.** What is decided in the coming years will affect us all, and there is room for everyone: as a reader, translator, speaker or funder. This is the official iaS website: here you can [see what we do](/en/que-hacemos), [meet the team](/en/equipo), [take the course](/en/curso-estrategia-agi) or [volunteer with us](/en/open-positions), and you can always [write to us](mailto:hola@aisafety.es).
