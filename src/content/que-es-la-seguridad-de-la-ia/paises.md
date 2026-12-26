@@ -1,7 +1,7 @@
 ---
 title: "Seguridad de la IA en español, país por país"
 description: "Qué iniciativas de seguridad de la IA hay en España, América Latina y Guinea Ecuatorial, y cómo empezar desde cualquier lugar donde se habla español."
-canonical: https://aisafety.es/seguridad-ia-en-espanol/
+canonical: https://aisafety.es/seguridad-ia-en-espanol
 ---
 
 # Seguridad de la IA en español, país por país
