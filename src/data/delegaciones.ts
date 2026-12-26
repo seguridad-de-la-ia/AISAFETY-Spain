@@ -371,7 +371,7 @@ export const delegacionMadridContent = {
     ],
     programsTitle: 'Programas',
     programsIntro:
-      'Formación y recursos de seguridad de la IA en español, con la primera cohorte en línea del Curso de Estrategia ante la IAG.',
+      'Formación y recursos de seguridad de la IA en español, con el Curso de Estrategia ante la IAG en línea.',
     programCtaLabel: 'Más información',
     libraryTitle: 'Biblioteca abierta',
     teamTitle: 'El equipo en Madrid',
@@ -490,7 +490,7 @@ export const delegacionMadridContent = {
     ],
     programsTitle: 'Programs',
     programsIntro:
-      'AI safety training and resources in Spanish, with the first cohort of the AGI Strategy Course online.',
+      'AI safety training and resources in Spanish, with the AGI Strategy Course online.',
     programCtaLabel: 'Learn more',
     libraryTitle: 'Open library',
     teamTitle: 'The team in Madrid',

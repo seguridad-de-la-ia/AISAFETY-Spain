@@ -104,7 +104,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     funcionaTitulo: 'Funcionamos con voluntariado',
     funcionaTexto: [
       'Todos los puestos de esta página son voluntarios, por ahora. Los ocupan personas a las que les importa que la IA avanzada sea segura y que pueden dedicarle entre 2 y 4 horas a la semana, además de sus estudios o su trabajo.',
-      `iaS es el primer espacio de seguridad de la IA en español: organizamos [seminarios en línea](${L.seminarios}) el primer y el tercer miércoles de cada mes, lanzamos en marzo de 2027 la primera cohorte en castellano del [Curso de Estrategia ante la IAG](${L.curso}), con el currículo de [BlueDot Impact](${L.bluedot}), y coordinamos [REDiaS](${L.red}), la red de grupos de seguridad de la IA del mundo hispanohablante.`,
+      `iaS es el primer espacio de seguridad de la IA en español: organizamos [seminarios en línea](${L.seminarios}) el primer y el tercer miércoles de cada mes, impartimos en español el [Curso de Estrategia ante la IAG](${L.curso}), con el currículo de [BlueDot Impact](${L.bluedot}), cuya próxima cohorte empieza después del 1 de marzo de 2027, y coordinamos [REDiaS](${L.red}), la red de grupos de seguridad de la IA del mundo hispanohablante.`,
     ],
     formularioTitulo: 'Un único formulario para todos los puestos',
     formularioTexto: `Rellenar el [formulario](${L.formulario}) lleva entre 10 y 15 minutos. En la pregunta «¿A qué puesto te apuntas?» elige el tuyo; si ninguno encaja contigo, elige «Ninguno en concreto» y cuéntanos qué te gustaría aportar.`,
@@ -219,7 +219,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     funcionaTitulo: 'We run on volunteers',
     funcionaTexto: [
       'Every role on this page is a volunteer role, for now. They are held by people who care about advanced AI being safe and who can give it 2 to 4 hours a week alongside their studies or work.',
-      `iaS is the first AI safety space in Spanish: we run [online seminars](${L.seminarios}) on the first and third Wednesday of every month, in March 2027 we launch the first Spanish-language cohort of [BlueDot Impact](${L.bluedot})'s [AGI Strategy course](${L.curso}), and we coordinate [REDiaS](${L.red}), the network of AI safety groups across the Spanish-speaking world.`,
+      `iaS is the first AI safety space in Spanish: we run [online seminars](${L.seminarios}) on the first and third Wednesday of every month, we teach [BlueDot Impact](${L.bluedot})'s [AGI Strategy course](${L.curso}) in Spanish, with the next cohort starting after March 1, 2027, and we coordinate [REDiaS](${L.red}), the network of AI safety groups across the Spanish-speaking world.`,
     ],
     formularioTitulo: 'One form for every role',
     formularioTexto: `The [form](${L.formulario}) takes 10 to 15 minutes. Under «¿A qué puesto te apuntas?» (which role are you applying for?) pick yours; if none fits you, choose «Ninguno en concreto» (none in particular) and tell us what you would like to contribute. The form is in Spanish.`,
