@@ -8,7 +8,7 @@ const GrillaInformes: React.FC<{ lang: 'es' | 'en'; t: any }> = ({ lang, t }) =>
     {informes.map((i) => (
       <li
         key={i.url}
-        className="group relative border border-neutral-300 dark:border-neutral-800 rounded-md p-6 md:p-10 grid gap-6 md:grid-cols-[260px_1fr] md:gap-10 items-start bg-white dark:bg-transparent shadow-sm hover:shadow-lg transition-all focus-within:ring-2 focus-within:ring-principal"
+        className="group relative border border-neutral-300 dark:border-white/15 rounded-md p-6 md:p-10 grid gap-6 md:grid-cols-[260px_1fr] md:gap-10 items-start bg-white dark:bg-white/5 shadow-sm hover:shadow-lg transition-all focus-within:ring-2 focus-within:ring-principal"
       >
         <img
           src={i.portada}
@@ -16,18 +16,18 @@ const GrillaInformes: React.FC<{ lang: 'es' | 'en'; t: any }> = ({ lang, t }) =>
           width={640}
           height={905}
           loading="lazy"
-          className="w-full max-w-[220px] md:max-w-none h-auto border border-neutral-300 dark:border-neutral-700"
+          className="w-full max-w-[220px] md:max-w-none h-auto border border-neutral-300 dark:border-white/15"
         />
         <div>
-          <p className="!font-sans !text-xs !leading-normal !mb-4 uppercase text-neutral-600 dark:text-neutral-400">
+          <p className="!font-sans !text-xs !leading-normal !mb-4 uppercase text-neutral-600 dark:text-neutral-300">
             <span className="font-bold text-principal-texto">{t.biblioteca.tipos.informe}</span> • {i.temas[lang].join(' • ')}
           </p>
           <h3 className="como-h4 !mb-2">{i.titulo[lang]}</h3>
-          <p className="!text-base !leading-normal !mb-4 italic text-neutral-600 dark:text-neutral-400">
+          <p className="!text-base !leading-normal !mb-4 italic text-neutral-600 dark:text-neutral-300">
             <span lang="en">{i.tituloOriginal}</span>, {i.fecha[lang]}
           </p>
           <p className="!mb-4 text-secundarios-dark dark:text-secundarios-light">{i.resumen[lang]}</p>
-          <p className="!text-base !leading-normal !mb-4 text-neutral-600 dark:text-neutral-400">{i.autoria[lang]}</p>
+          <p className="!text-base !leading-normal !mb-4 text-neutral-600 dark:text-neutral-300">{i.autoria[lang]}</p>
           <a
             href={i.url}
             target="_blank"

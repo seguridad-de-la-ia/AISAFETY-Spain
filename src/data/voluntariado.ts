@@ -219,7 +219,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     funcionaTitulo: 'We run on volunteers',
     funcionaTexto: [
       'Every role on this page is a volunteer role, for now. They are held by people who care about advanced AI being safe and who can give it 2 to 4 hours a week alongside their studies or work.',
-      `iaS is the first AI safety space in Spanish: we run [online seminars](${L.seminarios}) on the first and third Wednesday of every month, we teach [BlueDot Impact](${L.bluedot})'s [AGI Strategy course](${L.curso}) in Spanish, with the next cohort starting after 1 March 2027, and we coordinate [REDiaS](${L.red}), the network of AI safety groups across the Spanish-speaking world.`,
+      `iaS is the first AI safety space in Spanish: we run [online seminars](${L.seminarios}) on the first and third Wednesday of every month, we teach [BlueDot Impact](${L.bluedot})'s [AGI Strategy course](${L.curso}) in Spanish, with the next cohort starting after 1 March 2027, and we coordinate [REDiaS](${L.red}), the network of AI safety groups across the Spanish-speaking world.`,
     ],
     formularioTitulo: 'One form for every role',
     formularioTexto: `The [form](${L.formulario}) takes 10 to 15 minutes. Under “¿A qué puesto te apuntas?” (which role are you applying for?) pick yours; if none fits you, choose “Ninguno en concreto” (none in particular) and tell us what you would like to contribute. The form is in Spanish.`,

@@ -128,7 +128,7 @@ const CharlasSection: React.FC<CharlasSectionProps> = ({ charlaActivaProp, lang 
               <p>{parseText(cuerpoTextoActivo)}</p>
             </div>
 
-            <div className="border-t border-secundarios-black dark:border-zinc-800 pt-8 mt-4">
+            <div className="border-t border-secundarios-black dark:border-white/15 pt-8 mt-4">
               <div>
                 <h5 className="!text-principal-texto texto-medium !font-bold mb-3">
                   {expositor.nombre} {expositor.apellido}
@@ -201,14 +201,14 @@ const CharlasSection: React.FC<CharlasSectionProps> = ({ charlaActivaProp, lang 
       {/* ====================================
           SECCIÓN INFERIOR: OTRAS CHARLAS
           ==================================== */}
-      <div className="px-6 md:px-12 lg:px-8 py-16 border-t border-secundarios-gray dark:border-zinc-800">     
+      <div className="px-6 md:px-12 lg:px-8 py-16 border-t border-secundarios-gray dark:border-white/15">     
         {/* Grid de 3 columnas */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {otrasCharlas.map((charla) => (
             <div key={charla.id}>
               <a
                 href={`${langPrefix}/seminario-bluedot-impact/${charla.id}`}
-                className="group text-left flex flex-col justify-between h-full p-6 rounded-md border border-secundarios-gray dark:border-zinc-800 bg-white dark:bg-transparent hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-300 w-full block"
+                className="group text-left flex flex-col justify-between h-full p-6 rounded-md border border-secundarios-gray dark:border-white/15 bg-white dark:bg-white/5 hover:border-zinc-400 dark:hover:border-white/40 transition-all duration-300 w-full block"
               >
                 <div>
                   <div className="flex justify-between items-center mb-3">
@@ -228,7 +228,7 @@ const CharlasSection: React.FC<CharlasSectionProps> = ({ charlaActivaProp, lang 
                     {lang === 'es' ? charla.descripcionCortaEs : charla.descripcionCortaEn}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-secundarios-gray dark:border-zinc-800 w-full flex justify-between items-center text-xs font-semibold uppercase text-principal-texto">
+                <div className="pt-4 border-t border-secundarios-gray dark:border-white/15 w-full flex justify-between items-center text-xs font-semibold uppercase text-principal-texto">
                   <span>{charla.expositor.nombre} {charla.expositor.apellido}</span>
                 </div>
               </a>

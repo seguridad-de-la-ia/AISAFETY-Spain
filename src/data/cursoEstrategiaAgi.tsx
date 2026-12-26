@@ -275,7 +275,7 @@ export const cursoEstrategiaAgiContent = {
     },
     chips: ['Free', 'Online', 'In Spanish', '5 weeks', 'One 2-hour meeting a week', 'Readings at your own pace', 'No technical background needed'],
     heroCard: 'The BlueDot Impact AGI Strategy course, in Spanish from start to finish: you read, work and discuss in Spanish. Five weeks, online and free.',
-    proximaCohorte: 'The next cohort will start after 1 March 2027.',
+    proximaCohorte: 'The next cohort will start after 1 March 2027.',
     avisame: 'Notify me when applications open',
     opcionIngles: { antes: 'Prefer to take it in English?', enlace: 'Apply to the BlueDot Impact course' },
     heroImageAlt: 'Audience at an iaS event in Madrid, with the BlueDot Impact logo on screen.',
@@ -303,7 +303,7 @@ export const cursoEstrategiaAgiContent = {
     noEncajas: 'Not sure you fit? Sign up anyway: recent BlueDot cohorts have included teachers, lawyers, engineers, and grassroots organizers.',
     comoTitle: 'How it works',
     pasos: [
-      { etiqueta: 'Step 1', titulo: 'Leave us your email', texto: 'We will let you know when applications open for the next cohort, which will start after 1 March 2027.' },
+      { etiqueta: 'Step 1', titulo: 'Leave us your email', texto: 'We will let you know when applications open for the next cohort, which will start after 1 March 2027.' },
       { etiqueta: 'Step 2', titulo: 'Five weeks online', texto: 'The only fixed commitment is a two-hour online group meeting each week to discuss the content. The readings and exercises, about three hours, you do at your own pace, whenever suits you.' },
       { etiqueta: 'Step 3', titulo: 'And then', texto: 'You finish with your own plan and the next steps the course suggests: deeper-dive courses and programs to apply to.' },
     ],

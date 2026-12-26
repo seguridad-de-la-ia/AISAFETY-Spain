@@ -112,7 +112,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                   </article>
                 </div>
                 {/* Autores/Traductores y Mini Bio (Compacto y Sans-Serif estricto) */}
-                <div className="border-t-3 border-principal dark:border-zinc-800 pt-4 mt-6 text-sm !font-sans font-sans text-neutral-600 dark:text-neutral-400 space-y-3">
+                <div className="border-t-3 border-principal dark:border-white/15 pt-4 mt-6 text-sm !font-sans font-sans text-neutral-600 dark:text-neutral-400 space-y-3">
                   <div>
                     <p className="!font-sans m-0 leading-snug">
                       <strong>{t.biblioteca.writtenBy}:</strong>{' '}
@@ -145,7 +145,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                   
                   {/* Portada */}
                   {paperImage && (
-                    <div className="w-full overflow-hidden rounded-md border border-neutral-200 dark:border-neutral-800">
+                    <div className="w-full overflow-hidden rounded-md border border-neutral-200 dark:border-white/15">
                       <img
                         src={paperImage}
                         alt={imageAlt || title}
@@ -162,7 +162,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                         href={traslationPaperUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full text-center px-6 py-3 border border-neutral-300 dark:border-neutral-700 rounded-md font-sans text-xs uppercase  font-bold hover:bg-principal hover:text-white dark:hover:bg-principal dark:hover:text-white transition-all duration-200 cursor-pointer"
+                        className="w-full text-center px-6 py-3 border border-neutral-300 dark:border-white/15 rounded-md font-sans text-xs uppercase  font-bold hover:bg-principal hover:text-white dark:hover:bg-principal dark:hover:text-white transition-all duration-200 cursor-pointer"
                       >
                         {t.biblioteca.traslationPaperUrl}
                       </a>
@@ -172,7 +172,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                         href={originalPaperUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full text-center px-6 py-3 border border-neutral-300 dark:border-neutral-700 rounded-md font-sans text-xs uppercase font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-200 cursor-pointer"
+                        className="w-full text-center px-6 py-3 border border-neutral-300 dark:border-white/15 rounded-md font-sans text-xs uppercase font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-200 cursor-pointer"
                       >
                         {t.biblioteca.originalPaper}
                       </a>
@@ -181,7 +181,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
 
                   {/* Autores Originales */}
                   {originalAuthors && originalAuthors.length > 0 && (
-                    <div className="pt-4 border-t border-neutral-200 dark:border-zinc-800 font-sans">
+                    <div className="pt-4 border-t border-neutral-200 dark:border-white/15 font-sans">
                       <h6 className="text-xs uppercase font-bold text-neutral-600 dark:text-neutral-400 mb-1 ">
                         {t.biblioteca.originalAuthors}
                       </h6>
@@ -193,7 +193,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
 
                   {/* Palabras clave (Keywords) */}
                   {keywords && keywords.length > 0 && (
-                    <div className="pt-4 border-t border-neutral-200 dark:border-zinc-800 font-sans">
+                    <div className="pt-4 border-t border-neutral-200 dark:border-white/15 font-sans">
                       <h6 className="text-xs uppercase font-bold text-neutral-600 dark:text-neutral-400 mb-3">
                         {t.biblioteca.keywords}
                       </h6>
