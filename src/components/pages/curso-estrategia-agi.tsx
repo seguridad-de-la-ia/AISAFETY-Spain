@@ -3,6 +3,7 @@ import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import JoinModal from '@components/JoinModal';
 import FranjaPonentes from '@components/FranjaPonentes';
+import { ListaPreguntas, preguntasCurso } from '@components/PreguntasPortada';
 import {
   cursoEstrategiaAgiContent,
   cursoOrganizacionesAlumni,
@@ -218,6 +219,12 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
               ))}
             </ol>
           </div>
+        </section>
+
+        {/* Preguntas que trae la gente desde el buscador y ChatGPT */}
+        <section id="preguntas" className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-20 md:pt-28">
+          <h2 className={`${tituloSeccion} mb-8`}>{preguntasCurso[lang].titulo}</h2>
+          <ListaPreguntas lista={preguntasCurso[lang].lista} />
         </section>
 
         {/* Lo que dicen quienes deciden (como «What leaders are saying» de BlueDot): título a la izquierda y citas a la derecha; en móvil, una cosa bajo otra */}
