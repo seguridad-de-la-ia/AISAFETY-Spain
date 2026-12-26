@@ -208,7 +208,7 @@ export const cursoEstrategiaAgiContent = {
     // La única cita fija es la reunión semanal de 2 h; las lecturas se hacen cuando cada cual quiera (no poner «5 h a la semana»: suena a 5 h fijas)
     chips: ['Gratis', 'En línea', 'En español', '5 semanas', 'Una reunión de 2 h a la semana', 'Lecturas a tu ritmo', 'Sin requisitos técnicos'],
     // Tarjeta de la portada, junto al título
-    heroCard: 'Un curso gratuito de cinco semanas, en línea y en español, para entender la estrategia ante la IAG y salir con un plan propio para contribuir.',
+    heroCard: 'El curso AGI Strategy de BlueDot Impact, en español de principio a fin: lo lees, lo trabajas y lo debates en tu idioma. Cinco semanas, en línea y gratis.',
     // Mientras no haya fechas ni inscripción abierta, la página solo anuncia la próxima cohorte
     proximaCohorte: 'La próxima cohorte empezará después del 1 de marzo de 2027.',
     avisame: 'Avísame cuando abra la inscripción',
@@ -274,7 +274,7 @@ export const cursoEstrategiaAgiContent = {
       after: ' curriculum.',
     },
     chips: ['Free', 'Online', 'In Spanish', '5 weeks', 'One 2-hour meeting a week', 'Readings at your own pace', 'No technical background needed'],
-    heroCard: 'A free five-week course, online and in Spanish, to understand AGI strategy and leave with your own plan to contribute.',
+    heroCard: 'The BlueDot Impact AGI Strategy course, in Spanish from start to finish: you read, work and discuss in Spanish. Five weeks, online and free.',
     proximaCohorte: 'The next cohort will start after March 1, 2027.',
     avisame: 'Notify me when applications open',
     opcionIngles: { antes: 'Prefer to take it in English?', enlace: 'Apply to the BlueDot Impact course' },
