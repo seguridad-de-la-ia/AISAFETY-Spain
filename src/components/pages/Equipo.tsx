@@ -188,7 +188,7 @@ const Equipo: React.FC<EquipoProps> = ({ lang }) => {
           <section className="mb-24 md:mb-32"></section>
 
           {/* Sección de Contribución */}
-          <section className="mt-10 mb-20 md:mb-52 bg-white/30 dark:bg-white/5 p-8 rounded-md border border-secundarios-dark/10 dark:border-white/10">
+          <section className="mt-10 mb-20 md:mb-52 bg-white dark:bg-white/5 p-8 rounded-md border border-secundarios-dark/10 dark:border-white/10">
             <h4 className="text-xl md:text-2xl font-bold text-secundarios-dark dark:text-white mb-4 text-balance">
               {content.joinTitle}
             </h4>

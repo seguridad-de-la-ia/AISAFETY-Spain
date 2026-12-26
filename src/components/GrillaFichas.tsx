@@ -5,7 +5,7 @@ type Language = 'es' | 'en';
 
 export interface FichaEntry {
   id: string;
-  data: { title: string; numero: string; fuente: string; fecha: string; originalUrl: string; writtenBy: string };
+  data: { title: string; numero: string; fuente: string; fecha: string; fechaEn: string; originalUrl: string; writtenBy: string };
 }
 
 // Las fichas solo existen en español: en la página en inglés se enlaza la versión en español y se avisa.
@@ -25,7 +25,7 @@ const GrillaFichas: React.FC<{ fichas: FichaEntry[]; lang: Language; t: any }> =
         </h3>
         <div className="mt-auto border-t border-neutral-100 dark:border-neutral-800 pt-3 text-neutral-600 dark:text-neutral-400">
           <p className="!text-base !leading-normal !mb-1"><strong>{t.biblioteca.writtenBy}:</strong> {data.writtenBy}</p>
-          <p className="!text-base !leading-normal !mb-1" lang="es"><strong>Fecha del original:</strong> {data.fecha}</p>
+          <p className="!text-base !leading-normal !mb-1"><strong>{lang === 'es' ? 'Fecha del original' : 'Original date'}:</strong> {lang === 'es' ? data.fecha : data.fechaEn}</p>
           <a
             href={data.originalUrl}
             target="_blank"

@@ -4,6 +4,7 @@ etiqueta: "iaS | Ficha informativa 001 — METR"
 numero: "001"
 fuente: "METR"
 fecha: "5 de noviembre de 2026"
+fechaEn: "5 November 2026"
 publishDate: 2026-11-05
 originalUrl: "https://metr.org/es/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
 writtenBy: "Lucía Kubusch Ramírez"

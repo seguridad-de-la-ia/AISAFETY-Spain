@@ -54,6 +54,7 @@ const fichasCollection = defineCollection({
     numero: z.string(),
     fuente: z.string(),
     fecha: z.string(),
+    fechaEn: z.string(), // Para la Biblioteca en inglés, que enlaza las fichas
     publishDate: z.date(),
     originalUrl: z.string().url(),
     writtenBy: z.string(),

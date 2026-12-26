@@ -7,7 +7,7 @@ writtenByUrl: "https://www.linkedin.com/in/lucia-kubusch/"
 authorBio: "A lawyer specialized in Technology Law and a graduate in International Relations and International and European Law, she focuses on how artificial intelligence is transforming our institutions, rights, and societies. Her work explores questions of AI governance, regulation, and safety, as well as the social and cultural challenges associated with its development. She currently takes part in several initiatives in this field, combining legal, social, and ethical perspectives."
 translatedBy: "Osmani Redondo"
 translatedByUrl: "https://www.linkedin.com/in/osmani/"
-originalPaperUrl: "https://www.aisafety.es/EsBBQ-CaBBQ-Ruiz-Fernandez-et-al.pdf"
+originalPaperUrl: "https://aisafety.es/EsBBQ-CaBBQ-Ruiz-Fernandez-et-al.pdf"
 traslationPaperUrl: "/EsBBQ-CaBBQ-traduccion-ES.pdf"
 keywords: ["Large language models (LLMs)", "Social bias", "Spanish", "Catalan", "AI evaluation"]
 image: "/biblioteca/ia-que-habla-como-nosotros.png"

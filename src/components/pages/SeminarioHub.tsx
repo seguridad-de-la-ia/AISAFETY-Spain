@@ -47,7 +47,7 @@ const SeminarioHub: React.FC<SeminarioHubProps> = ({ lang }) => {
       </section>
       
       {/* Contenedor principal */}
-      <div className="pt-28 md:pt-32 px-4 md:px-8">
+      <main className="pt-28 md:pt-32 px-4 md:px-8">
         
         {/* Sección Hero con traducciones */}
         <SeminarioHero t={t} />
@@ -134,7 +134,7 @@ const SeminarioHub: React.FC<SeminarioHubProps> = ({ lang }) => {
             </button>
           </div>
         </section>
-      </div>
+      </main>
 
       <JoinModal
         isOpen={showModal}

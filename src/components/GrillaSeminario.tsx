@@ -75,7 +75,7 @@ const GrillaSeminario: React.FC<GrillaSeminarioProps> = ({ charlas, lang }) => {
                   <div className="mt-6">
                     <h5 className="text-xs text-neutral-600 dark:text-neutral-400 uppercase">
                       {charla.fecha 
-                        ? new Date(charla.fecha).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US') 
+                        ? new Date(charla.fecha).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', lang === 'es' ? { timeZone: 'UTC' } : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) 
                         : (lang === 'es' ? 'Por confirmar' : 'TBD')}
                     </h5>
                   </div>
