@@ -8,7 +8,7 @@ canonical: https://aisafety.es/mapa-conceptual
 
 Los conceptos clave del campo, ordenados de lo general a lo concreto: qué puede salir mal, por qué podría salir mal, qué hace la investigación al respecto y cómo comprobamos si funciona. Cada entrada da una definición práctica, los resultados que conviene conocer y los problemas abiertos donde puede encajar nueva investigación, también la tuya.
 
-**Cómo leer este mapa.** Cada concepto lleva un código según su rama: F, fundamentos; TM, modelos de amenaza; AL, enfoques de alineación; EV, evaluación y garantías; GV, gobernanza. Los códigos con decimales (TM3.1) son subconceptos del anterior. Al final de cada entrada, «Relacionado» enlaza ideas vecinas: el campo es una red, no un árbol, y la investigación más interesante suele estar en las fronteras entre ramas. Para el marco de los tres tipos de riesgo, consulta [Por qué importa la seguridad de la IA](/que-es-la-seguridad-de-la-ia).
+**Cómo leer este mapa.** Cada concepto lleva un código según su rama: F, fundamentos; TM, modelos de amenaza; AL, enfoques de alineación; EV, evaluación y garantías; GV, gobernanza. Los códigos con decimales (TM3.1) son subconceptos del anterior. Al final de cada entrada, «Relacionado» enlaza ideas vecinas: el campo es una red, no un árbol, y la investigación más interesante suele estar en las fronteras entre ramas. Para el marco de los tres tipos de riesgo, consulta [Qué es la seguridad de la IA](/que-es-la-seguridad-de-la-ia).
 
 ## Fundamentos
 

@@ -1,7 +1,7 @@
 ---
 title: "IA de riesgo mínimo, limitado y alto"
 description: "Qué es una IA de riesgo mínimo, de riesgo limitado y de alto riesgo según la ley europea, con ejemplos, obligaciones, fechas y multas."
-canonical: https://aisafety.es/niveles-de-riesgo-ia/
+canonical: https://aisafety.es/niveles-de-riesgo-ia
 ---
 
 # IA de riesgo mínimo, limitado y alto

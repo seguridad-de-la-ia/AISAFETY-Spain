@@ -1,7 +1,7 @@
 ---
 title: "Riesgos de la IA"
 description: "Cuáles son los principales riesgos de la inteligencia artificial, qué pruebas hay de cada uno y qué se puede hacer para reducirlos."
-canonical: https://aisafety.es/riesgos-de-la-ia/
+canonical: https://aisafety.es/riesgos-de-la-ia
 ---
 
 # Riesgos de la IA
