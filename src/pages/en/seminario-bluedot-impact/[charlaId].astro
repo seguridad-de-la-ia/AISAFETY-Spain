@@ -12,8 +12,8 @@ export async function getStaticPaths() {
 
 const { charlaId } = Astro.params;
 const charla = listaDeCharlas.find((c) => c.id === charlaId);
-const title = charla ? `${charla.tituloEn} | AI safety Seminar` : "Talk Details | AI safety Seminar";
-const description = charla ? charla.descripcionCortaEn : "Details of the talk organized by AI Safety Spain.";
+const title = charla ? `${charla.tituloEn} | AI safety seminar` : "Talk Details | AI safety seminar";
+const description = charla ? charla.descripcionCortaEn : "Details of the talk organized by iaS.";
 ---
 
 <Layout lang="en" title={title} description={description} {...(charla?.ogImage ? { ogImage: charla.ogImage, ogImageAlt: `${charla.tituloEn}, with ${charla.expositor.nombre} ${charla.expositor.apellido}` } : {})}>

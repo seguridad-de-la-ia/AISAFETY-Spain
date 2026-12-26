@@ -208,12 +208,12 @@ const CharlasSection: React.FC<CharlasSectionProps> = ({ charlaActivaProp, lang 
             <div key={charla.id}>
               <a
                 href={`${langPrefix}/seminario-bluedot-impact/${charla.id}`}
-                className="group text-left flex flex-col justify-between h-full p-6 rounded-md border border-secundarios-gray dark:border-zinc-800 bg-transparent hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-300 w-full block"
+                className="group text-left flex flex-col justify-between h-full p-6 rounded-md border border-secundarios-gray dark:border-zinc-800 bg-white dark:bg-transparent hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-300 w-full block"
               >
                 <div>
                   <div className="flex justify-between items-center mb-3">
                     <span className="texto-small !opacity-100 font-bold text-principal-texto">
-                      {new Date(charla.fecha).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { year: 'numeric', month: 'short' })}
+                      {new Date(charla.fecha).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { year: 'numeric', month: 'short', timeZone: 'UTC' })}
                     </span>
                     <span className="text-[10px] uppercase font-bold  px-2 py-0.5 rounded bg-secundarios-gray dark:bg-zinc-800 text-label-gray">
                       {lang === 'es' ? charla.tagEs : charla.tagEn}

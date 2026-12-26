@@ -417,14 +417,14 @@ export const delegacionMadridContent = {
     galleryHighlights: [
       { label: 'Madrid + Barcelona', text: 'David Bravo Comas, from AI Safety Barcelona, spoke about the risks of creating something smarter than us.' },
       { label: 'Speaker', text: 'Guillem Bas, from the Observatorio de Riesgos Catastróficos Globales, reviewed the early warning signs of risk.' },
-      { label: 'Raffle', text: '«Si alguien la crea, todos moriremos» (If Anyone Builds It, Everyone Dies), by Yudkowsky and Soares, courtesy of Editorial Destino (Grupo Planeta).' },
+      { label: 'Raffle', text: '“Si alguien la crea, todos moriremos” (If Anyone Builds It, Everyone Dies), by Yudkowsky and Soares, courtesy of Editorial Destino (Grupo Planeta).' },
     ],
     galleryPhotos: {
       publico: 'The audience at Celonis during the opening of the event.',
       bluedot: '**Osmani Redondo**, director of iaS, opens the event, co-hosted with BlueDot Impact.',
       david: 'David Bravo Comas, from AI Safety Barcelona: “Cuidado con lo que deseas” (Be careful what you wish for: the risks of creating something smarter than us).',
       guillem: 'Guillem Bas, from the Observatorio de Riesgos Catastróficos Globales: “Riesgos en el radar” (Risks on the radar: early signals from the evidence).',
-      sorteo: 'Raffle of «Si alguien la crea, todos moriremos» (If Anyone Builds It, Everyone Dies), by Eliezer Yudkowsky and Nate Soares, courtesy of Editorial Destino (Grupo Planeta).',
+      sorteo: 'Raffle of “Si alguien la crea, todos moriremos” (If Anyone Builds It, Everyone Dies), by Eliezer Yudkowsky and Nate Soares, courtesy of Editorial Destino (Grupo Planeta).',
       grupo: 'Group photo outside Celonis after the event.',
     },
     elsewhereTitle: 'Where you have seen us',

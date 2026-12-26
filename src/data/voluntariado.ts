@@ -208,7 +208,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     ],
   },
   en: {
-    metaTitle: 'Open positions | AI safety Spain',
+    metaTitle: 'Open positions | iaS',
     metaDescription:
       'Open volunteer roles at iaS: graphic design and REDiaS. One form for every role and a reply within 7 working days.',
     imageAlt: 'iaS members at a gathering in Madrid',
@@ -219,10 +219,10 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     funcionaTitulo: 'We run on volunteers',
     funcionaTexto: [
       'Every role on this page is a volunteer role, for now. They are held by people who care about advanced AI being safe and who can give it 2 to 4 hours a week alongside their studies or work.',
-      `iaS is the first AI safety space in Spanish: we run [online seminars](${L.seminarios}) on the first and third Wednesday of every month, we teach [BlueDot Impact](${L.bluedot})'s [AGI Strategy course](${L.curso}) in Spanish, with the next cohort starting after March 1, 2027, and we coordinate [REDiaS](${L.red}), the network of AI safety groups across the Spanish-speaking world.`,
+      `iaS is the first AI safety space in Spanish: we run [online seminars](${L.seminarios}) on the first and third Wednesday of every month, we teach [BlueDot Impact](${L.bluedot})'s [AGI Strategy course](${L.curso}) in Spanish, with the next cohort starting after 1 March 2027, and we coordinate [REDiaS](${L.red}), the network of AI safety groups across the Spanish-speaking world.`,
     ],
     formularioTitulo: 'One form for every role',
-    formularioTexto: `The [form](${L.formulario}) takes 10 to 15 minutes. Under «¿A qué puesto te apuntas?» (which role are you applying for?) pick yours; if none fits you, choose «Ninguno en concreto» (none in particular) and tell us what you would like to contribute. The form is in Spanish.`,
+    formularioTexto: `The [form](${L.formulario}) takes 10 to 15 minutes. Under “¿A qué puesto te apuntas?” (which role are you applying for?) pick yours; if none fits you, choose “Ninguno en concreto” (none in particular) and tell us what you would like to contribute. The form is in Spanish.`,
     preguntamosTitulo: 'What we ask',
     preguntamos: [
       'Name, email, country and city',
@@ -252,7 +252,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     todasLasVacantes: 'All open positions',
     otrasVacantes: 'Other open positions',
     bandaTitulo: 'No role that fits you?',
-    bandaTexto: 'Apply anyway: on the form, choose «Ninguno en concreto» (none in particular) and tell us what you would like to contribute.',
+    bandaTexto: 'Apply anyway: on the form, choose “Ninguno en concreto” (none in particular) and tell us what you would like to contribute.',
     puestos: [
       {
         id: 'diseno-grafico',
@@ -285,7 +285,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
           },
         ],
         conQuien: `[Eduardo (Communications)](${L.eduardo}), Mauricio (long-form video) and the web team.`,
-        comoApuntarte: `on the [form](${L.formulario}), under «¿A qué puesto te apuntas?», choose the graphic design option. Put the link to your portfolio under «LinkedIn o CV».`,
+        comoApuntarte: `on the [form](${L.formulario}), under “¿A qué puesto te apuntas?”, choose the graphic design option. Put the link to your portfolio under “LinkedIn o CV”.`,
       },
       {
         id: 'comunidades',
@@ -317,7 +317,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
           },
         ],
         conQuien: `[Arantxa (Operations)](${L.arantxa}), [Eduardo (Communications)](${L.eduardo}) and the organisers of the international [REDiaS](${L.red}) groups.`,
-        comoApuntarte: `on the [form](${L.formulario}), under «¿A qué puesto te apuntas?», choose «Responsable de comunidades (REDiaS)».`,
+        comoApuntarte: `on the [form](${L.formulario}), under “¿A qué puesto te apuntas?”, choose “Responsable de comunidades (REDiaS)”.`,
       },
     ],
   },
@@ -392,7 +392,7 @@ export const puestosEnPausa: Record<'es' | 'en', Puesto[]> = {
           },
         ],
         conQuien: `[Communications (Eduardo)](${L.eduardo}), long-form [YouTube](${L.youtube}) video editing (Mauricio), [graphic design](${L.diseno}) and the [seminars](${L.seminarios}) team.`,
-        comoApuntarte: `on the [form](${L.formulario}), under «¿A qué puesto te apuntas?», choose «Editor/a de vídeo corto».`,
+        comoApuntarte: `on the [form](${L.formulario}), under “¿A qué puesto te apuntas?”, choose “Editor/a de vídeo corto”.`,
       },
   ],
 };

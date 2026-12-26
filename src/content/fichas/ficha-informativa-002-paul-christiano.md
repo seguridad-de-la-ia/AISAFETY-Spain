@@ -4,6 +4,7 @@ etiqueta: "iaS | Ficha informativa 002 — Paul Christiano"
 numero: "002"
 fuente: "Paul Christiano"
 fecha: "16 de noviembre de 2026"
+fechaEn: "16 November 2026"
 publishDate: 2026-11-16
 originalUrl: "https://www.dwarkesh.com/p/paul-christiano-2"
 writtenBy: "Lucía Kubusch Ramírez"

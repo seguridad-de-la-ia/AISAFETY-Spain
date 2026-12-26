@@ -189,13 +189,13 @@ const Voluntariado: React.FC<VoluntariadoProps> = ({ lang }) => {
                 <li key={p.id}>
                   <a
                     href={rutaPuesto(p.id, lang)}
-                    className="group block no-underline rounded-anthro border border-secundarios-dark/10 dark:border-white/10 bg-secundarios-light dark:bg-secundarios-dark p-6 md:p-8 shadow-anthro-subtle transition hover:-translate-y-0.5 hover:shadow-anthro-elevated"
+                    className="group block no-underline rounded-anthro border border-secundarios-dark/10 dark:border-white/10 bg-white dark:bg-secundarios-dark p-6 md:p-8 shadow-anthro-subtle transition hover:-translate-y-0.5 hover:shadow-anthro-elevated"
                   >
                     <span className="block font-sans font-bold text-2xl md:text-3xl leading-tight text-secundarios-dark dark:text-secundarios-light group-hover:text-principal-texto">
                       {p.titulo}
                     </span>
                     <span className="mt-2 block font-sans font-semibold text-secundarios-dark/80 dark:text-secundarios-light/80">
-                      {`${p.dedicacion}\u00a0·\u00a0${sinEnlaces(p.responde)}`}
+                      {`${p.dedicacion}\u00a0•\u00a0${sinEnlaces(p.responde)}`}
                     </span>
                     <span className="mt-4 block font-serif text-lg leading-relaxed text-secundarios-dark dark:text-secundarios-light">
                       {sinEnlaces(p.descripcion)}

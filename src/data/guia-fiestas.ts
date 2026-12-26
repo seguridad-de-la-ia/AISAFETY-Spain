@@ -63,7 +63,7 @@ const fuentesComunes = {
   mexico: 'https://seguridaddelaia.substack.com/p/semana-ias-quien-o-que-evalua-la?utm_source=guia-fiestas',
   meta: 'https://oecd.ai/en/incidents/2025-08-14-32e8',
   encuesta: 'https://doi.org/10.64898/2026.01.01.25342468',
-  teoria: { es: 'https://www.aisafety.es/teoria-del-cambio', en: 'https://www.aisafety.es/en/theory-of-change' },
+  teoria: { es: 'https://aisafety.es/teoria-del-cambio', en: 'https://aisafety.es/en/theory-of-change' },
 };
 
 export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
@@ -218,7 +218,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       boton: 'Únete al Discord de iaS',
       alt: 'Público en el primer encuentro de iaS en Madrid',
       compartir: 'Comparte la guía por WhatsApp',
-      mensaje: 'Una guía de iaS para hablar de seguridad de la IA con la familia estas fiestas: https://www.aisafety.es/guia-fiestas',
+      mensaje: 'Una guía de iaS para hablar de seguridad de la IA con la familia estas fiestas: https://aisafety.es/guia-fiestas',
     },
     fuentesTitulo: 'Fuentes, casi todas explicadas en Semana iaS',
     charla: {
@@ -411,7 +411,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       boton: 'Join the iaS Discord',
       alt: 'The audience at the first iaS event in Madrid',
       compartir: 'Share the guide on WhatsApp',
-      mensaje: 'An iaS guide to talking about AI safety with your family this holiday season: https://www.aisafety.es/en/guia-fiestas',
+      mensaje: 'An iaS guide to talking about AI safety with your family this holiday season: https://aisafety.es/en/guia-fiestas',
     },
     fuentesTitulo: 'Sources, most of them explained in Semana iaS (in Spanish)',
     charla: {

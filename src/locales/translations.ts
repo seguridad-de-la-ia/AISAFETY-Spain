@@ -226,7 +226,7 @@ export const translations = {
     },
     why: {
         title: "Why now, and why in Spanish?",
-        text1: "The laboratories developing the world's most advanced AI are primarily located in the US, the UK, and China. Decisions about how it is deployed, who controls it, and what values it incorporates are, for the most part, made in english.",
+        text1: "The laboratories developing the world's most advanced AI are primarily located in the US, the UK, and China. Decisions about how it is deployed, who controls it, and what values it incorporates are, for the most part, made in English.",
         text2: "And there may not be much time.",
         text3: "Paul Christiano, who led AI safety at the US government's AI Safety Institute, thinks there is a real chance that within a year there will be AI systems much better than humans at almost everything. 650 million people speak Spanish, 44.9 million of them in the United States, where much of the future of AI is being decided, and almost everything known about these risks is in English. There, 61% of Latino voters already support pausing the most advanced AI until safety standards are in place, according to a YouGov poll for DDIA.",
         text4: "iaS was born so that they know in time, and to call for a halt until it is safe.",
@@ -239,9 +239,9 @@ export const translations = {
         item1_1: "AI safety events in Spanish since February 2026",
         item2: { target: 1092, prefix: '', suffix: '', animate: true as const, locale: 'en-GB' },
         item2_1: "people from 22 countries have registered",
-        item3: { display: "1 in 3", animate: false as const },
+        item3: { display: "1 in 3", animate: false as const },
         item3_1: "attendees come back",
-        item4: { display: "More than 1 in 4", animate: false as const },
+        item4: { display: "More than 1 in 4", animate: false as const },
         item4_1: "registrants who answer already work or do research in AI safety or governance",
         item5: { display: "4.6/5", animate: false as const },
         item5_1: "average rating (94 ratings)"
@@ -292,12 +292,12 @@ export const translations = {
       },
       innovation: {
         tag: "COURSE",
-        title: "Course on strategy for Artificial General Intelligence",
+        title: "AGI Strategy Course",
         description: "Specialized program on Artificial General Intelligence (AGI) strategy, based on the BlueDot Impact curriculum.",
         dateShort: "Cohort-based. No technical requirements | **Online** | **From March 2027**.",
         meta: "Online · from March 2027 · no technical requirements",
         verbo: "Train",
-        nombre: "Course on strategy for AGI",
+        nombre: "AGI Strategy Course",
         paraQuien: "For people from policy, security, operations or engineering who want to change direction, and for newcomers to the field.",
         details: [
           { label: "Dates", value: "From March 2027" },
@@ -348,8 +348,8 @@ export const translations = {
       text: "The AI safety field has a representation deficit. Women are underrepresented in research, in governance, and in the teams making the most important decisions of our era.\nW4AIS exists to change that in the Spanish-speaking world.\nWe organize events, create professional support networks, and connect Spanish-speaking women with opportunities in AI safety globally.",
     },
     seminario: {
-      title: "AI safety Seminar",
-      submenu: "AI safety Seminar",
+      title: "AI safety seminar",
+      submenu: "AI safety seminar",
       subtitle: "Explore our seminars, learn directly from AI safety researchers, and find the guidance and support your career or project needs to make a real impact.",
     },
     biblioteca: {
@@ -384,7 +384,7 @@ export const translations = {
     },
     footer: {
       tagline: "Part of the global AI safety ecosystem. Curriculum by BlueDot Impact.",
-      copyright: "© 2026 AI safety · Built for a human‑aligned future.",
+      copyright: "2026 AI safety • Built for a human‑aligned future",
       text1:"Questions, feedback,\nor interested in collaborating:",
       text2: "**AI safety**\nThe reference hub for 650M people.",
       email: "hola@aisafety.es",

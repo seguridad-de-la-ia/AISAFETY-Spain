@@ -4,6 +4,7 @@ etiqueta: "iaS | Ficha informativa 005 — Plan IA360"
 numero: "005"
 fuente: "Plan IA360"
 fecha: "septiembre de 2026. Presentado el 21 de septiembre"
+fechaEn: "September 2026. Presented on 21 September"
 publishDate: 2026-09-21
 originalUrl: "https://www.lamoncloa.gob.es/presidente/actividades/Documents/2026/20260920%20Plan%20IA360.pdf"
 writtenBy: "Lucía Kubusch Ramírez"

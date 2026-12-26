@@ -207,7 +207,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
                         {content.unidades.map((u, i) => (
                           <li key={u.titulo} className="font-serif text-lg text-secundarios-dark/80 dark:text-secundarios-light/80 leading-relaxed">
                             <span className="font-sans font-bold text-secundarios-dark dark:text-secundarios-light">
-                              {content.semanaLabel} {i + 1}<span aria-hidden="true" className="mx-2">·</span>{u.titulo}.
+                              {content.semanaLabel} {i + 1}<span aria-hidden="true" className="mx-2">•</span>{u.titulo}.
                             </span>{' '}
                             {u.texto}
                           </li>
@@ -243,7 +243,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
                     </span>
                   )}
                   <figure className="min-w-0 flex-1">
-                    <blockquote className="font-serif text-lg text-secundarios-dark dark:text-secundarios-light leading-relaxed mb-4">«{c.cita[lang]}»</blockquote>
+                    <blockquote className="font-serif text-lg text-secundarios-dark dark:text-secundarios-light leading-relaxed mb-4">{lang === 'es' ? `«${c.cita.es}»` : `“${c.cita.en}”`}</blockquote>
                     <figcaption className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 font-sans text-sm">
                       <span>
                         <span className="block font-bold text-secundarios-dark dark:text-secundarios-light">{c.nombre}</span>
@@ -288,7 +288,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
               {testimonios.map((t) => (
                 <figure key={t.nombre} className="flex flex-col items-center text-center">
                   <img src={t.foto} alt={t.nombre} loading="lazy" className="h-28 w-28 rounded-full object-cover mb-6" />
-                  <blockquote className="font-serif text-xl text-secundarios-dark dark:text-secundarios-light leading-relaxed mb-4">«{t.cita[lang]}»</blockquote>
+                  <blockquote className="font-serif text-xl text-secundarios-dark dark:text-secundarios-light leading-relaxed mb-4">{lang === 'es' ? `«${t.cita.es}»` : `“${t.cita.en}”`}</blockquote>
                   <figcaption className="font-sans text-sm">
                     <a href={t.linkedin} target="_blank" rel="noopener noreferrer" className="font-bold text-principal-texto hover:underline">{t.nombre}</a>
                     <span className="block text-secundarios-dark/80 dark:text-secundarios-light/80">{t.cargo}</span>
@@ -314,7 +314,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
                 </a>
                 <span className="block font-sans text-secundarios-dark/80 dark:text-secundarios-light/80 mb-3">{p.cargo}</span>
                 {p.cita && (
-                  <blockquote className="font-serif text-secundarios-dark/90 dark:text-secundarios-light/90 leading-relaxed">«{p.cita[lang]}»</blockquote>
+                  <blockquote className="font-serif text-secundarios-dark/90 dark:text-secundarios-light/90 leading-relaxed">{lang === 'es' ? `«${p.cita.es}»` : `“${p.cita.en}”`}</blockquote>
                 )}
               </figure>
             ))}

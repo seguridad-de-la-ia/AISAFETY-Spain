@@ -4,6 +4,7 @@ etiqueta: "iaS | Ficha informativa 004 — AISI"
 numero: "004"
 fuente: "AISI"
 fecha: "2 de diciembre de 2026"
+fechaEn: "2 December 2026"
 publishDate: 2026-12-02
 originalUrl: "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor"
 writtenBy: "Lucía Kubusch Ramírez"

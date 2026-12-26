@@ -4,6 +4,7 @@ etiqueta: "iaS | Ficha informativa 003 — Amadori y otros"
 numero: "003"
 fuente: "Amadori y otros"
 fecha: "3 de diciembre de 2025, publicación en SSRN"
+fechaEn: "3 December 2025, published on SSRN"
 publishDate: 2025-12-03
 originalUrl: "https://asi-prevention.com/"
 writtenBy: "Lucía Kubusch Ramírez"
