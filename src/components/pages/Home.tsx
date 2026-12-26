@@ -18,6 +18,7 @@ import Footer from '@components/Footer';
 import ImpactFigures from '@components/ImpactFigures';
 import JoinModal from '@components/JoinModal';
 import FranjaPonentes from '@components/FranjaPonentes';
+import PreguntasPortada, { preguntasPortada } from '@components/PreguntasPortada';
 import MapaHispanohablante from '@components/MapaHispanohablante';
 import { voluntariadoContent, rutaPuesto } from '@data/voluntariado';
 import ProximosEventos, { eventos, vigentes, inscripcionAbierta, nombreDe, conUtm, claseDistintivo } from '@components/ProximosEventos';
@@ -335,6 +336,12 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                 {/* Resumen de la red: logos en franja compacta y enlace a la página «Red» (mapa, países y grupos).
                     BlueDot no se repite aquí: ya aparece en la franja de patrocinio */}
                 <FranjaHubs />
+            </Section>
+
+            {/* PREGUNTAS: las que trae la gente desde el buscador */}
+            <Section id="preguntas" className="!pb-0">
+                <EncabezadoSeccion titulo={preguntasPortada[lang].titulo} />
+                <PreguntasPortada lang={lang} />
             </Section>
 
             {/* CIERRE: una frase y una acción. Las redes ya están en el pie */}
