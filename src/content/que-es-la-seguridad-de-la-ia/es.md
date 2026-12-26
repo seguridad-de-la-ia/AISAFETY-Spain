@@ -1,10 +1,18 @@
 ---
-title: "Por qué importa la seguridad de la IA"
+title: "Qué es la seguridad de la IA"
 description: "Estamos construyendo máquinas que podrían superar a los humanos en casi todo. Hacerlo bien puede ser el reto más importante de nuestro siglo."
 canonical: https://aisafety.es/que-es-la-seguridad-de-la-ia
 ---
 
-# Por qué importa la seguridad de la IA
+# Qué es la seguridad de la IA
+
+## Qué significa «seguridad de la IA»
+
+La **seguridad de la IA** (en inglés, *AI safety*) se ocupa de que la inteligencia artificial no cause daños graves, tanto si falla como si alguien la utiliza mal. Su meta es una **inteligencia artificial segura**, que se pueda supervisar y corregir.
+
+## En qué se diferencia de la ciberseguridad
+
+La ciberseguridad de la IA (*AI security*) protege los sistemas frente a ataques y robos de datos. La seguridad de la IA (*AI safety*) protege a las personas de los daños que la IA puede causar, aunque nadie la ataque.
 
 ## Por qué hay que tomárselo en serio
 
@@ -92,4 +100,4 @@ Para que esas decisiones tengan en cuenta los riesgos de esta página, el públi
 
 ---
 
-Todas las secciones salvo «En España y en el mundo hispanohablante», que es de iaS, son una adaptación al español del texto de David Williams-King en [The Safety Apprentice](https://safetyapprentice.com/why-ai-safety.html "The Safety Apprentice (en inglés)"), un recurso abierto que él creó, a partir de la versión de [Safe AI Germany](https://safeaigermany.org/why-ai-safety/ "Safe AI Germany (en inglés)"), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es "Creative Commons Atribución 4.0").
+Todas las secciones salvo las dos primeras y «En España y en el mundo hispanohablante», que son de iaS, son una adaptación al español del texto de David Williams-King en [The Safety Apprentice](https://safetyapprentice.com/why-ai-safety.html "The Safety Apprentice (en inglés)"), un recurso abierto que él creó, a partir de la versión de [Safe AI Germany](https://safeaigermany.org/why-ai-safety/ "Safe AI Germany (en inglés)"), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es "Creative Commons Atribución 4.0").
