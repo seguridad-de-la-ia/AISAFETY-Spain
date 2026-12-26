@@ -49,7 +49,7 @@ Estas obligaciones se han aplazado: se aplicarán desde el 2 de diciembre de 202
 
 El nivel más alto es el riesgo inaceptable. Están prohibidos, por ejemplo, la puntuación social, la manipulación que causa daño, el reconocimiento de emociones en el trabajo y en los centros educativos y, desde diciembre de 2026, los sistemas que crean imágenes íntimas de una persona sin su consentimiento.
 
-## Multas por incumplir la ley de IA
+## Multas por IA de alto riesgo y otras infracciones
 
 El [artículo 99 del reglamento](https://artificialintelligenceact.eu/es/article/99/) fija las cantidades máximas:
 
@@ -67,9 +67,13 @@ A las grandes empresas se les aplica la cifra más alta de las dos, y a las pyme
 
 Depende de para qué la utilizas, no de qué programa sea. El mismo asistente es de riesgo mínimo si te ayuda a ordenar notas, exige avisar si atiende a tus clientes y puede ser de alto riesgo si lo utilizas para descartar candidatos a un puesto.
 
-### ¿Afecta a las pymes?
+### ¿Afecta la IA de alto riesgo a las pymes?
 
-Sí. Las obligaciones dependen del uso, no del tamaño de la empresa, aunque las pymes tienen una documentación más sencilla y multas más bajas.
+Sí. Las obligaciones dependen del uso, no del tamaño de la empresa. Una pyme que utiliza IA para descartar currículos o decidir un crédito está en alto riesgo, igual que una multinacional. La diferencia es que las pymes tienen una documentación más sencilla y multas más bajas.
+
+### ¿Cuál es la multa por incumplir las normas de la IA de alto riesgo?
+
+Hasta 15 millones de euros o el 3 % de la facturación mundial. A una gran empresa se le aplica la cifra más alta de las dos, y a una pyme, la más baja.
 
 ### ¿Riesgo mínimo significa IA segura?
 
