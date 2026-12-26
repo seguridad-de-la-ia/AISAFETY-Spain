@@ -97,6 +97,15 @@ const SeminarioHub: React.FC<SeminarioHubProps> = ({ lang }) => {
           />
         </section>
 
+        {/* Del seminario al curso */}
+        <section className="max-w-6xl mx-auto mb-16 md:mb-24 rounded-[28px] p-8 md:p-12 suave-naranja dark:border dark:border-white/15 dark:bg-white/5 md:flex md:items-center md:justify-between md:gap-12">
+          <div>
+            <h2 className="!text-2xl md:!text-4xl !leading-tight !mt-0 !mb-3 text-balance">{lang === 'es' ? '¿Quieres ir más allá? Haz el curso, en español de principio a fin' : 'Want to go further? Take the course, in Spanish from start to finish'}</h2>
+            <p className="!mb-0">{lang === 'es' ? 'AGI Strategy, de BlueDot Impact: lo lees, lo trabajas y lo debates en tu idioma. Cinco semanas, en línea y gratis.' : 'AGI Strategy, by BlueDot Impact: you read, work and discuss in Spanish. Five weeks, online and free.'}</p>
+          </div>
+          <a href={lang === 'es' ? '/curso-estrategia-agi' : '/en/curso-estrategia-agi'} className="mt-6 md:mt-0 inline-flex shrink-0 items-center rounded-2xl bg-principal px-6 py-3 font-sans text-[1.1875rem] font-bold text-white no-underline hover:opacity-90">{lang === 'es' ? 'Ver el curso' : 'See the course'}</a>
+        </section>
+
         {/* Cierre: suscribirse al calendario de Luma o a la newsletter */}
         <section className="max-w-2xl mx-auto mb-16 md:mb-24 text-center">
           <h2 className="font-sans font-bold text-2xl md:text-3xl text-secundarios-dark dark:text-secundarios-light mb-3">
