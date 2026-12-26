@@ -8,7 +8,7 @@ canonical: https://aisafety.es/que-es-la-seguridad-de-la-ia
 
 ## Qué significa «seguridad de la IA»
 
-La **seguridad de la IA** (en inglés, *AI safety*) se ocupa de que la inteligencia artificial no cause daños graves, tanto si falla como si alguien la utiliza mal. Su meta es una **inteligencia artificial segura**, que se pueda supervisar y corregir.
+La **seguridad de la inteligencia artificial**, o seguridad de la IA (en inglés, *AI safety*), se ocupa de que la inteligencia artificial no cause daños graves, tanto si falla como si alguien la utiliza mal. Su meta es una **inteligencia artificial segura**, que se pueda supervisar y corregir.
 
 ## En qué se diferencia de la ciberseguridad
 
