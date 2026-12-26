@@ -33,7 +33,9 @@ const {
   soloEspanol = false
 } = Astro.props;
 
-const canonicalURL = canonicalUrl ? new URL(canonicalUrl) : new URL(Astro.url.pathname, "https://aisafety.es");
+// Una sola dirección por página, sin barra final: la misma que usan los enlaces, el sitemap y Vercel (`trailingSlash` en vercel.json)
+const sinBarra = (url: URL) => { if (url.pathname !== '/') url.pathname = url.pathname.replace(/\/+$/, ''); return url; };
+const canonicalURL = sinBarra(canonicalUrl ? new URL(canonicalUrl) : new URL(Astro.url.pathname, "https://aisafety.es"));
 const esPath = (Astro.url.pathname === '/en' || Astro.url.pathname === '/en/')
   ? '/'
   : Astro.url.pathname.replace(/^\/en(?=\/|$)/, '');
@@ -42,8 +44,8 @@ const enPath = (Astro.url.pathname === '/' || Astro.url.pathname === '')
   : (Astro.url.pathname.startsWith('/en/') || Astro.url.pathname === '/en')
     ? Astro.url.pathname
     : `/en${Astro.url.pathname}`;
-const hreflangES = alternates ? new URL(alternates.es) : soloEspanol ? canonicalURL : new URL(esPath, 'https://aisafety.es');
-const hreflangEN = alternates ? new URL(alternates.en) : new URL(enPath, 'https://aisafety.es');
+const hreflangES = sinBarra(alternates ? new URL(alternates.es) : soloEspanol ? canonicalURL : new URL(esPath, 'https://aisafety.es'));
+const hreflangEN = sinBarra(alternates ? new URL(alternates.en) : new URL(enPath, 'https://aisafety.es'));
 ---
 
 <!DOCTYPE html>
