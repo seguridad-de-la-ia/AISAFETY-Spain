@@ -2,6 +2,8 @@
 // src/pages/en/seminario-bluedot-impact/[charlaId].astro
 import Layout from '../../../layouts/Layout.astro';
 import DetalleCharla from '../../../components/pages/DetalleCharla.tsx';
+import { tituloSeoEn, descripcionSeo } from '../../../utils/seo';
+import { migasJsonLd, videoJsonLd } from '../../../utils/datosEstructurados';
 import { listaDeCharlas } from '../../../data/charlas';
 
 export async function getStaticPaths() {
@@ -12,10 +14,15 @@ export async function getStaticPaths() {
 
 const { charlaId } = Astro.params;
 const charla = listaDeCharlas.find((c) => c.id === charlaId);
-const title = charla ? `${charla.tituloEn} | iaS` : "Talk Details | iaS";
-const description = charla ? charla.descripcionCortaEn : "Details of the talk organized by iaS.";
+const title = charla ? tituloSeoEn(charla.id, charla.tituloEn) : "Talk Details | iaS";
+const description = charla ? descripcionSeo(charla.descripcionCortaEn) : "Details of the talk organized by iaS.";
+const video = charla ? videoJsonLd(charla, 'en') : null;
 ---
 
 <Layout lang="en" title={title} description={description} {...(charla?.ogImage ? { ogImage: charla.ogImage, ogImageAlt: `${charla.tituloEn}, with ${charla.expositor.nombre} ${charla.expositor.apellido}` } : {})}>
+  <Fragment slot="head">
+    {charla && <script type="application/ld+json" set:html={JSON.stringify(migasJsonLd('en', [['Seminar', '/en/seminario-bluedot-impact'], [charla.tituloEn, `/en/seminario-bluedot-impact/${charla.id}`]]))} />}
+    {video && <script type="application/ld+json" set:html={JSON.stringify(video)} />}
+  </Fragment>
   {charlaId && <DetalleCharla lang="en" charlaId={charlaId} client:load />}
 </Layout>

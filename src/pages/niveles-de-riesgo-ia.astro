@@ -4,6 +4,7 @@
 // /riesgos-de-la-ia). Solo existe en español.
 import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { migasJsonLd } from '../utils/datosEstructurados';
 import DocumentPage from '../components/pages/DocumentPage.tsx';
 import DocumentoPlegado from '../components/DocumentoPlegado.astro';
 import foto from '../assets/madrid/codemeet-sonrisa.webp';
@@ -45,6 +46,7 @@ const articuloJsonLd = {
 <Layout lang="es" title={seoTitle} description={description} ogTitle={seoTitle} ogDescription={description} canonicalUrl={canonical} soloEspanol>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articuloJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(migasJsonLd('es', [['Riesgos de la IA', '/riesgos-de-la-ia'], ['Niveles de riesgo', '/niveles-de-riesgo-ia']]))} />
   </Fragment>
   <DocumentPage
     lang="es" foto={{ ...foto, alt: 'Charla de iaS en Madrid' }}

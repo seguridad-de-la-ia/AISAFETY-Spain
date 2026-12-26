@@ -4,6 +4,7 @@
 // src/content/que-es-la-seguridad-de-la-ia/riesgos.md (un apartado ### por riesgo o pregunta). Solo existe en español.
 import { getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { migasJsonLd } from '../utils/datosEstructurados';
 import Riesgos, { type Ponente } from '../components/pages/Riesgos.tsx';
 import { listaDeCharlas } from '../data/charlas';
 
@@ -45,6 +46,7 @@ const articuloJsonLd = {
 <Layout lang="es" title={seoTitle} description={description} ogTitle={seoTitle} ogDescription={description} canonicalUrl={canonical} soloEspanol>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articuloJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(migasJsonLd('es', [['Riesgos de la IA', '/riesgos-de-la-ia']]))} />
   </Fragment>
   <Riesgos textos={textos} ponentes={ponentes} client:load />
 </Layout>

@@ -16,7 +16,7 @@ export interface CharlaVista { id: string; titulo: string; nombre: string; image
 
 export const eventosContent = {
   es: {
-    seoTitle: 'Eventos | iaS',
+    seoTitle: 'Eventos de seguridad de la IA en español | iaS',
     description: 'Próximos eventos de iaS: seminario en línea, encuentros presenciales en Madrid, Valencia y Barcelona, y sprints de investigación.',
     titulo: 'Próximos eventos',
     entradilla: 'Seminario en línea, encuentros presenciales y sprints de investigación. Pulsa en un evento para apuntarte.',
@@ -28,7 +28,7 @@ export const eventosContent = {
     altSala: 'Charla de iaS ante una sala llena en Madrid',
   },
   en: {
-    seoTitle: 'Events | iaS',
+    seoTitle: 'AI safety events in Spain and online | iaS',
     description: 'Upcoming iaS events: online seminar, in-person meetups in Madrid, Valencia and Barcelona, and research sprints.',
     titulo: 'Upcoming events',
     entradilla: 'Online seminar, in-person meetups and research sprints. Click an event to register.',

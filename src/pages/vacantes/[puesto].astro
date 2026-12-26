@@ -1,6 +1,7 @@
 ---
 // src/pages/vacantes/[puesto].astro: una página por puesto (/vacantes/redes-sociales…)
 import Layout from '../../layouts/Layout.astro';
+import { descripcionSeo } from '../../utils/seo';
 import PuestoVacante from '../../components/pages/PuestoVacante.tsx';
 import { voluntariadoContent } from '../../data/voluntariado';
 
@@ -16,7 +17,7 @@ const descripcion = p.descripcion.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 <Layout
   lang="es"
   title={`${p.titulo} | Vacantes de iaS`}
-  description={`${p.dedicacion}, voluntario. ${descripcion}`}
+  description={descripcionSeo(`${p.dedicacion}, voluntario. ${descripcion}`)}
   alternates={{ es: `https://aisafety.es/vacantes/${p.id}`, en: `https://aisafety.es/en/open-positions/${p.id}` }}
 >
   <PuestoVacante lang="es" id={p.id} client:load />

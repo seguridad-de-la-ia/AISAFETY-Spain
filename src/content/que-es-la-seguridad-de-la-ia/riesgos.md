@@ -44,6 +44,8 @@ Los sistemas de IA se inventan datos, escriben código defectuoso y dan consejos
 
 Es el escenario en el que uno o varios sistemas de IA actúan fuera del control de cualquier persona, sin una forma clara de recuperarlo. Según el informe, publicado en febrero de 2026, los sistemas de entonces no tenían capacidad para provocarlo, pero mejoraban en aspectos relevantes, como el funcionamiento autónomo. Además, cada vez distinguen mejor cuándo los están evaluando, de modo que una capacidad peligrosa podría pasar inadvertida en las pruebas.
 
+Dos informes recientes van en la misma dirección: el instituto británico AISI advierte de que estos sistemas son [cada vez más difíciles de supervisar](/biblioteca/ficha-informativa-004-aisi), y METR estima que la IA ya [acelera el desarrollo de nuevas IA](/biblioteca/ficha-informativa-001-metr).
+
 Por qué un sistema puede acabar persiguiendo objetivos que nadie quería lo explicamos en [qué es la seguridad de la IA](/que-es-la-seguridad-de-la-ia).
 
 **En nuestro seminario:** Pablo Bernabeu contó que vigilar el razonamiento de un modelo mejora la detección de acciones dañinas hasta en 27 puntos cuando revisar solo la acción final falla, pero que ese razonamiento también puede engañar a quien lo vigila ([ver la charla](/seminario-bluedot-impact/cot-red-handed-monitorizar-pensamientos-ia)). Joaquín Machulsky investigó si una IA avanzada puede engañar a un juez menos capaz que ella y qué reglas lo evitan ([ver la charla](/seminario-bluedot-impact/ai-safety-via-debate-capacidades-asimetricas)).
@@ -65,6 +67,8 @@ Si la IA más avanzada se concentra en pocas manos, los demás países pierden c
 ### Una IA que entiende peor el español
 
 Los modelos de lenguaje se entrenan sobre todo con textos en inglés, y eso afecta a los más de 650 millones de personas que hablan español. Mariana Hungría explicó en nuestro seminario cómo ese sesgo borra variedades enteras de nuestra lengua y por qué es un problema de gobernanza, no solo técnico ([ver la charla](/seminario-bluedot-impact/sesgo-linguistico-digital-gobernanza-ia)). Melissa Robles presentó su investigación para detectar sesgos de los modelos en español ([ver la charla](/seminario-bluedot-impact/detectando-sesgos-contextuales-en-modelos-de-lenguaje)).
+
+En nuestra biblioteca lo desarrollamos en dos editoriales: [sesgo lingüístico de la IA en español](/biblioteca/sesgo-linguistico-y-diversidad-cultural) y [sesgos en español y catalán](/biblioteca/ia-que-habla-como-nosotros).
 
 ## Qué se puede hacer
 
