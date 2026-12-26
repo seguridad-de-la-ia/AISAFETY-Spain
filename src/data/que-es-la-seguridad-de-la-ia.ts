@@ -3,14 +3,14 @@
 // frontmatter de ese archivo (la página lo comprueba al compilar). Solo existe en español.
 export const queEsLaSeguridadDeLaIaContent = {
   es: {
-    seoTitle: 'Qué es la seguridad de la IA y qué riesgos aborda | iaS',
+    seoTitle: 'Seguridad de la IA (AI safety): qué es y qué riesgos aborda | iaS',
     // Descripción para buscadores (la entradilla visible es `subtitle`)
     seoDescription: 'La seguridad de la IA busca evitar que los sistemas avanzados causen daños graves. Te explicamos sus tres grandes riesgos, con ejemplos y en español.',
     breadcrumbParent: 'Aprender',
     breadcrumbParentHref: '/#eventos',
     breadcrumbCurrent: 'Qué es la seguridad de la IA',
-    eyebrow: 'Qué es la seguridad de la IA',
-    title: 'Por qué importa la seguridad de la IA',
+    eyebrow: 'AI safety, en español',
+    title: 'Qué es la seguridad de la IA',
     subtitle: 'Estamos construyendo máquinas que podrían superar a los humanos en casi todo. Hacerlo bien puede ser el reto más importante de nuestro siglo.',
     path: '/que-es-la-seguridad-de-la-ia',
     canonical: 'https://aisafety.es/que-es-la-seguridad-de-la-ia',
