@@ -36,6 +36,14 @@ interface BibliotecaHubProps {
   fichas: FichaEntry[];
 }
 
+// Lecturas traducidas en altruismoeficaz.net: se enlazan, no se copian
+const LECTURAS = [
+  { titulo: '¿Qué es la alineación de la inteligencia artificial?', autoria: 'Adam Jones', slug: 'que-es-la-alineacion-de-la-inteligencia-artificial' },
+  { titulo: 'Introducción al control de la IA', autoria: 'Sarah Hastings-Woodhouse', slug: 'introduccion-al-control-de-la-ia' },
+  { titulo: 'Pérdida gradual de poder: resumen', autoria: 'Aniket Chakravorty y Dewi Erwan', slug: 'perdida-gradual-de-poder-resumen' },
+  { titulo: 'La revolución de la IA: el camino hacia la superinteligencia', autoria: 'Tim Urban', slug: 'la-revolucion-de-la-ia-el-camino-hacia-la-superinteligencia' },
+];
+
 const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers, fichas }) => {
   const t = translations[lang];
   const [showModal, setShowModal] = useState(false);
@@ -120,6 +128,27 @@ const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers, fichas }) =
               Ver el glosario
               <ArrowRight size={18} aria-hidden="true" />
             </a>
+          </section>
+        )}
+
+        {lang === 'es' && (
+          <section aria-labelledby="t-lecturas" className="max-w-2xl mx-auto mb-8 p-6 md:p-8 suave-naranja dark:bg-white/5 dark:border dark:border-white/15 rounded-anthro">
+            <h2 id="t-lecturas" className="como-h4 !mb-4 !text-principal-texto text-center">Lecturas en español para empezar</h2>
+            <ul className="!m-0 !p-0 list-none flex flex-col gap-4">
+              {LECTURAS.map((l) => (
+                <li key={l.slug} className="!m-0">
+                  <a
+                    href={`https://altruismoeficaz.net/articulos/${l.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-sans font-bold text-principal-texto hover:underline"
+                  >
+                    {l.titulo}
+                  </a>
+                  <span className="block text-secundarios-dark dark:text-secundarios-light">{l.autoria}</span>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

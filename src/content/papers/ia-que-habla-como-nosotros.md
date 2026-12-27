@@ -9,7 +9,7 @@ translatedBy: "Osmani Redondo"
 translatedByUrl: "https://www.linkedin.com/in/osmani/"
 originalPaperUrl: "https://aisafety.es/EsBBQ-CaBBQ-Ruiz-Fernandez-et-al.pdf"
 traslationPaperUrl: "/EsBBQ-CaBBQ-traduccion-ES.pdf"
-keywords: ["Modelos de lenguaje masivos (MLM)", "Sesgo social", "Español", "Catalán", "Evaluación de IA"]
+keywords: ["Modelos de lenguaje a gran escala (LLM)", "Sesgo social", "Español", "Catalán", "Evaluación de IA"]
 image: "/biblioteca/ia-que-habla-como-nosotros.png"
 imageAlt: "Dos bocadillos de diálogo, en español y en catalán, con la misma pregunta: el modelo elige a una persona en lugar de responder que no se puede saber."
 publishDate: 2026-12-06
