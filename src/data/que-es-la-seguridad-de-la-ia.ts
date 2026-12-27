@@ -3,35 +3,31 @@
 // frontmatter de ese archivo (la página lo comprueba al compilar). Solo existe en español.
 export const queEsLaSeguridadDeLaIaContent = {
   es: {
-    seoTitle: 'Seguridad de la inteligencia artificial (IA): qué es | iaS',
+    seoTitle: 'Qué es la seguridad de la inteligencia artificial | iaS',
     // Descripción para buscadores (la entradilla visible es `subtitle`)
-    seoDescription: 'La seguridad de la inteligencia artificial, o AI safety, busca evitar que los sistemas avanzados causen daños graves. Estos son sus tres grandes riesgos.',
+    seoDescription: 'Qué es la seguridad de la inteligencia artificial, qué puede salir mal y qué puedes hacer tú, explicado sin tecnicismos.',
     breadcrumbParent: 'Aprender',
     breadcrumbParentHref: '/#eventos',
     breadcrumbCurrent: 'Qué es la seguridad de la IA',
     eyebrow: 'AI safety, en español',
-    title: 'Qué es la seguridad de la IA',
-    subtitle: 'Estamos construyendo máquinas que podrían superar a los humanos en casi todo. Hacerlo bien puede ser el reto más importante de nuestro siglo.',
+    title: 'Qué es la seguridad de la inteligencia artificial',
+    subtitle: 'La seguridad de la inteligencia artificial estudia cómo evitar que la IA cause daños graves, ya sea porque falla, porque alguien la usa mal o porque cambia la sociedad más rápido de lo que podemos controlar. En inglés se llama AI safety.',
     path: '/que-es-la-seguridad-de-la-ia',
     canonical: 'https://aisafety.es/que-es-la-seguridad-de-la-ia',
     // Fecha de publicación del artículo (datos estructurados y Open Graph)
     datePublished: '2026-11-18',
-    // Autoría del texto original (traducción de iaS con licencia CC BY 4.0)
-    autor: { nombre: 'David Williams-King', url: 'https://safetyapprentice.com/why-ai-safety.html' },
     // Palabras clave para buscadores: todas aparecen en el propio artículo
     keywords: [
+      'seguridad de la inteligencia artificial',
       'seguridad de la IA',
+      'AI safety',
       'riesgos de la IA',
-      'riesgo existencial',
+      'ciberseguridad',
       'alineación',
       'desalineación',
-      'uso malintencionado',
-      'riesgo sistémico',
       'pérdida de control',
       'interpretabilidad',
       'concentración de poder',
-      'superinteligencia',
-      'inteligencia artificial general',
       'jailbreak',
       'gobernanza',
     ],

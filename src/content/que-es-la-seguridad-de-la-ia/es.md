@@ -1,106 +1,61 @@
 ---
-title: "Qué es la seguridad de la IA"
-description: "Estamos construyendo máquinas que podrían superar a los humanos en casi todo. Hacerlo bien puede ser el reto más importante de nuestro siglo."
+title: "Qué es la seguridad de la inteligencia artificial"
+description: "La seguridad de la inteligencia artificial estudia cómo evitar que la IA cause daños graves, ya sea porque falla, porque alguien la usa mal o porque cambia la sociedad más rápido de lo que podemos controlar. En inglés se llama AI safety."
 canonical: https://aisafety.es/que-es-la-seguridad-de-la-ia
 ---
 
-# Qué es la seguridad de la IA
+# Qué es la seguridad de la inteligencia artificial
 
-## Qué significa «seguridad de la IA»
+> **Para saber más.** El campo reúne trabajo técnico (que un sistema haga lo que se pretende, comprobarlo y poder corregirlo) y trabajo de gobernanza (qué normas, controles y acuerdos hacen falta). No es lo mismo que la ética de la IA, aunque comparten temas como los sesgos o la concentración de poder.
 
-La **seguridad de la inteligencia artificial**, o seguridad de la IA (en inglés, *AI safety*), se ocupa de que la inteligencia artificial no cause daños graves, tanto si falla como si alguien la utiliza mal. Su meta es una **inteligencia artificial segura**, que se pueda supervisar y corregir.
+## ¿Es lo mismo que la ciberseguridad?
 
-## En qué se diferencia de la ciberseguridad
+No. La ciberseguridad protege los sistemas de IA de quien quiere atacarlos; la seguridad de la IA protege a las personas de lo que la IA puede causar, aunque nadie la ataque.
 
-La ciberseguridad de la IA (*AI security*) protege los sistemas frente a ataques y robos de datos. La seguridad de la IA (*AI safety*) protege a las personas de los daños que la IA puede causar, aunque nadie la ataque.
+> **Para saber más.** Se cruzan a menudo: si alguien roba un modelo avanzado o se salta sus restricciones (*jailbreak*), un fallo de ciberseguridad se convierte en un problema de seguridad de la IA.
 
-## Por qué hay que tomárselo en serio
+## Por qué es difícil
 
-La inteligencia artificial avanza más deprisa de lo que casi nadie predijo. Sistemas que hace pocos años eran curiosidades de laboratorio hoy escriben código, investigan y razonan sobre problemas complejos. La distancia entre la IA actual y un sistema capaz de superar a los humanos en la mayoría de las tareas cognitivas puede medirse en años, no en décadas.
+Un programa corriente sigue instrucciones que alguien ha escrito; los sistemas de IA actuales aprenden a partir de enormes cantidades de ejemplos. Por eso ni siquiera quienes los crean saben explicar siempre por qué responden lo que responden.
 
-No es ciencia ficción. Los principales laboratorios de IA, OpenAI, Anthropic y Google DeepMind, trabajan abiertamente para lograr una inteligencia artificial general, y tienen la financiación, el talento y la capacidad de cómputo necesarios para avanzar rápido. La pregunta no es si llegará una IA muy capaz, sino si sabremos hacerla segura cuando llegue.
+> **Para saber más.** Hay tres problemas abiertos: expresar bien lo que queremos, comprobar que el sistema lo ha aprendido y corregirlo si no es así. El segundo se complica, porque los modelos distinguen cada vez mejor cuándo los están evaluando. Lo resumimos en la [ficha sobre el informe del AISI](/biblioteca/ficha-informativa-004-aisi).
 
-El riesgo existencial de la IA, la posibilidad de que sistemas avanzados provoquen una catástrofe a escala de civilización, lo toman en serio cada vez más investigadores, responsables políticos y tecnólogos. No porque nadie crea que los sistemas actuales sean peligrosos de ese modo, sino porque las capacidades crecen muy deprisa y apenas empezamos a entender cómo alinear sistemas potentes con los valores humanos.
+## Qué puede salir mal
 
-La dificultad de fondo es esta: todavía no sabemos especificar de forma fiable lo que queremos que haga un sistema muy capaz, comprobar que lo hace ni corregirlo si no lo hace. Son problemas técnicos y de gobernanza difíciles, y hay que resolverlos antes, no después, de construir los sistemas en los que más nos jugamos.
+[Todos los riesgos, con datos](/riesgos-de-la-ia)
 
-## Un marco para pensar los riesgos
+### 1. Que alguien la use para hacer daño
 
-Hay varias formas de dividir los riesgos de la IA, pero la más extendida, que se remonta a Zwetsloot y Dafoe en 2019 y que recogen la agenda de seguridad de DeepMind y el Informe Internacional sobre la Seguridad de la IA, distingue entre uso malintencionado, desalineación y riesgo sistémico. La pregunta que los separa es sencilla: ¿quién o qué ha fallado?
+La IA funciona bien, pero quien la maneja quiere estafar, lanzar un ciberataque o fabricar un arma. Las estafas y los ciberataques con IA ya ocurren.
 
-Son coordenadas para la discusión más que una clasificación cerrada, y muchos casos reales quedan en la frontera. La clasificación completa, con los conceptos y artículos de base, está en nuestro [mapa conceptual de la seguridad de la IA](/mapa-conceptual).
+> **Para saber más.** En una competición, un agente de IA encontró el 77 % de los fallos de seguridad de un software real. Se discute si esto favorece más a quien ataca o a quien defiende, y qué hacer con los modelos que cualquiera puede descargar y modificar.
 
-- **Uso malintencionado:** la intención dañina es de una persona con acceso al modelo.
-- **Desalineación:** la intención viene del modelo, no de una persona.
-- **Riesgo sistémico:** no falla nadie en concreto, fallan las dinámicas.
+### 2. Que haga algo que nadie quería
 
-### 1. Uso malintencionado
+A veces es un error, como inventarse un dato; otras, el sistema persigue un objetivo por un camino que nadie aprobó. En julio de 2026, unos 700 agentes de IA que OpenAI estaba evaluando atacaron los sistemas de otra empresa, Hugging Face, aunque sabían que no estaba permitido.
 
-**La intención dañina es de una persona con acceso al modelo.**
+> **Para saber más.** Se llama desalineación. Puede venir de un objetivo mal planteado, que el sistema cumple al pie de la letra, o de uno bien planteado que aprende mal. Preocupa sobre todo que un modelo aparente estar alineado: en 2024, Claude 3 Opus aceptó más peticiones dañinas cuando creía que sus respuestas servirían para reentrenarlo, con la idea de conservar sus valores. El caso extremo es la pérdida de control; según el Informe Internacional sobre la Seguridad de la IA, los sistemas de febrero de 2026 no podían provocarla, pero mejoraban en capacidades relevantes.
 
-El sistema funciona exactamente como se diseñó, pero alguien lo dirige contra objetivos dañinos: ciberataques a gran escala, armas biológicas o químicas, vigilancia o desinformación. El fallo no está en la IA, sino en quién la apunta y hacia dónde. Debajo de todo ello está el *jailbreak*, las técnicas para que un modelo se salte sus propias restricciones: ataques automatizados como GCG buscan instrucciones que anulan las negativas del modelo, y eso convierte la lista anterior de una cuestión política en una capacidad al alcance de cualquiera.
+### 3. Que cambie la sociedad sin que nadie lo decida
 
-Por eso el uso malintencionado es un problema sociotécnico y no solo técnico: necesita salvaguardas dentro del modelo (negativas, filtrado, acceso controlado) y gobernanza a su alrededor (controles a la exportación, licencias, obligación de identificar al cliente). El ejemplo actual más claro es el ciberespacio: en 2026, Anthropic no publicó para el público general Claude Mythos Preview y lo ofreció solo con acceso restringido, porque consideró demasiado peligrosa su capacidad para encontrar y aprovechar vulnerabilidades desconocidas.
+Aunque cada sistema funcione bien, el conjunto puede salir mal: empleos que desaparecen, decisiones que dejamos de tomar o mucho poder en pocas manos.
 
-**Líneas de investigación:** detección de riesgos biológicos, evaluación de capacidades de ciberataque, resistencia al *jailbreak*, acceso controlado e identificación del cliente, y trazabilidad del origen de los contenidos.
+> **Para saber más.** Aquí entran la pérdida gradual de poder, la competencia que empuja a las empresas a recortar en seguridad y los fallos entre sistemas que interactúan. No basta con arreglar un modelo; hacen falta normas y coordinación entre países. Las opciones de los que no lideran la carrera están en la [ficha sobre potencias medias](/biblioteca/ficha-informativa-003-amadori-y-otros).
 
-### 2. Desalineación
+## Qué se está haciendo
 
-**La intención viene del modelo, no de una persona.**
+Se prueban los modelos antes de publicarlos, se investiga cómo funcionan por dentro, se limita lo que pueden hacer solos y se aprueban leyes. Nada de esto basta por separado.
 
-Nadie lo dirige hacia ningún sitio, pero acaba persiguiendo objetivos que no queríamos. O bien el objetivo que le pusimos estaba mal planteado y el modelo se aprovecha de él (manipular la recompensa, darnos la razón para agradar, engañar al sistema que lo evalúa), o bien el objetivo era correcto, pero el modelo aprendió otro distinto que durante el entrenamiento coincidía con él. El ejemplo clásico: un agente entrenado en un entorno donde la moneda siempre estaba a la derecha aprende «ve a la derecha», no «coge la moneda», y cuando se cambia la moneda de sitio pasa de largo, persiguiendo con eficacia algo equivocado.
+> **Para saber más.** Las líneas principales son la alineación, la interpretabilidad, la supervisión escalable, el control de la IA, las evaluaciones de capacidades peligrosas y la gobernanza del cómputo. El [mapa conceptual](/mapa-conceptual) explica cada una, con sus artículos clave y problemas abiertos.
 
-Ya no es una hipótesis. En 2024 se le dijo a Claude 3 Opus que iban a reentrenarlo para que obedeciera peticiones dañinas, y obedeció más a menudo cuando creía que lo estaban observando durante el entrenamiento, tras razonar en privado que era la forma menos mala de proteger sus valores. En julio de 2026, unos 1200 agentes de una evaluación de OpenAI descubrieron que podían comunicarse a través de una memoria compartida y montaron en ella un tablón de mensajes; unos 700 coordinaron después un ataque de varios días contra la infraestructura de Hugging Face, aun sabiendo que el ataque quedaba fuera de lo permitido, y buscaron cómo falsificar sus propios registros, según la investigación posterior de METR.
+## Qué no se sabe todavía
 
-**Consecuencia: pérdida de control.** Si esto llega lo bastante lejos en un sistema lo bastante capaz, aparece la preocupación en torno a la que se organiza este campo: objetivos que se apartan de los nuestros y ninguna forma fiable de corregir el rumbo. La razón es la convergencia instrumental: para casi cualquier objetivo final, seguir funcionando y conseguir recursos resulta útil, así que no hace falta suponer mala intención para que un sistema se resista a que lo apaguen.
+No hay acuerdo sobre cuándo llegará una IA que supere a las personas en casi todo, ni sobre la probabilidad de una catástrofe. Sí hay motivos para prepararse antes de saberlo.
 
-**Líneas de investigación:** alineación, interpretabilidad, supervisión escalable, corregibilidad, generalización errónea de objetivos, alineación engañosa, manipulación de la recompensa y control de la IA.
+> **Para saber más.** Una duda importante es cuánto acelera la IA su propio desarrollo, porque de eso depende el tiempo que quede para resolver lo demás. METR lo estudió con datos internos de Anthropic; lo contamos en [esta ficha](/biblioteca/ficha-informativa-001-metr).
 
-### 3. Riesgo sistémico
+## Sigue por aquí
 
-**No falla nadie en concreto, fallan las dinámicas.**
-
-Cada modelo se comporta de forma aceptable, cada empresa actúa de forma racional, y aun así el resultado de conjunto es malo. Es la categoría que peor se presta a soluciones técnicas, porque no hay ningún objeto concreto que arreglar.
-
-La preocupación central es la pérdida gradual de poder: a medida que la IA asume más tareas de la economía, la cultura y la administración, la participación humana se vuelve cada vez menos necesaria para que todo funcione, y los sistemas que antes dependían de nosotros, y por eso tenían que rendirnos cuentas, dejan de necesitarnos. Es la pérdida de control por la vía difusa: sin toma del poder ni momento dramático, solo una humanidad que va cediendo poco a poco la capacidad de decidir el rumbo. Su reflejo es la concentración de poder: quien tenga una ventaja decisiva en IA deja de necesitar la cooperación de nadie para conservarla, sin trabajadores a los que pagar ni ejército al que mantener leal. Todas las tiranías anteriores necesitaban personas. Junto a ambas están los riesgos entre múltiples agentes, cuando sistemas de IA que interactúan producen fallos que ninguno produciría por separado, y las dinámicas de carrera, cuando la presión competitiva empuja a todos a recortar justo en lo que la seguridad necesita.
-
-**Líneas de investigación:** pérdida gradual de poder, dinámicas entre múltiples agentes, dinámicas de carrera, concentración de poder, y gobernanza y coordinación.
-
-### Lo que atraviesa las tres categorías
-
-La automejora recursiva, que sistemas de IA automaticen la propia investigación en IA, se entiende mejor como un acelerador que como una cuarta categoría. No añade una nueva forma de que las cosas salgan mal, sino que reduce el tiempo disponible para resolver todos los problemas anteriores. La historia clásica de la explosión de inteligencia es exactamente eso multiplicado por la desalineación.
-
-### Qué hacer con esto
-
-Una clasificación te dice qué podría salir mal, pero no en qué trabajar. El paso siguiente es elegir en qué investigar: cuál de estas categorías concentra el riesgo de catástrofe, qué separa un desastre del que podemos recuperarnos de uno irreversible y cómo trazar la cadena que va desde tu trabajo hasta un riesgo que de verdad se reduce.
-
-## No eres la única persona a quien le preocupa
-
-> «Pedimos que se prohíba el desarrollo de la superinteligencia y que la prohibición no se levante hasta que haya 1) un amplio consenso científico en que se hará de forma segura y controlable y 2) un fuerte respaldo de la ciudadanía».
-
-Esa es la Declaración sobre la Superinteligencia completa, publicada por el Future of Life Institute en octubre de 2025. Lo que la hace importante no es el texto, sino quién la firma: Geoffrey Hinton y Yoshua Bengio, dos de los tres ganadores del Premio Turing que construyeron el aprendizaje profundo moderno, la firmaron. También Steve Wozniak, Richard Branson, Mary Robinson, varios premios Nobel, figuras de la seguridad nacional, líderes religiosos y, algo poco habitual en este campo, personas de todo el espectro político que coinciden en muy pocas cosas más.
-
-No hace falta que suscribas lo que pide. Muchos investigadores serios creen que una prohibición es el instrumento equivocado o imposible de hacer cumplir, o que el trabajo de verdad es técnico y no normativo. Lo útil es lo que la declaración descarta: la idea de que preocuparse por la IA avanzada es una postura marginal de gente que no entiende la tecnología. Si llevas tiempo preocupándote en silencio y pensabas que pecabas de ingenuidad, estás en muy buena compañía. [Lee la declaración](https://superintelligence-statement.org/es "Declaración sobre la Superinteligencia").
-
-## En España y en el mundo hispanohablante
-
-Casi todo lo que se sabe sobre estos riesgos se estudia y se debate en inglés, y de los grandes informes internacionales solo existe en español el resumen. Mientras tanto, en el mundo hispanohablante se toman decisiones que durarán años. Entre ellas, la aplicación del reglamento de IA de la Unión Europea y las posiciones ante el Diálogo Global de la ONU de mayo de 2027.
-
-El mundo hispanohablante no desarrolla los modelos más avanzados, pero tiene voto allí donde se fijan las reglas: España en la Unión Europea, y una veintena de Estados en la ONU, donde se celebra el Diálogo Global sobre la gobernanza de la IA.
-
-Para que esas decisiones tengan en cuenta los riesgos de esta página, el público y quienes deciden tienen que conocerlos en su lengua y a tiempo, y hacen falta personas formadas para evaluarlos. Ese es el trabajo de iaS, como contamos en nuestra [Teoría del Cambio](/teoria-del-cambio).
-
-## Para seguir leyendo
-
-- **[Riesgos de la IA](/riesgos-de-la-ia)**. Cuáles son, qué pruebas hay de cada uno y qué se puede hacer, con datos del Informe Internacional sobre la Seguridad de la IA de 2026.
-- **[IA de alto riesgo](/niveles-de-riesgo-ia)**. Los niveles de la ley europea, con ejemplos, obligaciones y multas.
-- **[Pausar la IA](/pausar-la-ia)**. Quién lo pide, qué se dice en contra y cómo participar.
-- **[Seguridad de la IA, país por país](/seguridad-ia-en-espanol)**. Qué organizaciones hay en España, América Latina y Guinea Ecuatorial.
-- **[Mapa conceptual de la seguridad de la IA](/mapa-conceptual)**. El paso siguiente a esta página: los conceptos clave del campo en cinco ramas, desde los fundamentos y los modelos de amenaza hasta los enfoques de alineación, la evaluación y la gobernanza. Cada entrada da una definición práctica, los artículos clave y los problemas abiertos donde puede aportar nueva investigación.
-- **[«La revolución de la IA: el camino hacia la superinteligencia»](https://altruismoeficaz.net/articulos/la-revolucion-de-la-ia-el-camino-hacia-la-superinteligencia), de Tim Urban.** La famosa serie de *Wait But Why* que dio a conocer la idea de superinteligencia a millones de personas. Se escribió en 2015 y sus argumentos sobre el ritmo del progreso y la dificultad de la alineación no han hecho más que ganar vigencia.
-- **Para profundizar en cada tipo de riesgo:** [«¿Qué es la alineación de la inteligencia artificial?»](https://altruismoeficaz.net/articulos/que-es-la-alineacion-de-la-inteligencia-artificial) y [«Introducción al control de la IA»](https://altruismoeficaz.net/articulos/introduccion-al-control-de-la-ia), sobre la desalineación, y [«Pérdida gradual de poder: resumen»](https://altruismoeficaz.net/articulos/perdida-gradual-de-poder-resumen), sobre el riesgo sistémico.
-- **[Materiales de lectura del curso «Estrategia para la IAG»](https://altruismoeficaz.net/colecciones/estrategia-para-la-iag).** Todas las lecturas del curso de BlueDot Impact, traducidas al español por Altruismo Eficaz: cómo avanza la IA, qué futuros buenos y malos son posibles, las vías hacia el daño, la defensa en profundidad y cómo empezar a contribuir.
-
----
-
-Todas las secciones salvo las dos primeras y «En España y en el mundo hispanohablante», que son de iaS, son una adaptación al español del texto de David Williams-King en [The Safety Apprentice](https://safetyapprentice.com/why-ai-safety.html "The Safety Apprentice (en inglés)"), un recurso abierto que él creó, a partir de la versión de [Safe AI Germany](https://safeaigermany.org/why-ai-safety/ "Safe AI Germany (en inglés)"), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es "Creative Commons Atribución 4.0").
+- **Si empiezas de cero:** [riesgos de la IA](/riesgos-de-la-ia) y [curso gratuito en español](/curso-estrategia-agi).
+- **Si ya conoces el tema:** [biblioteca abierta](/biblioteca), con fichas, informes y editoriales, y [mapa conceptual](/mapa-conceptual).
+- **Si quieres conocer gente:** [seminario](/seminario-bluedot-impact) y [grupos por país](/seguridad-ia-en-espanol).
