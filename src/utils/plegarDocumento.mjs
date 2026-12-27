@@ -59,7 +59,17 @@ function lista(html, leerMas) {
   }).join('')}</div>`;
 }
 
+// Cita de Markdown que empieza por «**Para saber más.**»: el autor decide qué se pliega, y el resto del apartado se ve entero
+const SABER_MAS = /^<blockquote[^>]*>\s*<p>\s*<strong>Para saber más\.<\/strong>\s*([\s\S]*)<\/blockquote>$/;
+
 function cuerpo(lote, t) {
+  if (lote.some((b) => SABER_MAS.test(b.html))) {
+    return lote.map((b, i) => {
+      const m = SABER_MAS.exec(b.html);
+      if (m) return plegado('Para saber más', `<p>${m[1].trim()}`);
+      return i === 0 && b.tag === 'p' ? b.html.replace('<p', '<p class="doc-idea"') : b.html;
+    }).join('');
+  }
   let visto = '';
   let resto = '';
   let dentro = '';
