@@ -1,5 +1,5 @@
 // Página «Glosario inglés-español»: las equivalencias que usa iaS para traducir (src/data/glosario.json, [inglés, español]).
-// Son traducciones, no definiciones. Todas las filas van en el HTML; el buscador solo las filtra.
+// Todas las filas van en el HTML; el buscador solo las filtra.
 import React, { useMemo, useState } from 'react';
 import { ChevronRight, Search } from 'lucide-react';
 import Navbar from '@components/Navbar';
@@ -43,7 +43,7 @@ const Glosario: React.FC<Props> = ({ terminos, titulo, entradilla }) => {
           <h1 className="!mb-5 !text-pagina !leading-none !font-extrabold text-balance">{titulo}</h1>
           <p className="!mb-4 max-w-3xl !text-subtitulo !leading-relaxed">{entradilla}</p>
           <p className="!mb-8 max-w-3xl !text-parrafo">
-            Son traducciones, no definiciones. Para entender los conceptos, ve al <a className={enlace} href="/mapa-conceptual">mapa conceptual</a>; si empiezas de cero, a <a className={enlace} href="/que-es-la-seguridad-de-la-ia">qué es la seguridad de la IA</a>.
+            Si echas en falta algún término o quieres proponer uno nuevo, escríbenos a <a className={enlace} href="mailto:hola@aisafety.es">hola@aisafety.es</a>.
           </p>
 
           <label htmlFor="busca-termino" className="mb-2 block font-sans font-bold">Busca un término en inglés o en español</label>
@@ -76,7 +76,7 @@ const Glosario: React.FC<Props> = ({ terminos, titulo, entradilla }) => {
                 </dl>
               </section>
             ))}
-            {total === 0 && <p className="!text-parrafo">No está en el glosario. Prueba con otra palabra o escríbenos a <a className={enlace} href="mailto:hola@aisafety.es">hola@aisafety.es</a>.</p>}
+            {total === 0 && <p className="!text-parrafo">Ese término todavía no está en el glosario; si crees que debería estar, dínoslo en <a className={enlace} href="mailto:hola@aisafety.es">hola@aisafety.es</a>.</p>}
           </div>
         </div>
       </main>
