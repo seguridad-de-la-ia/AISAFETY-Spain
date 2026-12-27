@@ -169,6 +169,13 @@ const hreflangEN = sinBarra(alternates ? new URL(alternates.en) : new URL(enPath
             url.searchParams.set('utm_campaign', pagina().replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'portada');
             a.href = url.toString();
           }
+          // Lecturas de Altruismo Eficaz (curso, portada, delegaciones, biblioteca): etiquetadas para que vean cuánta gente llega desde iaS
+          if (/(^|\.)altruismoeficaz\.net$/i.test(url.hostname) && !url.searchParams.has('utm_source')) {
+            url.searchParams.set('utm_source', 'aisafety.es');
+            url.searchParams.set('utm_medium', 'web');
+            url.searchParams.set('utm_campaign', pagina().replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'portada');
+            a.href = url.toString();
+          }
           for (var i = 0; i < reglas.length; i++) {
             if (reglas[i].test.test(url.hostname + url.pathname)) {
               track(reglas[i].evento, { pagina: pagina(), destino: url.hostname + url.pathname });

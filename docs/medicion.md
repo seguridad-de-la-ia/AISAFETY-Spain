@@ -36,6 +36,8 @@ Al pulsar un enlace al formulario de voluntariado o a la lista de interés, `Lay
 
 Los enlaces al boletín (`seguridaddelaia.substack.com`) reciben al pulsarlos `utm_source=aisafety_web` y, en `utm_campaign`, la página de la que salen (`portada`, `delegaciones-madrid`…), salvo que ya lleven etiqueta propia, como los de la guía de fiestas. Las altas por fuente se ven en Substack, en Analíticas → Fuentes.
 
+Los enlaces a altruismoeficaz.net reciben al pulsarlos `utm_source=aisafety.es`, `utm_medium=web` y, en `utm_campaign`, la página de la que salen, para que Altruismo Eficaz vea en sus analíticas cuánta gente llega desde iaS. En Umami, esos clics son el evento `click-lecturas`.
+
 ## Qué no se mide
 
 - Las vistas previas de Vercel y el desarrollo en local: Umami solo cuenta en `aisafety.es` y `www.aisafety.es`.
