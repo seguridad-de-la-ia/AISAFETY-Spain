@@ -111,6 +111,18 @@ const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers, fichas }) =
           )}
         </div>
 
+        {/* El glosario solo existe en español */}
+        {lang === 'es' && (
+          <section className="max-w-2xl mx-auto mb-8 p-6 md:p-8 suave-naranja dark:bg-white/5 dark:border dark:border-white/15 rounded-anthro text-center">
+            <h2 className="como-h4 !mb-2 !text-principal-texto">Glosario inglés-español</h2>
+            <p className="!mb-4">Cómo traducimos los términos de seguridad de la IA.</p>
+            <a href="/glosario" className="inline-flex items-center gap-2 py-2 font-sans font-bold text-principal-texto hover:underline">
+              Ver el glosario
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </section>
+        )}
+
         {/* Lecturas externas: se enlazan, no se copian, porque el sitio no indica licencia */}
         <section className="max-w-2xl mx-auto mb-16 md:mb-24 p-6 md:p-8 bg-secundarios-gray dark:bg-white/5 rounded-anthro text-center">
           <h2 className="como-h4 !mb-2 !text-principal-texto">{t.biblioteca.masLecturasTitle}</h2>

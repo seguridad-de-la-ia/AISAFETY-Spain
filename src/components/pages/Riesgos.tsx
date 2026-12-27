@@ -16,7 +16,7 @@ interface Props {
 
 const tipos = [
   {
-    id: 'uso-malintencionado', titulo: 'Uso malintencionado', Icono: ShieldAlert, tono: 'suave-naranja', frase: 'Alguien usa la IA para hacer daño.', estado: 'Ya ocurre',
+    id: 'uso-indebido', titulo: 'Uso indebido', Icono: ShieldAlert, tono: 'suave-naranja', frase: 'Alguien usa la IA para hacer daño.', estado: 'Ya ocurre',
     riesgos: [
       { t: 'Estafas, fraudes y contenido falso', c: 'La IA ya se usa para estafar, chantajear y crear imágenes íntimas sin consentimiento.' },
       { t: 'Ciberataques', c: 'Hay grupos criminales y atacantes vinculados a Estados que ya se sirven de ella.', p: ['ai-x-cyber-risks', 'mythos-glasswing-zero-days-emergencia-ventana'] },
@@ -79,7 +79,7 @@ const Riesgos: React.FC<Props> = ({ textos, ponentes }) => {
           <div>
             <h1 className="como-h2 !mb-5">Riesgos de la IA</h1>
             <p className="bajada !mb-6">Unos ya hacen daño. Otros aún no han llegado. Aquí tienes cada uno en dos frases.</p>
-            <a href="#uso-malintencionado" className={boton}>Ver los riesgos <ArrowRight size={20} aria-hidden="true" /></a>
+            <a href="#uso-indebido" className={boton}>Ver los riesgos <ArrowRight size={20} aria-hidden="true" /></a>
           </div>
           <img src={foto.src} width={foto.width} height={foto.height} alt="Charla de iaS sobre los riesgos de la IA, con el público delante" fetchPriority="high" className="w-full aspect-[3/2] rounded-[28px] object-cover" />
         </header>

@@ -57,5 +57,5 @@ No hay acuerdo sobre cuándo llegará una IA que supere a las personas en casi t
 ## Sigue por aquí
 
 - **Si empiezas de cero:** [riesgos de la IA](/riesgos-de-la-ia) y [curso gratuito en español](/curso-estrategia-agi).
-- **Si ya conoces el tema:** [biblioteca abierta](/biblioteca), con fichas, informes y editoriales, y [mapa conceptual](/mapa-conceptual).
+- **Si ya conoces el tema:** [biblioteca abierta](/biblioteca), con fichas, informes y editoriales, [mapa conceptual](/mapa-conceptual) y [glosario inglés-español](/glosario).
 - **Si quieres conocer gente:** [seminario](/seminario-bluedot-impact) y [grupos por país](/seguridad-ia-en-espanol).
