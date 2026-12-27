@@ -190,7 +190,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     palabrasTitulo: 'Cómo decirlo sin tecnicismos',
     palabrasCabecera: ['En lugar de…', 'Prueba con…'],
     palabras: [
-      ['alineamiento', 'que el sistema haga lo que de verdad queremos'],
+      ['alineación', 'que el sistema haga lo que de verdad queremos'],
       ['guardrails, salvaguardas', 'límites para impedir ciertos usos'],
       ['alucinación', 'una respuesta falsa que suena verdadera'],
       ['jailbreak', 'trucos para saltarse los límites del sistema'],

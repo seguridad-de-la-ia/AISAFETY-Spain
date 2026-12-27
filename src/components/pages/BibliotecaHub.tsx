@@ -115,7 +115,7 @@ const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers, fichas }) =
         {lang === 'es' && (
           <section className="max-w-2xl mx-auto mb-8 p-6 md:p-8 suave-naranja dark:bg-white/5 dark:border dark:border-white/15 rounded-anthro text-center">
             <h2 className="como-h4 !mb-2 !text-principal-texto">Glosario inglés-español</h2>
-            <p className="!mb-4">Cómo traducimos los términos de seguridad de la IA.</p>
+            <p className="!mb-4">Consulta cómo se dice en español cada término de seguridad de la IA.</p>
             <a href="/glosario" className="inline-flex items-center gap-2 py-2 font-sans font-bold text-principal-texto hover:underline">
               Ver el glosario
               <ArrowRight size={18} aria-hidden="true" />

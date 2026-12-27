@@ -11,7 +11,7 @@ export const queEsLaSeguridadDeLaIaContent = {
     breadcrumbCurrent: 'Qué es la seguridad de la IA',
     eyebrow: 'AI safety, en español',
     title: 'Qué es la seguridad de la inteligencia artificial',
-    subtitle: 'La seguridad de la inteligencia artificial estudia cómo evitar que la IA cause daños graves, ya sea porque falla, porque alguien la usa mal o porque cambia la sociedad más rápido de lo que podemos controlar. En inglés se llama AI safety.',
+    subtitle: 'La seguridad de la inteligencia artificial, en inglés AI safety, estudia cómo evitar que la IA cause daños graves, ya sea porque falla, porque alguien la usa mal o porque cambia la sociedad más rápido de lo que podemos controlar.',
     path: '/que-es-la-seguridad-de-la-ia',
     canonical: 'https://aisafety.es/que-es-la-seguridad-de-la-ia',
     // Fecha de publicación del artículo (datos estructurados y Open Graph)
