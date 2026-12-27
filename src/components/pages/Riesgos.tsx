@@ -56,7 +56,7 @@ const preguntas = ['¿Qué es una IA segura?', '¿Qué riesgos tiene utilizar la
 const voces = ['monitorear-riesgos-ia-evidencia-publica-guillem-bas', 'gobernanza-determinista-modelos-probabilisticos-andres-lage', 'mythos-fable-gpt-5-6-control-estatal-ia-frontera', 'participar-politicas-publicas-ia-frontera-luis-urtubey', 'cuello-de-botella-seguridad-ia-jose-gelves', 'como-tratar-ia-si-no-sabemos-si-es-consciente-juan-cadile', 'como-hacer-carrera-en-ai-safety', 'carrera-ia-safety-buenos-aires', 'encontrar-crear-oportunidades-seguridad-ia-tobias-martin', 'seguridad-ia-empieza-con-las-personas-ana-castillo', 'ai-safety-latam'];
 
 const seccion = 'mx-auto max-w-[1100px] px-6 md:px-8 mt-20 md:mt-28';
-const h2 = '!text-3xl md:!text-5xl !leading-tight !mt-0 !mb-3 text-balance';
+const h2 = '!text-seccion !leading-tight !mt-0 !mb-3 text-balance';
 const boton = 'inline-flex items-center gap-2 rounded-2xl bg-principal px-6 py-3 font-sans text-[1.1875rem] font-bold text-white no-underline hover:opacity-90';
 const oscuro = 'dark:bg-white/5 dark:border dark:border-white/15';
 const plegado = '[&_p]:!text-base [&_p]:!mb-3 [&_a]:font-bold [&_a]:text-principal-texto [&_a]:underline [&_a]:underline-offset-4';
@@ -89,7 +89,7 @@ const Riesgos: React.FC<Props> = ({ textos, ponentes }) => {
             {tipos.map(({ id, titulo, Icono, tono, frase, estado }) => (
               <a key={id} href={`#${id}`} className={`group flex flex-col rounded-[28px] p-7 no-underline text-inherit ${tono} ${oscuro}`}>
                 <Icono size={52} strokeWidth={1.6} aria-hidden="true" className="mb-8 text-principal" />
-                <span className="font-sans text-2xl font-bold leading-tight">{titulo}</span>
+                <span className="font-sans text-tarjeta font-bold leading-tight">{titulo}</span>
                 <span className="mt-2 mb-6 font-serif text-xl leading-snug">{frase}</span>
                 <span className="mt-auto font-sans text-base font-bold text-principal-texto">{estado}</span>
               </a>
@@ -101,7 +101,7 @@ const Riesgos: React.FC<Props> = ({ textos, ponentes }) => {
           <div className={`grid md:grid-cols-[auto_1fr] items-center gap-4 md:gap-12 rounded-[28px] p-8 md:p-12 suave-naranja ${oscuro}`}>
             <p className="!mb-0 !font-sans !text-7xl md:!text-9xl !leading-none font-extrabold text-principal">77 %</p>
             <div>
-              <p className="!mb-2 !font-sans !text-xl md:!text-3xl !leading-snug font-bold text-balance">de los fallos de seguridad de un software real los encontró un agente de IA en una competición.</p>
+              <p className="!mb-2 !font-sans !text-subtitulo !leading-snug font-bold text-balance">de los fallos de seguridad de un software real los encontró un agente de IA en una competición.</p>
               <p className="!mb-0 !text-base">Informe Internacional sobre la Seguridad de la IA, 2026.</p>
             </div>
           </div>
@@ -114,7 +114,7 @@ const Riesgos: React.FC<Props> = ({ textos, ponentes }) => {
             <div className={`grid gap-5 md:gap-6 ${riesgos.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
               {riesgos.map((r) => (
                 <article key={r.t} className={`flex flex-col rounded-[28px] p-6 md:p-7 ${tono} ${oscuro}`}>
-                  <h3 className="!text-2xl !font-bold !leading-tight !mt-0 !mb-3 text-balance">{r.t}</h3>
+                  <h3 className="!text-tarjeta !font-bold !leading-tight !mt-0 !mb-3 text-balance">{r.t}</h3>
                   <p className="!mb-5">{r.c}</p>
                   {textos[r.t] && (
                     <details className="group mb-5">
@@ -183,7 +183,7 @@ const Riesgos: React.FC<Props> = ({ textos, ponentes }) => {
             ))}
             <li className="!m-0">
               <a href="/seminario-bluedot-impact" className={`flex h-full min-h-48 flex-col justify-between rounded-[24px] p-5 no-underline text-inherit suave-morado ${oscuro}`}>
-                <span className="font-sans text-2xl font-bold leading-tight">Ven a la próxima charla</span>
+                <span className="font-sans text-tarjeta font-bold leading-tight">Ven a la próxima charla</span>
                 <ArrowRight size={32} aria-hidden="true" className="text-principal" />
               </a>
             </li>
@@ -195,7 +195,7 @@ const Riesgos: React.FC<Props> = ({ textos, ponentes }) => {
           <div className="space-y-3">
             {preguntas.map((p) => (
               <details key={p} className={`group rounded-[24px] p-6 suave-gris ${oscuro}`}>
-                <Resumen grande><h3 className="!m-0 !text-lg md:!text-xl !font-bold !leading-snug">{p}</h3></Resumen>
+                <Resumen grande><h3 className="!m-0 !text-tarjeta !font-bold !leading-snug">{p}</h3></Resumen>
                 <div className={`pt-4 ${plegado}`} dangerouslySetInnerHTML={{ __html: textos[p] ?? '' }} />
               </details>
             ))}

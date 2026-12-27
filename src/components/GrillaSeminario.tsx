@@ -39,7 +39,7 @@ const GrillaSeminario: React.FC<GrillaSeminarioProps> = ({ charlas, lang }) => {
                 >
                   <div>
                     <div className="flex justify-between items-start mb-4">
-                      <span className="font-sans text-xs text-neutral-600 dark:text-neutral-300 uppercase">
+                      <span className="font-sans text-sm text-neutral-600 dark:text-neutral-300 uppercase">
                         {tagText || (lang === 'es' ? 'Seminario' : 'Seminar')}
                       </span>
                       <span className="w-8 h-8 border border-neutral-200 dark:border-white/15 flex items-center justify-center rounded-md group-hover:bg-black group-hover:text-white group-hover:border-black dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
@@ -73,7 +73,7 @@ const GrillaSeminario: React.FC<GrillaSeminarioProps> = ({ charlas, lang }) => {
 
                   {/* Pie de la tarjeta */}
                   <div className="mt-6">
-                    <h5 className="text-xs text-neutral-600 dark:text-neutral-300 uppercase">
+                    <h5 className="text-sm text-neutral-600 dark:text-neutral-300 uppercase">
                       {charla.fecha 
                         ? new Date(charla.fecha).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', lang === 'es' ? { timeZone: 'UTC' } : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) 
                         : (lang === 'es' ? 'Por confirmar' : 'TBD')}

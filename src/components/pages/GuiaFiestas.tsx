@@ -45,7 +45,7 @@ const ConNotas: React.FC<{ texto: string; lang: Language }> = ({ texto, lang }) 
       const m = parte.match(/^\{(\d+)\}$/);
       if (!m) return <ConEnlaces key={i} texto={parte} lang={lang} />;
       return (
-        <sup key={i} className="font-sans text-xs font-bold">
+        <sup key={i} className="font-sans text-sm font-bold">
           <a
             href={`#fuente-${m[1]}`}
             onClick={() => abrirFuente(m[1])}
@@ -71,7 +71,7 @@ const Plegable: React.FC<{ titulo: React.ReactNode; children: React.ReactNode }>
   </details>
 );
 const listaPlegable = 'border-t border-secundarios-dark/20 dark:border-white/20';
-const tituloPlegable = '!text-xl md:!text-2xl !leading-snug !m-0 text-secundarios-dark dark:text-secundarios-light';
+const tituloPlegable = '!text-tarjeta !leading-snug !m-0 text-secundarios-dark dark:text-secundarios-light';
 
 // Las fuentes están plegadas: al pulsar una nota se abren antes de que el navegador salte a ella
 const abrirFuente = (n: string) => {
@@ -114,7 +114,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
             {/* Etiqueta en blanco con texto naranja oscuro: en letra pequeña, el blanco sobre naranja no llega a 4,5:1 */}
             <p className="inline-block rounded-full bg-white px-3 pt-1.5 pb-1 !font-sans !text-sm !font-extrabold uppercase !tracking-widest !text-[#ad2f00] !mb-5">{c.etiqueta}</p>
             <h1 className="como-h2 mb-6 leading-tight tracking-tight text-balance !text-white">{c.titulo}</h1>
-            <p className="font-sans !text-2xl font-bold !leading-snug text-white max-w-3xl">{c.bajada}</p>
+            <p className="font-sans !text-subtitulo font-bold !leading-snug text-white max-w-3xl">{c.bajada}</p>
             </div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-anthro md:aspect-[4/3]">
               <img src={foto('familia')} srcSet={`${foto('familia-640')} 640w, ${foto('familia')} 900w`} sizes="(min-width: 1024px) 456px, (min-width: 768px) 45vw, calc(100vw - 48px)" alt={c.fotoAlt} width={900} height={675} fetchPriority="high" className="h-full w-full object-cover" />
@@ -137,7 +137,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
         {/* Antes de la cena */}
         <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
           <div className="rounded-anthro bg-white dark:bg-white/5 border border-secundarios-gray dark:border-white/10 p-6 md:p-8">
-            <h2 className="!text-2xl md:!text-3xl !leading-tight text-secundarios-dark dark:text-secundarios-light mb-4">{c.antesTitulo}</h2>
+            <h2 className="!text-seccion !leading-tight text-secundarios-dark dark:text-secundarios-light mb-4">{c.antesTitulo}</h2>
             <ul className="list-disc pl-6 space-y-2">
               {c.antes.map((a) => (
                 <li key={a.fuerte} className={textoBase}>
@@ -162,7 +162,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
                   {i + 1}
                 </span>
                 <div>
-                  <h3 className="!text-xl md:!text-2xl !leading-snug text-secundarios-dark dark:text-secundarios-light mb-2">{p.titulo}</h3>
+                  <h3 className="!text-tarjeta !leading-snug text-secundarios-dark dark:text-secundarios-light mb-2">{p.titulo}</h3>
                   {p.texto && <p className={textoBase}><ConNotas texto={p.texto} lang={lang} /></p>}
                   {p.idea && (
                     <p className="my-3 rounded-anthro bg-terciarios-green px-5 py-4 font-sans text-lg md:text-xl font-extrabold leading-snug !text-black">
@@ -189,7 +189,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
           <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
             {c.espanol.puntos.map((p) => (
               <li key={p.titulo} className="rounded-anthro border border-secundarios-gray border-t-4 !border-t-principal bg-white p-5 dark:border-white/10 dark:bg-white/5">
-                <h3 className="!m-0 !mb-2 !text-xl !leading-snug text-balance text-secundarios-dark dark:text-secundarios-light">{p.titulo}</h3>
+                <h3 className="!m-0 !mb-2 !text-tarjeta !leading-snug text-balance text-secundarios-dark dark:text-secundarios-light">{p.titulo}</h3>
                 <p className={`${textoBase} !m-0`}>{p.texto}</p>
               </li>
             ))}
@@ -208,7 +208,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
                     <img src={foto(r.foto)} alt="" width={640} height={480} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" />
                   </span>
                   <span className="flex min-h-28 flex-1 items-center justify-between gap-3 p-4 sm:min-h-32 sm:p-5 md:p-4 lg:p-5">
-                    <h3 className="!m-0 !text-lg lg:!text-xl !leading-snug text-balance text-secundarios-dark dark:text-secundarios-light">{r.q}</h3>
+                    <h3 className="!m-0 !text-tarjeta !leading-snug text-balance text-secundarios-dark dark:text-secundarios-light">{r.q}</h3>
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cuartos-yellow text-black">
                       <ChevronDown size={22} aria-hidden="true" className="transition-transform group-open:rotate-180 motion-reduce:transition-none" />
                     </span>
@@ -257,7 +257,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
                   <p className={`!m-0 !mb-2 !font-sans !text-base !leading-snug ${ultima ? '!text-black' : ''}`}>
                     {c.palabrasCabecera[0].replace('…', '')} <strong>{antes}</strong>
                   </p>
-                  <p className={`!m-0 !font-sans !text-lg !font-extrabold !leading-snug ${ultima ? '!text-black' : ''}`}>{ahora}</p>
+                  <p className={`!m-0 !font-sans !text-parrafo !font-extrabold !leading-snug ${ultima ? '!text-black' : ''}`}>{ahora}</p>
                 </li>
               );
             })}
@@ -282,7 +282,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
           <div className="grid overflow-hidden rounded-anthro border border-secundarios-gray bg-white dark:border-white/10 dark:bg-white/5 md:grid-cols-2">
             <img src={foto('encuentro')} alt={c.discord.alt} width={960} height={720} loading="lazy" className="aspect-[16/10] h-full w-full object-cover md:aspect-auto" />
             <div className="flex flex-col items-start gap-5 p-6 md:p-8 lg:p-10">
-              <h2 className="!m-0 !text-3xl !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light">{c.discord.titulo}</h2>
+              <h2 className="!m-0 !text-seccion !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light">{c.discord.titulo}</h2>
               <p className={`${textoBase} !m-0`}>{c.discord.texto}</p>
               <a href={discordInviteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-principal px-6 py-3 text-center font-sans text-[1.1875rem] font-bold text-white no-underline shadow-md transition hover:-translate-y-0.5 hover:bg-principal/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2">
                 {c.discord.boton}
@@ -295,11 +295,11 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
           </div>
         </section>
 
-        {/* Quién está detrás: qué hace iaS, con quién trabaja (BlueDot como patrocinador, igual que en la portada) y por qué importa */}
+        {/* Quién está detrás: qué hace iaS, con quién trabaja (BlueDot como colaborador, igual que en la portada) y por qué importa */}
         <section className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 pt-14 md:pt-20">
           <h2 className={`${tituloSeccion} mb-8`}>{c.quienTitulo}</h2>
           <a href={lang === 'es' ? '/seminario-bluedot-impact' : '/en/seminario-bluedot-impact'} className="inline-flex flex-col items-start gap-1 mb-8 text-secundarios-dark dark:text-secundarios-light no-underline hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal rounded">
-            <span className="text-xs font-bold uppercase tracking-[0.12em] opacity-70">{c.patrocinio}</span>
+            <span className="text-sm font-bold uppercase tracking-[0.12em] opacity-70">{c.colaboracion}</span>
             <img src={src(logoBlueDot)} alt="BlueDot Impact" width={261} height={101} loading="lazy" className="w-[260px] h-auto -my-[31px] -ml-[14px] dark:hidden" />
             <img src={src(logoBlueDotWhite)} alt="BlueDot Impact" width={261} height={101} loading="lazy" className="w-[260px] h-auto -my-[31px] -ml-[14px] hidden dark:block" />
           </a>

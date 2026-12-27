@@ -45,7 +45,7 @@ const DetalleCharla: React.FC<DetalleCharlaProps> = ({ lang, charlaId }) => {
         {lang === 'es' && (
           <section className="px-6 md:px-12 lg:px-8 pb-20">
             <div className="mx-auto w-full max-w-7xl">
-              <p className="!mb-0 !text-lg !leading-relaxed text-secundarios-dark dark:text-secundarios-light">
+              <p className="!mb-0 !text-parrafo !leading-relaxed text-secundarios-dark dark:text-secundarios-light">
                 Para situar esta charla, lee{' '}
                 <a href="/que-es-la-seguridad-de-la-ia" className="font-semibold underline underline-offset-4 hover:text-principal transition-colors">qué es la seguridad de la IA</a>
                 {' '}y cuáles son los{' '}

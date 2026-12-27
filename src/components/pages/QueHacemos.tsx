@@ -42,7 +42,7 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
         <header className="mx-auto mb-16 md:mb-20 w-full max-w-[1100px] grid lg:grid-cols-[6fr_5fr] items-center gap-8 lg:gap-12">
           <div>
           <h1 className="como-h2 text-secundarios-dark dark:text-white !mb-6">{lang === 'es' ? 'Qué hacemos' : 'What we do'}</h1>
-          <p className="!mb-0 !text-xl md:!text-2xl !leading-snug text-secundarios-dark dark:text-secundarios-light">{content.missionText}</p>
+          <p className="!mb-0 !text-subtitulo !leading-snug text-secundarios-dark dark:text-secundarios-light">{content.missionText}</p>
           </div>
           <img src={foto.src} width={foto.width} height={foto.height} alt={lang === 'es' ? 'Primer encuentro de iaS en Madrid, con un ponente en pantalla' : 'First iaS meetup in Madrid, with a speaker on screen'} fetchPriority="high" className="w-full aspect-[3/2] rounded-[28px] object-cover" />
         </header>
@@ -52,7 +52,7 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
           id={content.docsSectionId}
           className="scroll-mt-navbar mx-auto mb-16 md:mb-20 w-full max-w-[1100px]"
         >
-          <h2 className="!mb-8 !text-3xl md:!text-4xl !leading-tight !font-bold text-secundarios-dark dark:text-secundarios-light">
+          <h2 className="!mb-8 !text-seccion !leading-tight !font-bold text-secundarios-dark dark:text-secundarios-light">
             {content.docsTitle}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -62,8 +62,8 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
                 href={doc.href}
                 className="group flex h-full flex-col rounded-anthro border border-secundarios-dark/15 dark:border-secundarios-light/15 bg-white dark:bg-white/5 p-6 shadow-anthro-subtle transition-all duration-300 hover:border-principal hover:shadow-anthro-card"
               >
-                <span className="mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-principal-texto">{keepBrandCase(doc.eyebrow)}</span>
-                <h3 className="!mb-3 !font-sans !text-2xl !font-semibold !leading-tight text-secundarios-dark dark:text-secundarios-light transition-colors group-hover:text-principal">
+                <span className="mb-3 font-sans text-sm font-semibold uppercase tracking-wider text-principal-texto">{keepBrandCase(doc.eyebrow)}</span>
+                <h3 className="!mb-3 !font-sans !text-tarjeta !font-semibold !leading-tight text-secundarios-dark dark:text-secundarios-light transition-colors group-hover:text-principal">
                   {emphasizeBrand(doc.title)}
                 </h3>
                 <p className="!mb-6 flex-grow !font-sans !text-sm !leading-relaxed text-secundarios-dark/80 dark:text-secundarios-light/80">
@@ -82,7 +82,7 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
           
           {/* Hero Section */}
           <section className="mb-6 rounded-[28px] p-7 md:p-10 suave-gris dark:bg-white/5">
-            <h2 className="como-h4 text-secundarios-dark dark:text-white mb-6 text-balance">
+            <h2 className="!text-subtitulo !leading-tight text-secundarios-dark dark:text-white mb-6 text-balance">
               {content.heroTitle}
             </h2>
             <p className="text-small text-secundarios-dark dark:text-secundarios-light">
@@ -92,10 +92,10 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
 
           {/* Universidades: destacado, como el de Safe AI Germany. Está en preparación, por eso va en futuro */}
           <section id="universidades" className="scroll-mt-navbar mb-6 rounded-[28px] p-7 md:p-10 suave-naranja dark:bg-white/5">
-            <p className="!mb-3 font-sans text-xs font-bold uppercase tracking-[0.12em] text-principal-texto">
+            <p className="!mb-3 font-sans text-sm font-bold uppercase tracking-[0.12em] text-principal-texto">
               {lang === 'es' ? 'Próximamente' : 'Coming soon'}
             </p>
-            <h2 className="!mb-4 !font-sans !text-2xl md:!text-3xl !font-bold !leading-tight text-secundarios-dark dark:text-white text-balance">
+            <h2 className="!mb-4 !font-sans !text-subtitulo !font-bold !leading-tight text-secundarios-dark dark:text-white text-balance">
               {lang === 'es' ? 'Llevamos la seguridad de la IA a las universidades' : 'Bringing AI safety to universities'}
             </h2>
             <p className="text-small text-secundarios-dark dark:text-secundarios-light">
@@ -111,7 +111,7 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
 
           {/* Impact Section */}
           <section className="mb-16 md:mb-20 rounded-[28px] p-7 md:p-10 suave-verde dark:bg-white/5">
-            <h2 className="como-h4 text-secundarios-dark dark:text-secundarios-light mb-6 text-balance">
+            <h2 className="!text-subtitulo !leading-tight text-secundarios-dark dark:text-secundarios-light mb-6 text-balance">
               {content.impactTitle}
             </h2>
             <p className="text-small text-secundarios-dark dark:text-secundarios-light">
@@ -123,14 +123,14 @@ const QueHacemos: React.FC<QueHacemosProps> = ({ lang }) => {
           <section>
             <p className="text-small text-secundarios-dark dark:text-secundarios-light">
               {lang === 'es'
-                ? 'Así fue el primer evento de seguridad de la IA en español, en Madrid.'
-                : 'This was the first AI safety event in Spanish, in Madrid.'}
+                ? 'Así fue el primer evento presencial de iaS, en Madrid.'
+                : 'This was the first iaS in-person event, in Madrid.'}
             </p>
             <EmbedAlPulsar
               lang={lang}
               proveedor="youtube"
               src="https://www.youtube-nocookie.com/embed/SCLpMS6f1CE?rel=0&modestbranding=1"
-              title={lang === 'es' ? 'Primer evento de seguridad de la IA en español, en Madrid' : 'First AI safety event in Spanish, in Madrid'}
+              title={lang === 'es' ? 'Primer evento presencial de iaS, en Madrid' : 'First iaS in-person event, in Madrid'}
               miniatura="https://img.youtube.com/vi/SCLpMS6f1CE/maxresdefault.jpg"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               className="w-full aspect-video rounded-md overflow-hidden"

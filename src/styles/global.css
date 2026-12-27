@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 /* Ventanas bajas de escritorio (portátil sin pantalla completa): se compacta la cabecera y el hero de la portada
-   para que la franja de patrocinio entre en la primera pantalla */
+   para que la franja de BlueDot entre en la primera pantalla */
 @custom-variant bajo (@media (min-width: 48rem) and (max-height: 54rem));
 
 @theme {
@@ -29,6 +29,16 @@
      este tono sí (modo claro; en oscuro se aclara, ver .dark). El texto grande (títulos, cifras), los fondos, los bordes
      y los botones usan el naranja de iaS, --color-principal: al texto grande le basta 3:1 y #ff4500 lo cumple. */
   --color-principal-texto: #ad2f00;
+
+  /* Escala de letra, única para toda la web (móvil de 390 px → ordenador de 1280 px). En los componentes se usan
+     `text-pagina`, `text-seccion`, `text-subtitulo`, `text-tarjeta` y `text-parrafo`; las notas y etiquetas, `text-sm` (14 px).
+     No se ponen tamaños a mano: las excepciones son el titular de la portada, las cifras grandes y la franja de ponentes, que va más pequeña para caber en la primera pantalla. */
+  --text-pagina: clamp(2rem, 1.56rem + 1.8vw, 3rem);              /* 32 → 48 px */
+  --text-seccion: clamp(1.75rem, 1.53rem + 0.9vw, 2.25rem);       /* 28 → 36 px */
+  --text-subtitulo: clamp(1.1875rem, 1.105rem + 0.34vw, 1.375rem); /* 19 → 22 px */
+  /* Desde 18,7 px en negrita cuenta como texto grande: el naranja de los h4 necesita no bajar de ahí */
+  --text-tarjeta: clamp(1.1875rem, 1.16rem + 0.11vw, 1.25rem);    /* 19 → 20 px */
+  --text-parrafo: 1.125rem;                                       /* 18 px */
 
   --radius-anthro: 16px;
 
@@ -120,25 +130,23 @@ html:not(.dark) main .bg-secundarios-gray { background: #e9ecf2; }
 p {
   font-family: 'Alegreya', serif !important;
   line-height: 1.45 !important; 
-  font-size: 1.15rem !important;
+  font-size: var(--text-parrafo) !important;
   margin-bottom: 1.5rem;
   text-wrap: pretty; 
 }
 
-/* En pantallas grandes, la mancha de texto puede ser más grande */
 @media (min-width: 768px) {
   p {
-    font-size: 1.25rem !important;
     line-height: 1.5 !important;
   }
   body { 
-    font-size: 1.25rem; 
+    font-size: var(--text-parrafo); 
   }
 }
 
 .bajada {
   font-family: 'Alegreya', serif !important; 
-  font-size: clamp(1.2rem, 5vw, 2.0rem) !important;
+  font-size: var(--text-subtitulo) !important;
   line-height: 1.4 !important;
   font-weight: 500 !important; 
   color: inherit; 
@@ -149,7 +157,7 @@ p {
 
 .bajadapages {
   font-family: 'Alegreya', serif !important; 
-  font-size: clamp(1.0rem, 4vw, 1.5rem) !important;
+  font-size: var(--text-subtitulo) !important;
   line-height: 1.4 !important;
   font-weight: 500 !important; 
   color: inherit; 
@@ -160,7 +168,7 @@ p {
 
 .texto-small {
   font-family: 'Alegreya', serif !important;
-  font-size: 0.90rem !important;
+  font-size: 0.875rem !important;
   line-height: 1.4 !important;
 }
 
@@ -172,7 +180,7 @@ h1 {
   font-family: 'Overpass', sans-serif !important;
   font-weight: 800 !important;
   line-height: 1.5 !important;
-  font-size: clamp(1.1rem, calc(7vw - 0.3rem), 4.8rem) !important;
+  font-size: var(--text-pagina) !important;
   letter-spacing: 0em !important;
   text-wrap: balance !important;
 }
@@ -181,7 +189,7 @@ h2 {
   font-family: 'Overpass', sans-serif !important;
   font-weight: 700 !important;   
   line-height: 1.0 !important;   
-  font-size: clamp(1.8rem, 6vw, 3.8rem) !important; 
+  font-size: var(--text-seccion) !important; 
   letter-spacing: 0em !important;
 }
 
@@ -190,7 +198,7 @@ h2 {
 h1.como-h2 {
   font-weight: 700 !important;
   line-height: 1.0 !important;
-  font-size: clamp(1.8rem, 6vw, 3.8rem) !important;
+  font-size: var(--text-pagina) !important;
 }
 h1.como-h2:not(.text-balance) {
   text-wrap: wrap !important;
@@ -200,7 +208,7 @@ h2.como-h4,
 h3.como-h4 {
   font-weight: 700 !important;
   line-height: 1.1 !important;
-  font-size: clamp(1.0rem, 5vw, 1.5rem) !important;
+  font-size: var(--text-tarjeta) !important;
   color: var(--color-principal) !important;
   margin-bottom: 1rem !important;
 }
@@ -214,7 +222,7 @@ h3 {
   font-family: 'Overpass', sans-serif !important;
   font-weight: 500 !important;   
   line-height: 1.1 !important;   
-  font-size: clamp(1.4rem, 4vw, 2.4rem) !important; 
+  font-size: var(--text-seccion) !important; 
   letter-spacing: 0em !important;
 }
 
@@ -222,7 +230,7 @@ h4 {
   font-family: 'Overpass', sans-serif !important;
   font-weight: 700 !important;   
   line-height: 1.1 !important;
-  font-size: clamp(1.0rem, 5vw, 1.5rem) !important; 
+  font-size: var(--text-tarjeta) !important; 
   /* Naranja de iaS: los h4 son texto grande, que solo necesita 3:1 */
   color: var(--color-principal) !important;
   letter-spacing: 0.00em !important; 
@@ -235,7 +243,7 @@ h5,
   font-family: 'Overpass', sans-serif !important;
   font-weight: 400 !important;   
   line-height: 1.5 !important;
-  font-size: clamp(0.9rem, 4vw, 1.1rem) !important; 
+  font-size: clamp(0.875rem, 4vw, 1rem) !important; 
   letter-spacing: 0.02em !important; 
   margin-bottom: 0.8rem !important;
 }
@@ -317,26 +325,18 @@ h5,
 /* Cuerpo */
 .doc-prose p {
   margin-bottom: 0;
-  font-size: 1.0625rem !important;
+  font-size: var(--text-parrafo) !important;
   line-height: 1.7 !important;
 }
 .doc-prose li {
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
+  font-size: var(--text-parrafo);
   line-height: 1.7;
-}
-@media (min-width: 768px) {
-  .doc-prose p {
-    font-size: 1.125rem !important;
-  }
-  .doc-prose li {
-    font-size: 1.125rem;
-  }
 }
 
 /* Título del documento (el "# ..." del Markdown, cuando lo hay: aquí es un h2, porque el h1 de la página va en la cabecera) */
 .doc-prose h2.doc-title {
-  font-size: 2.25rem !important;
+  font-size: var(--text-seccion) !important;
   line-height: 1.15 !important;
   font-weight: 700 !important;
   margin: 0;
@@ -351,7 +351,7 @@ h5,
   scroll-margin-top: 7rem;
 }
 .doc-prose h3 {
-  font-size: 1.25rem !important;
+  font-size: var(--text-tarjeta) !important;
   line-height: 1.35 !important;
   font-weight: 700 !important;
   margin-top: 2rem;
@@ -359,17 +359,9 @@ h5,
 }
 
 @media (min-width: 768px) {
-  .doc-prose h2.doc-title {
-    font-size: 3rem !important;
-    line-height: 1.1 !important;
-  }
   .doc-prose h2:not(.doc-title) {
     font-size: 1.875rem !important;
     line-height: 2.25rem !important;
-  }
-  .doc-prose h3 {
-    font-size: 1.5rem !important;
-    line-height: 2rem !important;
   }
 }
 
@@ -508,7 +500,7 @@ h5,
   gap: 0.5rem 1.25rem;
   margin-top: 1rem;
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.3;
 }
 .doc-prose .mapa-leyenda span {
@@ -551,7 +543,7 @@ h5,
 .doc-prose figcaption {
   margin-top: 0.75rem;
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   /* Sin opacidad: al 70 % los enlaces del crédito bajaban a 3,44:1 (WCAG AA pide 4,5:1) */
 }
@@ -614,11 +606,11 @@ h5,
 .doc-prose .doc-ficha { border-radius: 28px; padding: 1.5rem; }
 .dark .doc-prose .doc-ficha { background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.15); }
 .doc-prose .doc-ficha > h2, .doc-prose .doc-seccion > h2 { margin-top: 0; }
-.doc-prose .doc-ficha > h3 { margin-top: 0; font-size: 1.375rem !important; line-height: 1.25 !important; }
+.doc-prose .doc-ficha > h3 { margin-top: 0; font-size: var(--text-tarjeta) !important; line-height: 1.25 !important; }
 .doc-prose .doc-seccion { margin-top: 4rem; }
 .doc-prose .doc-seccion > .doc-fichas { margin-top: 1.75rem; }
 .doc-prose .doc-fichas { display: grid; gap: 1.25rem; align-items: start; }
-.doc-prose .doc-idea { font-size: 1.1875rem !important; line-height: 1.5 !important; }
+.doc-prose .doc-idea { font-size: var(--text-parrafo) !important; line-height: 1.5 !important; }
 .doc-prose .doc-idea + *, .doc-prose .doc-mas + *, .doc-prose * + .doc-mas, .doc-prose .doc-puntos + p, .doc-prose .doc-ficha .table-wrap { margin-top: 1rem; }
 .doc-prose .doc-ficha .table-wrap { background: var(--color-secundarios-light); }
 .dark .doc-prose .doc-ficha .table-wrap { background: transparent; }
@@ -649,9 +641,9 @@ h5,
 .doc-prose .doc-enlace > p { font-family: var(--font-sans); font-weight: 700; line-height: 1.35 !important; }
 .doc-prose .doc-enlace > .doc-mas { margin-top: 0.5rem; }
 .doc-prose .doc-nota { margin-top: 1.5rem; }
-.doc-prose .doc-nota p { font-family: var(--font-sans); font-size: 0.9375rem !important; line-height: 1.5 !important; }
+.doc-prose .doc-nota p { font-family: var(--font-sans); font-size: 0.875rem !important; line-height: 1.5 !important; }
 .doc-prose .doc-breve > * + * { margin-top: 1.25em; }
-.doc-prose .doc-breve p { font-size: 1.375rem !important; line-height: 1.5 !important; max-width: none; }
+.doc-prose .doc-breve p { font-size: var(--text-subtitulo) !important; line-height: 1.5 !important; max-width: none; }
 /* Al leer, líneas de ancho cómodo */
 .doc-prose .doc-ficha :is(p, li), .doc-prose .doc-seccion > p, .doc-intro :is(p, li) { max-width: 44rem; }
 /* En papel, todo desplegado */

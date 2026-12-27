@@ -50,7 +50,7 @@ const ValenciaFooter: React.FC<ValenciaFooterProps> = ({ lang, columns: footerCo
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
             {columns.map((column) => (
               <div key={column.title}>
-                <h5 className="!text-secundarios-dark dark:!text-secundarios-light !text-xs !font-bold uppercase !tracking-widest !mb-4">
+                <h5 className="!text-secundarios-dark dark:!text-secundarios-light !text-sm !font-bold uppercase !tracking-widest !mb-4">
                   {column.title}
                 </h5>
                 <ul className="flex flex-col gap-3 font-sans text-sm">
@@ -76,7 +76,7 @@ const ValenciaFooter: React.FC<ValenciaFooterProps> = ({ lang, columns: footerCo
           </div>
         </div>
 
-        <div className="pt-8 mt-12 border-t border-secundarios-gray dark:border-white/5 text-center text-xs tracking-widest uppercase text-secundarios-dark dark:text-white/60 font-medium">
+        <div className="pt-8 mt-12 border-t border-secundarios-gray dark:border-white/5 text-center text-sm tracking-widest uppercase text-secundarios-dark dark:text-white/60 font-medium">
           © {t.footer.copyright}.
           {' '}<span className="mx-1" aria-hidden="true">·</span>{' '}
           <a href={`${langPrefix}/cookies`} className="hover:text-principal-texto dark:hover:text-principal transition-colors">

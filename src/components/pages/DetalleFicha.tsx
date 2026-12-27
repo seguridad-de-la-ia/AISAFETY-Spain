@@ -22,7 +22,7 @@ const DetalleFicha: React.FC<{ title: string; etiqueta: string; autora: { nombre
           Volver a la biblioteca
         </a>
         <p className="!font-sans !text-base font-bold !mb-3 text-principal-texto">{etiqueta}</p>
-        <h1 className="como-h2 !text-3xl md:!text-5xl !leading-tight !mb-8 text-balance text-secundarios-dark dark:text-secundarios-light">
+        <h1 className="como-h2 !leading-tight !mb-8 text-balance text-secundarios-dark dark:text-secundarios-light">
           {title}
         </h1>
         <article className="prose dark:prose-invert max-w-none leading-relaxed font-serif">

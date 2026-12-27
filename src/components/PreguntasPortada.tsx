@@ -79,7 +79,7 @@ export const ListaPreguntas: React.FC<{ lista: Pregunta[] }> = ({ lista }) => (
     {lista.map(({ q, a, enlace }) => (
       <details key={q} className="group rounded-[24px] p-5 md:p-6 suave-gris dark:border dark:border-white/15 dark:bg-white/5">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-          <h3 className="!m-0 !text-lg md:!text-xl !font-bold !leading-snug">{q}</h3>
+          <h3 className="!m-0 !text-tarjeta !font-bold !leading-snug">{q}</h3>
           <ChevronDown size={24} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180" />
         </summary>
         <p className="!mt-4 !mb-3 max-w-3xl">{parseText(a)}</p>

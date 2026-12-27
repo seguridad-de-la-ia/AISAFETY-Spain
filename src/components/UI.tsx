@@ -87,7 +87,7 @@ export const CollaborativeCard: React.FC<{
                     )}
                 </>
             ) : (
-                <span className="font-sans font-bold text-xl md:text-2xl leading-[1.4] text-secundarios-dark dark:text-secundarios-light group-hover:text-principal dark:group-hover:text-principalLight transition-colors tracking-tight">
+                <span className="font-sans font-bold text-tarjeta leading-[1.4] text-secundarios-dark dark:text-secundarios-light group-hover:text-principal dark:group-hover:text-principalLight transition-colors tracking-tight">
                     {text}
                 </span>
             )}

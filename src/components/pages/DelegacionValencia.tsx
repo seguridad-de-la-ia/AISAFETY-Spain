@@ -186,7 +186,7 @@ const DelegacionValencia: React.FC<DelegacionValenciaProps> = ({ lang }) => {
                       </ul>
                     </div>
                   )}
-                  <a href={evento.href} target="_blank" rel="noopener noreferrer" className={evento.celebrado ? `${secondaryButton} gap-2` : "inline-flex items-center justify-center gap-2 rounded-xl bg-principal px-6 py-3 text-white font-bold hover:bg-principal/90 transition-all shadow-md w-full md:w-auto"}>
+                  <a href={evento.href} target="_blank" rel="noopener noreferrer" className={evento.celebrado ? `${secondaryButton} gap-2` : "inline-flex items-center justify-center gap-2 rounded-xl bg-principal px-6 py-3 text-white text-tarjeta font-bold hover:bg-principal/90 transition-all shadow-md w-full md:w-auto"}>
                     {evento.celebrado ? content.eventsPastCta : content.eventsFeaturedCta}
                     <ArrowRight size={18} aria-hidden="true" />
                   </a>

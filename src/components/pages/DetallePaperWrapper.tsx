@@ -162,7 +162,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                         href={traslationPaperUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full text-center px-6 py-3 border border-neutral-300 dark:border-white/15 rounded-md font-sans text-xs uppercase  font-bold hover:bg-principal hover:text-white dark:hover:bg-principal dark:hover:text-white transition-all duration-200 cursor-pointer"
+                        className="w-full text-center px-6 py-3 border border-neutral-300 dark:border-white/15 rounded-md font-sans text-sm uppercase  font-bold hover:bg-principal hover:text-white dark:hover:bg-principal dark:hover:text-white transition-all duration-200 cursor-pointer"
                       >
                         {t.biblioteca.traslationPaperUrl}
                       </a>
@@ -172,7 +172,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                         href={originalPaperUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full text-center px-6 py-3 border border-neutral-300 dark:border-white/15 rounded-md font-sans text-xs uppercase font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-200 cursor-pointer"
+                        className="w-full text-center px-6 py-3 border border-neutral-300 dark:border-white/15 rounded-md font-sans text-sm uppercase font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-200 cursor-pointer"
                       >
                         {t.biblioteca.originalPaper}
                       </a>
@@ -182,7 +182,7 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                   {/* Autores Originales */}
                   {originalAuthors && originalAuthors.length > 0 && (
                     <div className="pt-4 border-t border-neutral-200 dark:border-white/15 font-sans">
-                      <h6 className="text-xs uppercase font-bold text-neutral-600 dark:text-neutral-400 mb-1 ">
+                      <h6 className="text-sm uppercase font-bold text-neutral-600 dark:text-neutral-400 mb-1 ">
                         {t.biblioteca.originalAuthors}
                       </h6>
                       <p className="text-sm font-medium text-secundarios-dark dark:text-secundarios-light">
@@ -194,14 +194,14 @@ const DetallePaperWrapper: React.FC<DetallePaperWrapperProps> = ({ lang, paper, 
                   {/* Palabras clave (Keywords) */}
                   {keywords && keywords.length > 0 && (
                     <div className="pt-4 border-t border-neutral-200 dark:border-white/15 font-sans">
-                      <h6 className="text-xs uppercase font-bold text-neutral-600 dark:text-neutral-400 mb-3">
+                      <h6 className="text-sm uppercase font-bold text-neutral-600 dark:text-neutral-400 mb-3">
                         {t.biblioteca.keywords}
                       </h6>
                       <div className="flex flex-wrap gap-2">
                         {keywords.map((keyword, idx) => (
                           <span
                             key={idx}
-                            className="font-sans text-xs text-neutral-600 dark:text-neutral-400 uppercase "
+                            className="font-sans text-sm text-neutral-600 dark:text-neutral-400 uppercase "
                           >
                             {keyword}
                             {idx < keywords.length - 1 && " •"}

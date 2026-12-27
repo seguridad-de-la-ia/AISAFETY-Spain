@@ -39,13 +39,14 @@ Meanwhile, the decisions that affect us are made in Spanish. In May 2027, the UN
 
 [iaS](/en) was founded in February 2026 to change that. It started with no funding, no office and no paid staff, and with a simple idea: if the knowledge exists in Spanish and someone puts it in front of decision-makers, decisions improve. Since then it has organized 21 events, with 1,092 people registered from 22 countries, and brought together 70 people at its first in-person event, with BlueDot Impact, at Celonis's offices in Madrid. Attendees rate it 4.6 out of 5, and one in three comes back.
 
-We work along three paths at once, so that none depends on the others:
+We work along four paths at once, so that none depends on the others:
 
 - **Open knowledge in Spanish**, which we keep expanding whatever happens.
 - **Information, training and public debate**, with our weekly newsletter, Semana iaS, alongside universities, the press, our network in Buenos Aires, Mexico and Colombia, and courses in Spanish.
 - **Dialogue with the institutions that decide**: the Spanish Government, the Spanish Parliament and Spain's positions in the European Union and at the UN.
+- **Spanish-speaking network**: we connect AI safety groups across Spain, Latin America and the United States.
 
-iaS is independent and non-partisan: we engage with every parliamentary group.
+iaS is independent and non-partisan: we take the same message to every party.
 
 Today we do this with a volunteer team: Semana iaS every week, events, translations and a website with all the material openly available. The next step is to scale it up: informing more people in Spanish, faster, including the 44.9 million Spanish speakers in the United States, calling for the development of the most advanced AI to be halted until it can be shown to be safe, and bringing that support into government offices and newsrooms. That needs dedicated people, and that is why we are seeking support.
 

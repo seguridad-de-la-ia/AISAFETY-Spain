@@ -9,6 +9,19 @@ Copia del documento «Kit de marca y guía de estilos visuales». Quien cambie e
 | Títulos | Overpass, sans-serif | Títulos (H1-H6), encabezados y elementos de interfaz destacados |
 | Cuerpo | Alegreya, serif | Párrafos continuos, bajadas, textos descriptivos y notas de menor tamaño |
 
+Tamaños (móvil → ordenador), definidos una sola vez en `src/styles/global.css`. No se ponen a mano en los componentes:
+
+| Texto | Tamaño | Clase |
+| --- | --- | --- |
+| Título de página | 32 → 48 px | `text-pagina` |
+| Título de sección | 28 → 36 px | `text-seccion` |
+| Subtítulo | 19 → 22 px | `text-subtitulo` |
+| Título de tarjeta | 19 → 20 px | `text-tarjeta` |
+| Párrafo | 18 px | `text-parrafo` |
+| Notas y etiquetas | 14 px | `text-sm` |
+
+Excepciones: el titular de la portada, las cifras grandes, la franja de ponentes de la portada y los títulos de los documentos largos (24 → 30 px).
+
 ## Paleta de colores
 
 | Categoría | Color | Código | Aplicación y rol |

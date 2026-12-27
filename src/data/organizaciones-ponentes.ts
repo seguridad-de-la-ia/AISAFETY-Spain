@@ -39,7 +39,7 @@ import logoUniandes from '@assets/ponentes/uniandes.webp';
 import logoUNAM from '@assets/ponentes/unam.webp';
 import logoUPY from '@assets/ponentes/upy.webp';
 
-// `enPortada: false` en las que la portada ya muestra (patrocinio y franja de la Red), para no repetirlas.
+// `enPortada: false` en las que la portada ya muestra (BlueDot y franja de la Red), para no repetirlas.
 export const organizacionesPonentes: { nombre: string; logo: ImageMetadata; enPortada?: boolean }[] = [
   { nombre: 'Apart Research', logo: logoApart },
   { nombre: 'OpenAI', logo: logoOpenAI },
