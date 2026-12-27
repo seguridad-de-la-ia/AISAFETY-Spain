@@ -30,7 +30,7 @@ export type GrupoHub = 'espanol' | 'mundo';
 
 // `text` es también el texto alternativo del logo. En «espanol», de norte a sur.
 // CHAIS no publica su logo como archivo: el suyo se ha montado con el símbolo de su web y «CHAIS» en Plus Jakarta Sans, su tipografía.
-// BlueDot no está: aparece como patrocinador en la portada.
+// BlueDot no está: aparece como colaborador en la portada.
 export const hubs: { grupo: GrupoHub; href: string; text: string; logo: any; logoWhite: any }[] = [
   { grupo: 'espanol', href: 'https://www.aismx.org/', text: 'AI Safety México', logo: logoMEXICO, logoWhite: logoMEXICOWhite },
   { grupo: 'espanol', href: 'https://aisafetycolombia.org/', text: 'AI Safety Colombia', logo: logoColombia, logoWhite: logoColombiawhite },

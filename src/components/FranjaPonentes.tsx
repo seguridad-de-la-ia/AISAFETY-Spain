@@ -9,7 +9,7 @@ type Language = 'es' | 'en';
 
 interface FranjaPonentesProps {
     lang: Language;
-    // En la portada se quitan las que ya aparecen en el patrocinio y en la franja de la Red
+    // En la portada se quitan las que ya aparecen en la franja de BlueDot y en la franja de la Red
     portada?: boolean;
     // Dentro de la franja de credibilidad bajo la cabecera: sin título propio (lo pone la franja), logos en gris y más bajos
     enFranja?: boolean;
@@ -40,7 +40,7 @@ const FranjaPonentes: React.FC<FranjaPonentesProps> = ({ lang, portada = false, 
                 <span className="flex h-14 w-14 md:h-16 md:w-16 items-center justify-center rounded-xl bg-white p-1.5 shadow-anthro-subtle">
                     <img src={o.logo.src} width={160} height={160} alt="" decoding="async" className="h-full w-full object-contain" />
                 </span>
-                <span className="font-sans text-xs md:text-sm font-semibold leading-tight text-secundarios-dark/80 dark:text-secundarios-light/80 text-balance">{o.nombre}</span>
+                <span className="font-sans text-sm font-semibold leading-tight text-secundarios-dark/80 dark:text-secundarios-light/80 text-balance">{o.nombre}</span>
             </li>
         ));
 
@@ -70,7 +70,7 @@ const FranjaPonentes: React.FC<FranjaPonentesProps> = ({ lang, portada = false, 
 
     return (
         <div className="text-center">
-            <p className={`!font-sans font-semibold !mb-6 text-secundarios-dark dark:text-secundarios-light ${portada ? 'text-left !text-xl md:!text-2xl' : '!text-base md:!text-lg'}`}>{titulo ?? t.title}</p>
+            <p className={`!font-sans font-semibold !mb-6 text-secundarios-dark dark:text-secundarios-light ${portada ? 'text-left !text-subtitulo' : '!text-parrafo'}`}>{titulo ?? t.title}</p>
             <div className={`franja-logos${pausada ? ' is-paused' : ''}`}>
                 <ul className="franja-logos-pista" style={{ '--franja-duracion': `${organizaciones.length * 2.5}s` } as React.CSSProperties}>
                     {elementos(false)}
@@ -82,7 +82,7 @@ const FranjaPonentes: React.FC<FranjaPonentesProps> = ({ lang, portada = false, 
                 type="button"
                 onClick={() => setPausada((v) => !v)}
                 aria-pressed={pausada}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-secundarios-dark/20 dark:border-secundarios-light/30 px-3 py-1 font-sans text-xs font-semibold text-secundarios-dark dark:text-secundarios-light hover:border-principal hover:text-principal transition-colors"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-secundarios-dark/20 dark:border-secundarios-light/30 px-3 py-1 font-sans text-sm font-semibold text-secundarios-dark dark:text-secundarios-light hover:border-principal hover:text-principal transition-colors"
             >
                 {pausada ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
                 {pausada ? t.play : t.pause}

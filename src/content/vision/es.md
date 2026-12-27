@@ -37,15 +37,16 @@ En julio de 2026, un panel de cuarenta científicos convocado por la ONU llegó 
 
 Mientras tanto, las decisiones que nos afectan se toman en español. La ONU celebrará en Nueva York, en mayo de 2027, la segunda sesión de su Diálogo Global sobre gobernanza de la IA, copresidido por San Cristóbal y Nieves y la República de Corea. Y de Ciudad de México a Madrid y Malabo, quienes preparan esas decisiones apenas encuentran en su lengua el conocimiento que necesitan para tomarlas bien: de los grandes informes internacionales solo existe en español el resumen.
 
-[iaS](/) nació en febrero de 2026 para cambiar eso. Empezó sin financiación, sin oficina y sin personal remunerado, con una idea sencilla: si el conocimiento existe en español y alguien lo pone delante de quien decide, las decisiones mejoran. Desde entonces ha organizado 21 eventos, con 1092 personas inscritas de 22 países, y reunió a 70 personas en su primer encuentro presencial, junto a BlueDot Impact, en la sede de Celonis en Madrid. Quienes asisten lo valoran con un 4,6 sobre 5, y una de cada tres personas vuelve.
+[iaS](/) ha nacido en febrero de 2026 para cambiar eso. Ha empezado sin financiación, sin oficina y sin personal remunerado, con una idea sencilla: si el conocimiento existe en español y alguien lo pone delante de quien decide, las decisiones mejoran. Desde entonces ha organizado 21 eventos, con 1092 personas inscritas de 22 países, y ha reunido a 70 personas en su primer encuentro presencial, junto a BlueDot Impact, en la sede de Celonis en Madrid. Quienes asisten lo valoran con un 4,6 sobre 5, y una de cada tres personas vuelve.
 
-Trabajamos por tres caminos a la vez, para que ninguno dependa de los demás:
+Trabajamos por cuatro vías a la vez, para que ninguna dependa de las demás:
 
 - **Conocimiento abierto en español**, que seguimos ampliando pase lo que pase.
 - **Información, formación y debate público**, con nuestro boletín semanal, Semana iaS, junto a las universidades, la prensa, nuestra red en Buenos Aires, México y Colombia, y los cursos en español.
 - **Diálogo con las instituciones que deciden**: el Gobierno, las Cortes y las posiciones españolas en la Unión Europea y en la ONU.
+- **Red hispanohablante**: conectamos a grupos de seguridad de la IA de España, Latinoamérica y Estados Unidos.
 
-iaS es independiente y no partidista: dialogamos con todos los grupos parlamentarios.
+iaS es independiente y no partidista: llevamos el mismo mensaje a todos los partidos.
 
 Hoy lo hacemos con un equipo voluntario: Semana iaS cada semana, encuentros, traducciones y una web con todo el material en abierto. El paso siguiente es llevarlo a escala: informar en español a más gente y más deprisa, también a los 44,9 millones de hispanohablantes de Estados Unidos, pedir que se frene el desarrollo de la IA más avanzada hasta que se pueda demostrar que es segura y llevar ese respaldo a los despachos y a las redacciones. Para eso necesitamos personas dedicadas, y buscamos apoyo.
 

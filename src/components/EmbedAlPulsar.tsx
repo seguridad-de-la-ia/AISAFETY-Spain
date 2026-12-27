@@ -83,7 +83,7 @@ const EmbedAlPulsar: React.FC<EmbedAlPulsarProps> = ({ lang, proveedor, src, tit
       </div>
 
       {!cargado && (
-        <p className="!mt-3 !mb-0 !opacity-100 !font-sans !text-xs !leading-snug text-secundarios-dark/80 dark:text-secundarios-light/80">
+        <p className="!mt-3 !mb-0 !opacity-100 !font-sans !text-sm !leading-snug text-secundarios-dark/80 dark:text-secundarios-light/80">
           {textos.aviso}{' '}
           <a href={`${langPrefix}/cookies`} className="font-semibold text-principal-texto hover:underline">
             {embedsAlPulsar.masInfo[lang]}

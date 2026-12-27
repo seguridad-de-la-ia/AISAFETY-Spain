@@ -57,7 +57,7 @@ const BibliotecaHub: React.FC<BibliotecaHubProps> = ({ lang, papers, fichas }) =
       {texto}
     </button>
   );
-  const tituloApartado = '!text-3xl md:!text-4xl !mb-6 text-secundarios-dark dark:text-secundarios-light';
+  const tituloApartado = '!text-seccion !mb-6 text-secundarios-dark dark:text-secundarios-light';
 
   const openModal = () => {
     setShowModal(true);

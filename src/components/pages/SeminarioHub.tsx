@@ -77,7 +77,7 @@ const SeminarioHub: React.FC<SeminarioHubProps> = ({ lang }) => {
         {/* Próxima sesión con fecha y hora, antes del archivo: quien llega ve primero lo que viene. Solo si ya está en Luma */}
         {sesiones.length > 0 && (
           <section className="max-w-2xl mx-auto pt-10 md:pt-12">
-            <h2 className="font-sans font-bold !text-xl md:!text-2xl text-secundarios-dark dark:text-secundarios-light !mb-4">
+            <h2 className="font-sans font-bold !text-seccion text-secundarios-dark dark:text-secundarios-light !mb-4">
               {lang === 'es' ? 'Próxima sesión' : 'Next session'}
             </h2>
             <ProximosEventos lang={lang} campana="seminario" lista={sesiones} limite={1} datosEstructurados />
@@ -100,7 +100,7 @@ const SeminarioHub: React.FC<SeminarioHubProps> = ({ lang }) => {
         {/* Del seminario al curso */}
         <section className="max-w-6xl mx-auto mb-16 md:mb-24 rounded-[28px] p-8 md:p-12 suave-naranja dark:border dark:border-white/15 dark:bg-white/5 md:flex md:items-center md:justify-between md:gap-12">
           <div>
-            <h2 className="!text-2xl md:!text-4xl !leading-tight !mt-0 !mb-3 text-balance">{lang === 'es' ? '¿Quieres ir más allá? Haz el curso, en español de principio a fin' : 'Want to go further? Take the course, in Spanish from start to finish'}</h2>
+            <h2 className="!text-seccion !leading-tight !mt-0 !mb-3 text-balance">{lang === 'es' ? '¿Quieres ir más allá? Haz el curso, en español de principio a fin' : 'Want to go further? Take the course, in Spanish from start to finish'}</h2>
             <p className="!mb-0">{lang === 'es' ? 'AGI Strategy, de BlueDot Impact: lo lees, lo trabajas y lo debates en tu idioma. Cinco semanas, en línea y gratis.' : 'AGI Strategy, by BlueDot Impact: you read, work and discuss in Spanish. Five weeks, online and free.'}</p>
           </div>
           <a href={lang === 'es' ? '/curso-estrategia-agi' : '/en/curso-estrategia-agi'} className="mt-6 md:mt-0 inline-flex shrink-0 items-center rounded-2xl bg-principal px-6 py-3 font-sans text-[1.1875rem] font-bold text-white no-underline hover:opacity-90">{lang === 'es' ? 'Ver el curso' : 'See the course'}</a>
@@ -108,7 +108,7 @@ const SeminarioHub: React.FC<SeminarioHubProps> = ({ lang }) => {
 
         {/* Cierre: suscribirse al calendario de Luma o a la newsletter */}
         <section className="max-w-2xl mx-auto mb-16 md:mb-24 text-center">
-          <h2 className="font-sans font-bold text-2xl md:text-3xl text-secundarios-dark dark:text-secundarios-light mb-3">
+          <h2 className="font-sans font-bold !text-seccion text-secundarios-dark dark:text-secundarios-light mb-3">
             {lang === 'es' ? 'No te pierdas la próxima charla' : "Don't miss the next talk"}
           </h2>
           <p className="text-lg text-secundarios-dark/80 dark:text-secundarios-light/80 mb-8">

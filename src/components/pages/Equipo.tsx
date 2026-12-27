@@ -6,7 +6,8 @@ import { translations } from '@locales/translations';
 import { equipoContent, miembrosEquipo, nombreVisible, type MiembroEquipo } from '@data/equipo';
 import { parseText } from '@utils/parseText';
 import { voluntariadoContent, rutaPuesto } from '@data/voluntariado';
-import { FaLinkedin, FaGlobe } from "react-icons/fa";
+import EnlacesPersona from '@components/EnlacesPersona';
+import { FaLinkedin } from 'react-icons/fa';
 
 type Language = 'es' | 'en';
 
@@ -24,7 +25,7 @@ const iniciales = (nombre: string) =>
   nombre.split(' ').map((p) => p[0]).slice(0, 2).join('');
 
 // Título pequeño de cada grupo (Coordinación, Voluntariado).
-const tituloGrupo = '!font-sans !text-xs !font-bold uppercase !tracking-widest !mb-6 text-secundarios-dark/80 dark:text-secundarios-light/80';
+const tituloGrupo = '!font-sans !text-sm !font-bold uppercase !tracking-widest !mb-6 text-secundarios-dark/80 dark:text-secundarios-light/80';
 
 // Ficha de una persona del equipo; el nombre es h3 bajo el título de su grupo.
 // Cada ficha lleva un ancla con el nombre (/equipo#eduardo-mignot) para poder enlazarla desde otras páginas.
@@ -53,33 +54,10 @@ const FichaPersona: React.FC<{ persona: MiembroEquipo; lang: Language }> = ({ pe
       )}
     </div>
     <div className="mt-4 flex items-start justify-between gap-2">
-      <h3 className="!font-sans !text-lg !font-bold !leading-snug text-secundarios-dark dark:text-white">
+      <h3 className="!font-sans !text-tarjeta !font-bold !leading-snug text-secundarios-dark dark:text-white">
         {nombreVisible(persona, lang)}
       </h3>
-      <div className="shrink-0 -mr-1 flex items-center">
-        {persona.web && (
-          <a
-            href={persona.web}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Web · ${nombreVisible(persona, lang)}`}
-            className="p-1 text-secundarios-dark/80 dark:text-secundarios-light/80 hover:text-principal dark:hover:text-principal transition-colors"
-          >
-            <FaGlobe className="w-5 h-5" />
-          </a>
-        )}
-        {persona.linkedin && (
-          <a
-            href={persona.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`LinkedIn · ${nombreVisible(persona, lang)}`}
-            className="p-1 text-secundarios-dark/80 dark:text-secundarios-light/80 hover:text-principal dark:hover:text-principal transition-colors"
-          >
-            <FaLinkedin className="w-5 h-5" />
-          </a>
-        )}
-      </div>
+      <EnlacesPersona persona={persona} lang={lang} />
     </div>
     <p className="mt-1 text-sm leading-snug text-secundarios-dark/80 dark:text-secundarios-light/80">
       {persona.cargo[lang]}

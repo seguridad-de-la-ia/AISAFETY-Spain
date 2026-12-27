@@ -40,7 +40,7 @@ export interface GuiaFiestasContent {
   fuentesTitulo: string;
   charla: { titulo: string; texto: string; enlace: string; tituloVideo: string };
   quienTitulo: string;
-  patrocinio: string;
+  colaboracion: string;
   quien: { titulo: string; texto: string }[];
   fuentes: { texto: string; url: string }[];
 }
@@ -228,7 +228,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       tituloVideo: 'Guillem Bas: monitorear los riesgos de la IA a través de evidencia pública (vídeo de YouTube)',
     },
     quienTitulo: 'Quién está detrás de esta guía',
-    patrocinio: 'Con el patrocinio de',
+    colaboracion: 'Con la colaboración de',
     quien: [
       {
         titulo: 'Qué hacemos',
@@ -236,7 +236,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
       {
         titulo: 'Con quién trabajamos',
-        texto: 'Con el patrocinio de BlueDot Impact, iaS sostiene [los únicos seminarios de BlueDot Impact en habla hispana](/seminario-bluedot-impact), en los que han dado charlas personas con trayectoria en OpenAI, MIRI, Future of Life Institute, Center for AI Safety o Apart Research, y trabajamos estrechamente con [la red](/red) de México, Colombia, Perú, Chile y Buenos Aires.',
+        texto: 'Con la colaboración de BlueDot Impact, iaS sostiene [los únicos seminarios de BlueDot Impact en habla hispana](/seminario-bluedot-impact), en los que han dado charlas personas con trayectoria en OpenAI, MIRI, Future of Life Institute, Center for AI Safety o Apart Research, y trabajamos estrechamente con [la red](/red) de México, Colombia, Perú, Chile y Buenos Aires.',
       },
       {
         titulo: 'Por qué importa',
@@ -421,7 +421,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       tituloVideo: 'Guillem Bas: monitoring AI risks through public evidence (YouTube video, in Spanish)',
     },
     quienTitulo: 'Who is behind this guide',
-    patrocinio: 'Sponsored by',
+    colaboracion: 'In collaboration with',
     quien: [
       {
         titulo: 'What we do',
@@ -429,7 +429,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
       {
         titulo: 'Who we work with',
-        texto: 'Sponsored by BlueDot Impact, iaS runs BlueDot Impact’s only Spanish-speaking seminars: [BlueDot Impact Seminar](/seminario-bluedot-impact). Speakers there have come from OpenAI, MIRI, the Future of Life Institute, the Center for AI Safety and Apart Research, and we work closely with [the network](/red) in Mexico, Colombia, Peru, Chile and Buenos Aires.',
+        texto: 'In collaboration with BlueDot Impact, iaS runs BlueDot Impact’s only Spanish-speaking seminars: [BlueDot Impact Seminar](/seminario-bluedot-impact). Speakers there have come from OpenAI, MIRI, the Future of Life Institute, the Center for AI Safety and Apart Research, and we work closely with [the network](/red) in Mexico, Colombia, Peru, Chile and Buenos Aires.',
       },
       {
         titulo: 'Why it matters',

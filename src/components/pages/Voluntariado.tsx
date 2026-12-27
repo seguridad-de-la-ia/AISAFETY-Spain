@@ -51,8 +51,8 @@ export const ConEnlaces: React.FC<{ texto: string; lang: Language }> = ({ texto,
   </>
 );
 
-export const tituloSeccion = '!text-3xl md:!text-5xl !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light';
-export const subtitulo = '!font-sans !text-xs !font-bold uppercase !tracking-widest !mb-4 text-secundarios-dark/80 dark:text-secundarios-light/80';
+export const tituloSeccion = '!text-seccion !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light';
+export const subtitulo = '!font-sans !text-sm !font-bold uppercase !tracking-widest !mb-4 text-secundarios-dark/80 dark:text-secundarios-light/80';
 export const textoBase = 'font-serif text-lg leading-relaxed text-secundarios-dark dark:text-secundarios-light';
 
 export const BotonFormulario: React.FC<{ texto: string; href?: string }> = ({ texto, href = formularioVoluntariado }) => (
@@ -72,7 +72,7 @@ export const BandaNingunPuesto: React.FC<{ lang: Language }> = ({ lang }) => {
   return (
     <section className="suave-naranja texto-claro-a-negro dark:bg-secundarios-dark dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
       <div className="max-w-4xl mx-auto px-6 md:px-12 lg:px-8 text-center">
-        <h2 className="!text-3xl md:!text-5xl !leading-tight text-balance !text-white mb-6">{c.bandaTitulo}</h2>
+        <h2 className="!text-seccion !leading-tight text-balance !text-white mb-6">{c.bandaTitulo}</h2>
         <p className="font-serif text-lg text-white/90 mb-8">{c.bandaTexto}</p>
         <BotonFormulario texto={c.botonFormulario} href={formularioConPuesto('Ninguno en concreto')} />
       </div>
@@ -119,7 +119,7 @@ const Voluntariado: React.FC<VoluntariadoProps> = ({ lang }) => {
               aria-label={c.puestosAbiertos}
               className="rounded-anthro border border-secundarios-gray dark:border-white/15 bg-white/90 dark:bg-secundarios-dark/85 backdrop-blur p-6 text-white shadow-anthro-elevated"
             >
-              <p className="!font-sans !text-xs !font-bold uppercase !tracking-widest !text-white/70 !mb-4">{c.puestosAbiertos}</p>
+              <p className="!font-sans !text-sm !font-bold uppercase !tracking-widest !text-white/70 !mb-4">{c.puestosAbiertos}</p>
               <ul className="space-y-3">
                 {c.puestos.map((p) => (
                   <li key={p.id}>
@@ -191,7 +191,7 @@ const Voluntariado: React.FC<VoluntariadoProps> = ({ lang }) => {
                     href={rutaPuesto(p.id, lang)}
                     className="group block no-underline rounded-anthro border border-secundarios-dark/10 dark:border-white/10 bg-white dark:bg-secundarios-dark p-6 md:p-8 shadow-anthro-subtle transition hover:-translate-y-0.5 hover:shadow-anthro-elevated"
                   >
-                    <span className="block font-sans font-bold text-2xl md:text-3xl leading-tight text-secundarios-dark dark:text-secundarios-light group-hover:text-principal-texto">
+                    <span className="block font-sans font-bold text-tarjeta leading-tight text-secundarios-dark dark:text-secundarios-light group-hover:text-principal-texto">
                       {p.titulo}
                     </span>
                     <span className="mt-2 block font-sans font-semibold text-secundarios-dark/80 dark:text-secundarios-light/80">

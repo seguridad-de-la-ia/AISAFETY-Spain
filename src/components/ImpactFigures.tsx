@@ -67,7 +67,7 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ figure, duration = 15
   }, [target, duration]);
 
   return (
-    <div ref={containerRef} className="text-4xl md:text-5xl font-black text-secundarios-dark dark:text-secundarios-light">
+    <div ref={containerRef} className="text-4xl xl:text-5xl font-black text-secundarios-dark dark:text-secundarios-light">
       {prefix}
       {figure.locale ? new Intl.NumberFormat(figure.locale).format(displayValue) : displayValue}
       {suffix && suffix !== 'M' && <sup>{suffix}</sup>}
@@ -123,7 +123,7 @@ const FadeInMilestone: React.FC<FadeInMilestoneProps> = ({ figure, delay = 0 }) 
   return (
     <div
       ref={ref}
-      className={`text-4xl md:text-5xl font-black text-secundarios-dark dark:text-secundarios-light transform transition-all duration-700 ${
+      className={`text-4xl xl:text-5xl font-black text-secundarios-dark dark:text-secundarios-light transform transition-all duration-700 ${
         isVisible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4'
       }`}
     >

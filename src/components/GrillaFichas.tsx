@@ -16,7 +16,7 @@ const GrillaFichas: React.FC<{ fichas: FichaEntry[]; lang: Language; t: any }> =
         key={id}
         className="group relative border border-neutral-300 dark:border-white/15 rounded-md p-6 md:p-8 flex flex-col bg-white dark:bg-white/5 shadow-sm hover:shadow-lg transition-all focus-within:ring-2 focus-within:ring-principal"
       >
-        <p className="!font-sans !text-xs !leading-normal !mb-4 uppercase text-neutral-600 dark:text-neutral-300">
+        <p className="!font-sans !text-sm !leading-normal !mb-4 uppercase text-neutral-600 dark:text-neutral-300">
           <span className="font-bold text-principal-texto">{t.biblioteca.tipos.ficha}</span> • {data.numero}
         </p>
         <h3 className="como-h4 !mb-4" lang="es">

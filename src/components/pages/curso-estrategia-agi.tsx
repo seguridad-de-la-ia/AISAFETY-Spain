@@ -78,7 +78,7 @@ const Columnas: React.FC<{ items: readonly { titulo: string; texto: string }[] }
         key={item.titulo}
         className={`lg:px-8 ${i > 0 ? 'border-t lg:border-t-0 lg:border-l border-secundarios-dark/20 dark:border-white/20 pt-8 lg:pt-0' : 'lg:pl-0'}`}
       >
-        <div className="font-sans font-bold text-2xl md:text-3xl leading-tight mb-3 text-secundarios-dark dark:text-secundarios-light">
+        <div className="font-sans font-bold text-tarjeta leading-tight mb-3 text-secundarios-dark dark:text-secundarios-light">
           {item.titulo}
         </div>
         <p className="font-serif text-lg text-secundarios-dark/80 dark:text-secundarios-light/80 leading-relaxed">{item.texto}</p>
@@ -87,7 +87,7 @@ const Columnas: React.FC<{ items: readonly { titulo: string; texto: string }[] }
   </div>
 );
 
-const tituloSeccion = '!text-3xl md:!text-5xl !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light';
+const tituloSeccion = '!text-seccion !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light';
 
 const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
   const content = cursoEstrategiaAgiContent[lang];
@@ -117,7 +117,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
             <div>
               {/* Logo de BlueDot (blanco: la portada es oscura en los dos modos). El SVG trae margen transparente (lienzo 261×101), que se compensa con margen negativo, como en la portada de la web */}
               <a href={CURSO_BLUEDOT} target="_blank" rel="noopener noreferrer" className="mb-8 inline-flex flex-col items-start gap-1 no-underline transition-opacity hover:opacity-80">
-                <span className="font-sans text-xs font-bold uppercase tracking-[0.12em] text-white/70">{content.curriculoDe}</span>
+                <span className="font-sans text-sm font-bold uppercase tracking-[0.12em] text-white/70">{content.curriculoDe}</span>
                 <img src={logoBlueDot.src} alt="BlueDot Impact" width={261} height={101} className="w-[200px] h-auto -my-[24px] -mx-[11px] dark:hidden" />
                 <img src={logoBlueDotBlanco.src} alt="BlueDot Impact" width={261} height={101} className="w-[200px] h-auto -my-[24px] -mx-[11px] hidden dark:block" />
               </a>
@@ -198,7 +198,7 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
               {content.pasos.map((paso, idx) => (
                 <li key={paso.titulo}>
                   <div className="font-sans text-sm text-secundarios-dark/80 dark:text-secundarios-light/80 mb-1">{paso.etiqueta}</div>
-                  <div className="font-sans font-bold text-2xl md:text-3xl leading-tight mb-3 text-secundarios-dark dark:text-secundarios-light">{paso.titulo}</div>
+                  <div className="font-sans font-bold text-tarjeta leading-tight mb-3 text-secundarios-dark dark:text-secundarios-light">{paso.titulo}</div>
                   <p className="font-serif text-lg text-secundarios-dark/80 dark:text-secundarios-light/80 leading-relaxed">{paso.texto}</p>
                   {idx === 1 && (
                     <div className="mt-8">
@@ -265,14 +265,14 @@ const CursoEstrategiaAgi: React.FC<CursoEstrategiaAgiProps> = ({ lang }) => {
             </ul>
           </div>
           {/* Crédito de las fotos que exigen las licencias CC BY */}
-          <div className="mt-10 lg:ml-[calc(33.333%+1rem)] font-sans text-xs text-secundarios-dark/80 dark:text-secundarios-light/80">{content.creditoFotos}</div>
+          <div className="mt-10 lg:ml-[calc(33.333%+1rem)] font-sans text-sm text-secundarios-dark/80 dark:text-secundarios-light/80">{content.creditoFotos}</div>
         </section>
 
         {/* Franja oscura con la llamada a inscribirse */}
         <section className="suave-naranja texto-claro-a-negro dark:bg-secundarios-dark dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
           <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 text-center">
             <p className="font-sans text-white/80 mb-4">{content.bandaEyebrow}</p>
-            <h2 className="!text-3xl md:!text-5xl !leading-tight text-balance !text-white mb-8">{content.bandaTitle}</h2>
+            <h2 className="!text-seccion !leading-tight text-balance !text-white mb-8">{content.bandaTitle}</h2>
             <ProximaCohorte texto={textoCohorte} oscuro centrado />
             <div className="mt-6">
               <OpcionIngles texto={content.opcionIngles} oscuro />

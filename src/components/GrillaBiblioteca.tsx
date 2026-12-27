@@ -56,11 +56,11 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
                     {/* Encabezado: Etiquetas (máximo 2) + Botón con Flecha */}
                     <div className="flex justify-between items-start mb-4 gap-2">
                       <div className="flex flex-wrap gap-2">
-                        <span className="font-sans text-xs font-bold text-principal-texto uppercase">{t.biblioteca.tipos.editorial} •</span>
+                        <span className="font-sans text-sm font-bold text-principal-texto uppercase">{t.biblioteca.tipos.editorial} •</span>
                         {keywords.slice(0, 2).map((keyword, idx) => (
                           <span 
                             key={idx}
-                            className="font-sans text-xs text-neutral-600 dark:text-neutral-300 uppercase"
+                            className="font-sans text-sm text-neutral-600 dark:text-neutral-300 uppercase"
                           >
                             {keyword}
                             {idx < Math.min(keywords.length, 2) - 1 && " •"}
@@ -95,7 +95,7 @@ const GrillaBiblioteca: React.FC<GrillaBibliotecaProps> = ({ papers, lang, t }) 
                   </div>
 
                   {/* Traductores / Escritores */}
-                  <div className="border-t border-neutral-100 dark:border-white/15 pt-3 mt-3 text-xs text-neutral-600 dark:text-neutral-300 space-y-1">
+                  <div className="border-t border-neutral-100 dark:border-white/15 pt-3 mt-3 text-sm text-neutral-600 dark:text-neutral-300 space-y-1">
                     <p>
                       <strong>{t.biblioteca.writtenBy}:</strong> {writtenBy}
                     </p>

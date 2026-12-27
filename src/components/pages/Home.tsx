@@ -23,7 +23,7 @@ import MapaHispanohablante from '@components/MapaHispanohablante';
 import { voluntariadoContent, rutaPuesto } from '@data/voluntariado';
 import ProximosEventos, { eventos, vigentes, inscripcionAbierta, nombreDe, conUtm, claseDistintivo } from '@components/ProximosEventos';
 
-// --- Import assets (logo del patrocinador; los de la red están en src/data/red.ts) ---
+// --- Import assets (logo de BlueDot; los de la red están en src/data/red.ts) ---
 import logoBlueDot from '@assets/logos__bluedot_impact.svg';
 import logoBlueDotWhite from '@assets/logos__bluedot_impact_white.svg';
 import { enlaceBluedot } from '@utils/enlaceBluedot';
@@ -34,7 +34,7 @@ type Language = 'es' | 'en';
 
 // Sistema de la portada: todas las secciones comparten el mismo ancho (el de <Section>), el mismo borde izquierdo
 // y el mismo encabezado (título grande en tinta, enlace secundario a la derecha). El naranja queda para la acción.
-export const tituloSeccion = "!text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] !leading-tight !mb-0 !font-bold text-secundarios-dark dark:text-secundarios-light text-balance";
+export const tituloSeccion = "!text-seccion !leading-tight !mb-0 !font-bold text-secundarios-dark dark:text-secundarios-light text-balance";
 export const tarjeta = "rounded-[28px] suave-gris dark:border dark:border-secundarios-light/15 dark:bg-white/5";
 
 const EncabezadoSeccion: React.FC<{ titulo: string; enlace?: { href: string; texto: string; externo?: boolean }; children?: React.ReactNode }> = ({ titulo, enlace, children }) => (
@@ -134,7 +134,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
             />
             
             <main>
-            {/* 1. HERO SECTION + franja de patrocinio: juntos ocupan la primera pantalla */}
+            {/* 1. HERO SECTION + franja de BlueDot: juntos ocupan la primera pantalla */}
             <div className="min-h-[100svh] flex flex-col">
             <Section 
                 id="hero" 
@@ -181,16 +181,16 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                 </div>
             </Section>
 
-            {/* Franja de credibilidad, como la de mentores de SAIGE: quién nos respalda (patrocinio) y de dónde vienen
+            {/* Franja de credibilidad, como la de mentores de SAIGE: quién nos respalda (BlueDot) y de dónde vienen
                 quienes dan las charlas (ponentes). Es la prueba que sostiene la acción de al lado (los eventos), no lleva
                 botón propio. Logo de BlueDot sin recolorear: versión azul en claro y blanca oficial en oscuro; el SVG trae
                 margen transparente (lienzo 261×101), que se compensa con margen negativo */}
             <div className="bg-white dark:bg-[#3b3b3b] border-y border-[#dcdcdc] dark:border-white/10">
-                {/* Jerarquía en dos pisos, también en escritorio: primero el patrocinio (BlueDot), centrado, y debajo los ponentes.
+                {/* Jerarquía en dos pisos, también en escritorio: primero BlueDot, centrado, y debajo los ponentes.
                     Lado a lado competían por la atención */}
                 <div className="max-w-[1100px] mx-auto px-8 py-[clamp(0.9rem,0.5rem+1vw,1.25rem)] bajo:py-[clamp(0.5rem,1.2vh,1.25rem)] flex flex-col items-center gap-[clamp(0.75rem,0.5rem+0.5vw,0.875rem)] bajo:gap-2">
                     <a href={enlaceBluedot('/', 'portada')} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-[clamp(0.35rem,0.2rem+0.5vw,0.5rem)] text-secundarios-dark dark:text-secundarios-light no-underline transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal">
-                        <span className="text-xs font-bold uppercase tracking-[0.12em] opacity-70">{t.hero.sponsoredBy}</span>
+                        <span className="text-xs font-bold uppercase tracking-[0.12em] opacity-70">{t.hero.collaborationWith}</span>
                         <img src={getImageSrc(logoBlueDot)} alt="BlueDot Impact" width={261} height={101} className="w-[300px] md:w-[340px] h-auto -my-[36px] -mx-[16px] md:-my-[41px] md:-mx-[18px] dark:hidden" />
                         <img src={getImageSrc(logoBlueDotWhite)} alt="BlueDot Impact" width={261} height={101} className="w-[300px] md:w-[340px] h-auto -my-[36px] -mx-[16px] md:-my-[41px] md:-mx-[18px] hidden dark:block" />
                     </a>
@@ -212,10 +212,10 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                     <div className="rounded-[28px] suave-naranja text-black dark:bg-principal dark:text-white p-6 sm:p-8 lg:p-12">
                         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-8 mb-6 md:mb-8">
                             <div>
-                                <h2 className={`${tituloSeccion} dark:!text-white !text-[clamp(2rem,1.3rem+2.4vw,3.25rem)]`}>
+                                <h2 className={`${tituloSeccion} dark:!text-white`}>
                                     {lang === 'es' ? 'Te necesitamos' : 'We need you'}
                                 </h2>
-                                {dedicacionComun && <p className="!mt-3 !mb-0 !font-sans font-bold !text-[1.1875rem] md:!text-xl">{dedicacionComun}.</p>}
+                                {dedicacionComun && <p className="!mt-3 !mb-0 !font-sans font-bold !text-tarjeta">{dedicacionComun}.</p>}
                             </div>
                             <a href={lang === 'es' ? '/vacantes' : '/en/open-positions'} className="self-start md:self-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-2xl bg-principal text-white dark:bg-white dark:text-[#ad2f00] font-bold text-[1.1875rem] no-underline hover:opacity-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-principal">
                                 {vacantes.todasLasVacantes} <ArrowRight size={20} aria-hidden="true" />
@@ -334,7 +334,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                     <p>{parseText(t.collaborators.text)}</p>
                 </EncabezadoSeccion>
                 {/* Resumen de la red: logos en franja compacta y enlace a la página «Red» (mapa, países y grupos).
-                    BlueDot no se repite aquí: ya aparece en la franja de patrocinio */}
+                    BlueDot no se repite aquí: ya aparece en la franja de BlueDot */}
                 <FranjaHubs />
             </Section>
 
@@ -350,7 +350,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                     <h3 className="bajada flex-1 !text-secundarios-dark dark:!text-white !mb-0 text-left">
                         {parseText(t.mission.text)}
                     </h3>
-                    <button data-alta onClick={() => openModal('subscribe')} className="shrink-0 px-10 py-4 rounded-xl bg-principal dark:bg-secundarios-light text-white dark:text-secundarios-dark font-bold hover:bg-principal dark:hover:bg-principal dark:hover:text-white transition-all cursor-pointer">
+                    <button data-alta onClick={() => openModal('subscribe')} className="shrink-0 px-10 py-4 rounded-xl bg-principal dark:bg-secundarios-light text-white dark:text-secundarios-dark text-tarjeta font-bold hover:bg-principal dark:hover:bg-principal dark:hover:text-white transition-all cursor-pointer">
                         {t.hero.ctaSecondary}
                     </button>
                 </div>

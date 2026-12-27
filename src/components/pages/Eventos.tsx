@@ -10,6 +10,7 @@ import fotoSala from '@assets/madrid/w4ais-sala-cabecera.webp';
 import fotoGrupo from '@assets/madrid/primer-evento-grupo.webp';
 import fotoCharla from '@assets/madrid/codemeet-sonrisa.webp';
 import fotoBarcelona from '@assets/barcelona/charla-publico.webp';
+import fotoHackaton from '@assets/madrid/apart-global-south-jurado-3x2.webp';
 
 type Language = 'es' | 'en';
 export interface CharlaVista { id: string; titulo: string; nombre: string; imagen: string }
@@ -24,7 +25,7 @@ export const eventosContent = {
     ver: 'Ya puedes ver',
     todas: 'Todas las charlas',
     asi: 'Así son nuestros encuentros',
-    pies: ['Primer encuentro de iaS, en Madrid', 'CodeMeet, en Madrid', 'AI Safety Barcelona'],
+    pies: ['Primer encuentro de iaS, en Madrid', 'CodeMeet, en Madrid', 'AI Safety Barcelona', 'Jurado del Global South AI Safety Hackathon, en línea'],
     altSala: 'Charla de iaS ante una sala llena en Madrid',
   },
   en: {
@@ -36,7 +37,7 @@ export const eventosContent = {
     ver: 'Watch now',
     todas: 'All talks',
     asi: 'What our meetups are like',
-    pies: ['First iaS meetup, in Madrid', 'CodeMeet, in Madrid', 'AI Safety Barcelona'],
+    pies: ['First iaS meetup, in Madrid', 'CodeMeet, in Madrid', 'AI Safety Barcelona', 'Judging the Global South AI Safety Hackathon, online'],
     altSala: 'iaS talk to a full room in Madrid',
   },
 } as const;
@@ -75,7 +76,7 @@ const Eventos: React.FC<{ lang: Language; charlas: CharlaVista[] }> = ({ lang, c
 
           <section className="mt-20 md:mt-24">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="!text-3xl md:!text-4xl !m-0">{c.ver}</h2>
+              <h2 className="!text-seccion !m-0">{c.ver}</h2>
               <a href={`${prefijo}/seminario-bluedot-impact`} className="font-sans text-lg font-bold text-principal-texto underline underline-offset-4">{c.todas}</a>
             </div>
             <ul className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 list-none !p-0 !m-0">
@@ -92,9 +93,9 @@ const Eventos: React.FC<{ lang: Language; charlas: CharlaVista[] }> = ({ lang, c
           </section>
 
           <section className="mt-20 md:mt-24">
-            <h2 className="!text-3xl md:!text-4xl !mt-0 !mb-6">{c.asi}</h2>
-            <div className="grid md:grid-cols-3 gap-5 md:gap-6">
-              {[fotoGrupo, fotoCharla, fotoBarcelona].map((f, i) => (
+            <h2 className="!text-seccion !mt-0 !mb-6">{c.asi}</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+              {[fotoGrupo, fotoCharla, fotoBarcelona, fotoHackaton].map((f, i) => (
                 <figure key={f.src} className="!m-0">
                   <img src={f.src} width={f.width} height={f.height} alt="" loading="lazy" className="aspect-[3/2] w-full rounded-[24px] object-cover" />
                   <figcaption className="mt-3 font-sans text-base font-bold">{c.pies[i]}</figcaption>

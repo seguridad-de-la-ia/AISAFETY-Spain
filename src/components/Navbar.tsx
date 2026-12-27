@@ -190,7 +190,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
                         if (sublink.separator) {
                           // Con título es la cabecera de un grupo («Sede», «Delegaciones»); sin título, una línea.
                           return sublink.title ? (
-                            <div key={idx} className={`px-3 pb-1 ${idx > 0 ? 'mt-2 pt-3 border-t border-secundarios-dark/10 dark:border-secundarios-light/10' : 'pt-1'} font-sans text-[0.6875rem] font-bold uppercase tracking-widest text-label-gray`}>
+                            <div key={idx} className={`px-3 pb-1 ${idx > 0 ? 'mt-2 pt-3 border-t border-secundarios-dark/10 dark:border-secundarios-light/10' : 'pt-1'} font-sans text-sm font-bold uppercase tracking-widest text-label-gray`}>
                               {sublink.title}
                             </div>
                           ) : (
@@ -240,7 +240,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
                                 <ArrowRight size={14} aria-hidden="true" className="opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-200" />
                               </span>
                               {sublink.description && (
-                                <span className="block mt-0.5 text-xs font-normal leading-snug text-secundarios-dark/80 dark:text-secundarios-light/80">
+                                <span className="block mt-0.5 text-sm font-normal leading-snug text-secundarios-dark/80 dark:text-secundarios-light/80">
                                   {sublink.description}
                                 </span>
                               )}
@@ -280,7 +280,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
 
           <a 
             href={targetLangPath}
-            className="px-3 md:px-4 py-1.5 rounded-anthro border border-secundarios-dark/20 dark:border-secundarios-light/30 text-secundarios-dark dark:text-secundarios-light hover:border-principal hover:text-principal font-sans font-bold text-[10px] md:text-xs uppercase tracking-[0.15em] transition-all duration-300 inline-block text-center cursor-pointer"
+            className="px-3 md:px-4 py-1.5 rounded-anthro border border-secundarios-dark/20 dark:border-secundarios-light/30 text-secundarios-dark dark:text-secundarios-light hover:border-principal hover:text-principal font-sans font-bold text-sm uppercase tracking-[0.15em] transition-all duration-300 inline-block text-center cursor-pointer"
           >
             {lang === 'es' ? 'EN' : 'ES'}
           </a>
@@ -331,7 +331,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
                   {link.sublinks.map((sublink, subIdx) =>
                     sublink.separator ? (
                       sublink.title ? (
-                        <span key={subIdx} className={`${subIdx > 0 ? 'mt-1' : ''} font-sans text-xs font-bold uppercase tracking-widest text-label-gray`}>
+                        <span key={subIdx} className={`${subIdx > 0 ? 'mt-1' : ''} font-sans text-sm font-bold uppercase tracking-widest text-label-gray`}>
                           {sublink.title}
                         </span>
                       ) : (
@@ -371,7 +371,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenus}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border-2 border-principal bg-principal text-white font-sans font-bold text-lg no-underline hover:bg-principal/90 transition-all touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border-2 border-principal bg-principal text-white font-sans font-bold text-tarjeta no-underline hover:bg-principal/90 transition-all touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal"
           >
             <Newspaper size={20} aria-hidden="true" />
             {lang === 'es' ? 'Léenos' : 'Read us'}

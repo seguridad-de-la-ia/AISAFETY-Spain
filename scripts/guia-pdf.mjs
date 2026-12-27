@@ -134,7 +134,7 @@ ${c.pasos
 <h2>${c.tuerceTitulo}</h2><ul class="tuerce">${destacados(c.tuerce)}</ul>${pie(5)}</section>
 <section class="pag"><h2>${c.discord.titulo}</h2><div class="wa">${c.discord.texto} <b><a href="https://${invitacion}">${invitacion}</a></b></div>
 <div class="tarjeta"><h2>${t.tarjeta}</h2><ol>${lista(t.puntos)}</ol><div class="fila"><img src="${imagen(`scripts/guia-pdf/qr-${lang}.svg`)}" alt="${t.qr}"><div class="ov">${t.boletin}<br><a href="https://seguridaddelaia.substack.com/?utm_source=${utm}">seguridaddelaia.substack.com</a></div></div></div>${pie(6)}</section>
-<section class="pag"><h2>${c.quienTitulo}</h2><a class="patro" href="${abrir('/seminario-bluedot-impact')}"><span>${c.patrocinio}</span><img src="${imagen('src/assets/logos__bluedot_impact.svg')}" alt="BlueDot Impact"></a>
+<section class="pag"><h2>${c.quienTitulo}</h2><a class="patro" href="${abrir('/seminario-bluedot-impact')}"><span>${c.colaboracion}</span><img src="${imagen('src/assets/logos__bluedot_impact.svg')}" alt="BlueDot Impact"></a>
 <div class="quien">${c.quien.map((q) => `<div><h3>${q.titulo}</h3><p>${txt(q.texto)}</p></div>`).join('')}</div>
 <div class="fuentes"><h3>${c.fuentesTitulo}</h3><ol>${lista(c.fuentes.map((f) => `<a href="${f.url}">${f.texto}</a>`))}</ol></div>${pie(7)}</section>
 </body></html>`;

@@ -39,7 +39,7 @@ const MapaNoticias: React.FC = () => {
     <div>
       <div className="mb-6 grid md:grid-cols-[6fr_5fr] gap-6 md:gap-8 items-center rounded-[28px] suave-gris dark:bg-white/5 p-6 md:p-12">
         <div>
-          <h2 className="!text-3xl lg:!text-5xl !leading-tight !mt-0 !mb-4 text-balance">Qué está decidiendo cada país sobre la IA</h2>
+          <h2 className="!text-seccion !leading-tight !mt-0 !mb-4 text-balance">Qué está decidiendo cada país sobre la IA</h2>
           <p className="!mb-5">Las últimas noticias de regulación en español, explicadas en dos frases. Pulsa un país para leer la suya.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-3 font-sans text-base md:text-lg">
             <a href="/riesgos-de-la-ia" className={enlaceMapa}>Entiende los riesgos</a>
@@ -77,7 +77,7 @@ const MapaNoticias: React.FC = () => {
                 <p className="!mb-2 !font-sans !text-base">
                   {paises[n.pais]}, <time dateTime={n.fecha}>{fecha(n.fecha, { day: 'numeric', month: 'long' })}</time>
                 </p>
-                <h3 className={`!font-semibold !leading-tight !mt-0 !mb-3 text-balance ${i === 0 ? '!text-2xl md:!text-4xl' : '!text-2xl'}`}>{n.titular}</h3>
+                <h3 className={`!font-semibold !leading-tight !mt-0 !mb-3 text-balance ${i === 0 ? '!text-subtitulo md:!text-seccion' : '!text-tarjeta'}`}>{n.titular}</h3>
                 <p className="!mb-5">{n.texto}</p>
                 <a href={n.fuente.url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 self-start font-sans text-base ${enlace}`}>
                   {n.fuente.nombre} <ArrowUpRight size={18} aria-hidden="true" />

@@ -61,10 +61,10 @@ const DocumentPage: React.FC<DocumentPageProps> = ({ lang, header: content, subj
               <p className="!mb-3 !font-sans !text-sm !font-semibold uppercase tracking-widest text-principal-texto !opacity-100">
                 {keepBrandCase(content.eyebrow)}
               </p>
-              <h1 className="!mb-6 !text-5xl !leading-none !font-extrabold text-secundarios-dark dark:text-secundarios-light">
+              <h1 className="!mb-6 !text-pagina !leading-none !font-extrabold text-secundarios-dark dark:text-secundarios-light">
                 {content.title}
               </h1>
-              <p className="!mb-0 max-w-2xl !text-lg !leading-relaxed text-secundarios-dark/80 dark:text-secundarios-light/80">
+              <p className="!mb-0 max-w-2xl !text-subtitulo !leading-relaxed text-secundarios-dark/80 dark:text-secundarios-light/80">
                 {content.subtitle}
               </p>
             </div>

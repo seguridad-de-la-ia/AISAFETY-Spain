@@ -108,7 +108,7 @@ const Footer: React.FC<FooterProps> = ({ lang, onSubscribeClick }) => {
             </div>
           </div>
         </div>
-        <div className="pt-8 mt-8 border-t border-secundarios-gray dark:border-white/5 text-center text-xs tracking-widest uppercase text-secundarios-dark dark:text-white/60 font-medium">
+        <div className="pt-8 mt-8 border-t border-secundarios-gray dark:border-white/5 text-center text-sm tracking-widest uppercase text-secundarios-dark dark:text-white/60 font-medium">
           © {t.footer.copyright}.
           {' '}<span className="mx-1" aria-hidden="true">·</span>{' '}
           <a href={`${langPrefix}/cookies`} className="hover:text-principal-texto dark:hover:text-principal transition-colors">

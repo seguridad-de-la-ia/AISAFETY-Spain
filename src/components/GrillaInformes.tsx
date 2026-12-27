@@ -19,7 +19,7 @@ const GrillaInformes: React.FC<{ lang: 'es' | 'en'; t: any }> = ({ lang, t }) =>
           className="w-full max-w-[220px] md:max-w-none h-auto border border-neutral-300 dark:border-white/15"
         />
         <div>
-          <p className="!font-sans !text-xs !leading-normal !mb-4 uppercase text-neutral-600 dark:text-neutral-300">
+          <p className="!font-sans !text-sm !leading-normal !mb-4 uppercase text-neutral-600 dark:text-neutral-300">
             <span className="font-bold text-principal-texto">{t.biblioteca.tipos.informe}</span> • {i.temas[lang].join(' • ')}
           </p>
           <h3 className="como-h4 !mb-2">{i.titulo[lang]}</h3>

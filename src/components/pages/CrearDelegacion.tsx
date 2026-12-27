@@ -35,7 +35,7 @@ const IMAGEN_DELEGACION: Record<string, string> = {
   '/delegaciones/barcelona': fotoBarcelona.src,
 };
 
-const tituloSeccion = '!text-3xl md:!text-5xl !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light';
+const tituloSeccion = '!text-seccion !leading-tight text-balance text-secundarios-dark dark:text-secundarios-light';
 
 const BotonEscribir: React.FC<{ texto: string }> = ({ texto }) => (
   <a
@@ -146,7 +146,7 @@ const CrearDelegacion: React.FC<CrearDelegacionProps> = ({ lang }) => {
                 <span className="block font-sans text-sm text-secundarios-dark/80 dark:text-secundarios-light/80 mb-1">
                   {content.pasoLabel} {idx + 1}
                 </span>
-                <span className="block font-sans font-bold text-2xl leading-tight text-secundarios-dark dark:text-secundarios-light">{paso}</span>
+                <span className="block font-sans font-bold text-tarjeta leading-tight text-secundarios-dark dark:text-secundarios-light">{paso}</span>
               </li>
             ))}
           </ol>
@@ -155,7 +155,7 @@ const CrearDelegacion: React.FC<CrearDelegacionProps> = ({ lang }) => {
         {/* Franja oscura con el botón */}
         <section className="suave-naranja texto-claro-a-negro dark:bg-secundarios-dark dark:border-y dark:border-secundarios-gray/20 text-white py-20 md:py-24">
           <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8 text-center">
-            <h2 className="!text-3xl md:!text-5xl !leading-tight text-balance !text-white mb-8">{content.bandaTitle}</h2>
+            <h2 className="!text-seccion !leading-tight text-balance !text-white mb-8">{content.bandaTitle}</h2>
             <BotonEscribir texto={content.ctaLabel} />
           </div>
         </section>

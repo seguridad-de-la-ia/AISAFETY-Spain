@@ -176,7 +176,7 @@ const CharlasSection: React.FC<CharlasSectionProps> = ({ charlaActivaProp, lang 
                 href={charlaActiva.presentacion}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full max-w-[420px] text-center px-6 py-3 border border-secundarios-dark dark:border-white rounded-md font-sans text-xs uppercase font-bold hover:bg-principal hover:border-principal hover:text-white transition-all duration-200"
+                className="w-full max-w-[420px] text-center px-6 py-3 border border-secundarios-dark dark:border-white rounded-md font-sans text-sm uppercase font-bold hover:bg-principal hover:border-principal hover:text-white transition-all duration-200"
               >
                 {lang === 'es' ? 'Más información' : 'More information'}
               </a>
@@ -188,7 +188,7 @@ const CharlasSection: React.FC<CharlasSectionProps> = ({ charlaActivaProp, lang 
                 href={charlaActiva.materialAdicional.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 w-full max-w-[420px] text-center px-6 py-3 border border-secundarios-dark dark:border-white rounded-md font-sans text-xs uppercase font-bold hover:bg-principal hover:border-principal hover:text-white transition-all duration-200"
+                className="mt-3 w-full max-w-[420px] text-center px-6 py-3 border border-secundarios-dark dark:border-white rounded-md font-sans text-sm uppercase font-bold hover:bg-principal hover:border-principal hover:text-white transition-all duration-200"
               >
                 {lang === 'es' ? charlaActiva.materialAdicional.etiquetaEs : charlaActiva.materialAdicional.etiquetaEn}
               </a>
@@ -215,7 +215,7 @@ const CharlasSection: React.FC<CharlasSectionProps> = ({ charlaActivaProp, lang 
                     <span className="texto-small !opacity-100 font-bold text-principal-texto">
                       {new Date(charla.fecha).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { year: 'numeric', month: 'short', timeZone: 'UTC' })}
                     </span>
-                    <span className="text-[10px] uppercase font-bold  px-2 py-0.5 rounded bg-secundarios-gray dark:bg-zinc-800 text-label-gray">
+                    <span className="text-sm uppercase font-bold  px-2 py-0.5 rounded bg-secundarios-gray dark:bg-zinc-800 text-label-gray">
                       {lang === 'es' ? charla.tagEs : charla.tagEn}
                     </span>
                   </div>
@@ -228,7 +228,7 @@ const CharlasSection: React.FC<CharlasSectionProps> = ({ charlaActivaProp, lang 
                     {lang === 'es' ? charla.descripcionCortaEs : charla.descripcionCortaEn}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-secundarios-gray dark:border-white/15 w-full flex justify-between items-center text-xs font-semibold uppercase text-principal-texto">
+                <div className="pt-4 border-t border-secundarios-gray dark:border-white/15 w-full flex justify-between items-center text-sm font-semibold uppercase text-principal-texto">
                   <span>{charla.expositor.nombre} {charla.expositor.apellido}</span>
                 </div>
               </a>

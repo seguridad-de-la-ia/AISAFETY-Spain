@@ -18,8 +18,8 @@ import { parseText } from '@utils/parseText';
 type Language = 'es' | 'en';
 
 const botonPrincipal = 'inline-flex items-center gap-2 bg-principal text-white font-sans font-bold text-[1.1875rem] py-3 px-5 md:px-6 rounded-xl no-underline transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2';
-const etiqueta = 'mb-3 font-sans text-xs font-bold uppercase tracking-widest text-label-gray';
-const tituloTarjeta = '!text-xl md:!text-2xl !leading-tight mb-3 text-balance';
+const etiqueta = 'mb-3 font-sans text-sm font-bold uppercase tracking-widest text-label-gray';
+const tituloTarjeta = '!text-tarjeta !leading-tight mb-3 text-balance';
 const botonSecundario = 'inline-flex items-center gap-2 py-3 px-5 md:px-6 rounded-xl border-2 border-principal text-principal-texto font-sans font-bold text-base md:text-lg no-underline hover:bg-principal/10 dark:hover:bg-principal/15 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2';
 
 interface RedProps {
@@ -77,7 +77,7 @@ const Red: React.FC<RedProps> = ({ lang }) => {
               anima a apuntarse. Se carga al pulsar (Airtable guarda cookies); mientras tanto, un esbozo difuminado y la llamada a registrarse */}
           <section id="personas" className="scroll-mt-navbar mt-12 md:mt-20">
             <div className="mx-auto max-w-xl text-center mb-6 md:mb-8">
-              <h2 className="!text-2xl md:!text-3xl !leading-tight mb-3 text-balance">{content.membersTitle}</h2>
+              <h2 className="!text-seccion !leading-tight mb-3 text-balance">{content.membersTitle}</h2>
               <p className="text-balance">{content.membersText}</p>
             </div>
             <div className="mb-4 md:mb-6 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6 rounded-anthro border-2 border-principal/40 bg-principal/5 dark:bg-principal/10 px-5 py-5 md:px-8 text-center md:text-left">
@@ -104,7 +104,7 @@ const Red: React.FC<RedProps> = ({ lang }) => {
               para que cada evento esté a un clic de la inscripción y no haga falta cargar nada de terceros */}
           <section id="eventos-red" className="scroll-mt-navbar mt-16 md:mt-28">
             <div className="flex items-end justify-between gap-4 mb-3">
-              <h2 className="!text-2xl md:!text-3xl !leading-tight !mb-0 text-balance">{content.eventsTitle}</h2>
+              <h2 className="!text-seccion !leading-tight !mb-0 text-balance">{content.eventsTitle}</h2>
               <a href={conUtm(calendarioRedUrl, 'red')} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1 font-sans font-bold text-principal-texto underline underline-offset-4 hover:no-underline">
                 {content.eventsAll} <ArrowUpRight size={18} aria-hidden="true" />
               </a>
@@ -137,7 +137,7 @@ const Red: React.FC<RedProps> = ({ lang }) => {
           ] as const).map(([grupo, titulo, texto]) => (
             <section key={grupo} className="mt-16 md:mt-28">
               <div className="mx-auto max-w-xl text-center mb-4 md:mb-6">
-                <h2 className="!text-2xl md:!text-3xl !leading-tight mb-3 text-balance">{titulo}</h2>
+                <h2 className="!text-seccion !leading-tight mb-3 text-balance">{titulo}</h2>
                 <p className="text-balance">{texto}</p>
               </div>
               <GrupoHubs grupo={grupo} />
@@ -155,7 +155,7 @@ const Red: React.FC<RedProps> = ({ lang }) => {
                 {content.directoryButton}
                 <ArrowUpRight size={20} aria-hidden="true" />
               </a>
-              <small className="block mt-3 text-xs font-sans opacity-70 text-balance">
+              <small className="block mt-3 text-sm font-sans opacity-70 text-balance">
                 {content.directoryNote}{' '}
                 <a href={content.privacyHref} className="underline underline-offset-2 hover:no-underline">{content.privacyLink}</a>
               </small>
@@ -167,7 +167,7 @@ const Red: React.FC<RedProps> = ({ lang }) => {
               <a href={content.orgHref} className={botonSecundario}>
                 {content.orgButton}
               </a>
-              <small className="block mt-3 text-xs font-sans opacity-70 text-balance">{content.orgNote}</small>
+              <small className="block mt-3 text-sm font-sans opacity-70 text-balance">{content.orgNote}</small>
             </div>
             <div>
               <span className={etiqueta}>{content.cityLabel}</span>

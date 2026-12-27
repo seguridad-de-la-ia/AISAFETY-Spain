@@ -47,8 +47,8 @@ const BentoGrid: React.FC<BentoGridProps> = ({ t, lang }) => {
             <div className="aspect-[16/10] overflow-hidden rounded-md bg-neutral-100 mb-4">
               <img src={getImageSrc(c.img)} alt={c.alt} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-label-gray">{c.tag}</span>
-            <h3 className="!text-lg !font-bold !leading-snug !mt-1 !mb-2 text-balance">
+            <span className="font-sans text-sm font-semibold uppercase tracking-wider text-label-gray">{c.tag}</span>
+            <h3 className="!text-tarjeta !font-bold !leading-snug !mt-1 !mb-2 text-balance">
               <a
                 href={c.href}
                 {...(c.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
