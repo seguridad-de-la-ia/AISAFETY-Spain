@@ -1,0 +1,1386 @@
+[
+[
+"ability",
+"habilidad"
+],
+[
+"accuracy",
+"exactitud"
+],
+[
+"adiabatic computing",
+"computación adiabática"
+],
+[
+"adversarial",
+"adversarial"
+],
+[
+"adversarial input",
+"entrada adversarial"
+],
+[
+"adversarial testing",
+"prueba adversarial"
+],
+[
+"adversarial training",
+"entrenamiento adversarial"
+],
+[
+"agent",
+"agente"
+],
+[
+"agent foundations",
+"fundamentos de agentes"
+],
+[
+"AGI / artificial general intelligence",
+"IAG / inteligencia artificial general"
+],
+[
+"AGI fire alarm",
+"señal de alarma de la IAG"
+],
+[
+"AI",
+"IA"
+],
+[
+"AI arms race",
+"carrera armamentista de la IA"
+],
+[
+"AI boxing",
+"confinamiento de la IA"
+],
+[
+"AI disaster",
+"catástrofe causada por la IA"
+],
+[
+"AI doomer",
+"catastrofista de IA"
+],
+[
+"AI-enabled",
+"habilitado por IA"
+],
+[
+"AI-enabled power grab",
+"concentración del poder facilitada por IA"
+],
+[
+"AI ethics",
+"ética de la IA"
+],
+[
+"AI governance",
+"gobernanza de la IA"
+],
+[
+"AI incident",
+"incidente de IA"
+],
+[
+"AI interpretability",
+"interpretabilidad de la IA"
+],
+[
+"AI race",
+"carrera de la IA"
+],
+[
+"AI regulation",
+"regulación de la IA"
+],
+[
+"AI risk",
+"riesgo de la IA"
+],
+[
+"AI safety",
+"seguridad de la IA"
+],
+[
+"AI safety via debate",
+"Seguridad de la IA mediante debate"
+],
+[
+"AI skepticism",
+"escepticismo ante la IA"
+],
+[
+"AI strategy",
+"estrategia de la IA"
+],
+[
+"AI takeover",
+"toma de control por IA"
+],
+[
+"AI timelines",
+"horizontes temporales de la IA"
+],
+[
+"AI winter",
+"invierno de la IA"
+],
+[
+"AIXI",
+"AIXI"
+],
+[
+"alignment / AI alignment",
+"alineación / alineación de la IA"
+],
+[
+"alignment faking",
+"simulación de alineación"
+],
+[
+"alignment problem",
+"problema de la alineación"
+],
+[
+"alignment target",
+"objetivo de alineación"
+],
+[
+"alignment tax",
+"costo de la alineación"
+],
+[
+"AlphaFold",
+"AlphaFold"
+],
+[
+"anthropic capture",
+"captura antrópica"
+],
+[
+"anthropic shadow",
+"sombra antrópica"
+],
+[
+"anthropics",
+"antrópica"
+],
+[
+"artificial intelligence",
+"inteligencia artificial"
+],
+[
+"artificial narrow intelligence (ANI)",
+"inteligencia artificial estrecha (ANI)"
+],
+[
+"artificial sentience",
+"sintiencia artificial o capacidad de sentir artificial"
+],
+[
+"ASI",
+"ASI (superinteligencia artificial)"
+],
+[
+"astronomical suffering risk",
+"riesgo de sufrimiento astronómico"
+],
+[
+"autocomplete",
+"autocompletado"
+],
+[
+"autonomous weapon",
+"arma autónoma"
+],
+[
+"autonomy",
+"autonomía"
+],
+[
+"basic AI drive",
+"impulso básico de la IA"
+],
+[
+"behavioral cloning",
+"clonación de comportamiento"
+],
+[
+"benchmark / benchmark scores",
+"benchmark / puntuaciones en los benchmarks"
+],
+[
+"biological anchor",
+"anclaje biológico"
+],
+[
+"biorisk",
+"riesgo biológico"
+],
+[
+"biosecurity",
+"bioseguridad"
+],
+[
+"biosurveillance",
+"biovigilancia"
+],
+[
+"biotechnology",
+"biotecnología"
+],
+[
+"bioterrorism",
+"bioterrorismo"
+],
+[
+"brain computer interfaces",
+"interfaces cerebro-computador"
+],
+[
+"breakthrough",
+"avance decisivo"
+],
+[
+"Broken Neural Scaling Laws",
+"leyes de escalamiento neuronal rotas (BNSL)"
+],
+[
+"capability / capabilities",
+"capacidad / capacidades"
+],
+[
+"capability control method",
+"método de control de la capacidad"
+],
+[
+"catastrophe",
+"catástrofe"
+],
+[
+"causal decision theory",
+"teoría de la decisión causal"
+],
+[
+"CEV",
+"CEV (volición extrapolada coherente)"
+],
+[
+"chain of thought",
+"cadena de pensamiento"
+],
+[
+"Chinese Room",
+"habitación china"
+],
+[
+"Church-Turing thesis",
+"tesis de Church-Turing"
+],
+[
+"codebase",
+"base de código"
+],
+[
+"cognitive domains",
+"dominios cognitivos"
+],
+[
+"cognitive labor",
+"trabajo cognitivo"
+],
+[
+"coherence theorems",
+"teoremas de coherencia"
+],
+[
+"coherent extrapolated volition",
+"volición extrapolada coherente"
+],
+[
+"collective superintelligence",
+"superinteligencia colectiva"
+],
+[
+"comprehensive AI services",
+"servicios integrales de IA"
+],
+[
+"computation hazard",
+"riesgo computacional"
+],
+[
+"computational power",
+"poder de cómputo"
+],
+[
+"computational power of the human brain",
+"capacidad computacional del cerebro humano"
+],
+[
+"compute governance",
+"gobernanza del cómputo"
+],
+[
+"compute (mass noun)",
+"cómputo"
+],
+[
+"computer science",
+"ciencia de la computación"
+],
+[
+"computer vision",
+"visión por computadora"
+],
+[
+"computing power",
+"poder de cómputo"
+],
+[
+"consciousness",
+"conciencia"
+],
+[
+"context window",
+"ventana de contexto"
+],
+[
+"control problem",
+"problema del control"
+],
+[
+"controllability",
+"controlabilidad"
+],
+[
+"cooperative AI",
+"IA cooperativa"
+],
+[
+"corrigibility",
+"corregibilidad"
+],
+[
+"cyberoffense",
+"ciberofensiva"
+],
+[
+"cybersecurity",
+"ciberseguridad"
+],
+[
+"DALL-E 3",
+"DALL-E 3"
+],
+[
+"dangerous capabilities",
+"capacidades peligrosas"
+],
+[
+"dataset",
+"conjunto de datos"
+],
+[
+"deception",
+"engaño"
+],
+[
+"deceptive alignment",
+"alineación engañosa"
+],
+[
+"decision theory",
+"teoría de la decisión"
+],
+[
+"decisive strategic advantage",
+"ventaja estratégica decisiva"
+],
+[
+"deep learning",
+"aprendizaje profundo"
+],
+[
+"deep reinforcement learning",
+"aprendizaje por refuerzo profundo"
+],
+[
+"defense in depth",
+"defensa en profundidad"
+],
+[
+"differential progress",
+"progreso diferencial"
+],
+[
+"digital person",
+"persona digital"
+],
+[
+"discovering latent knowledge (DLK)",
+"descubrimiento de conocimiento latente (DCL)"
+],
+[
+"distribution shift",
+"cambio de distribución"
+],
+[
+"do what I mean",
+"haz lo que quiero decir"
+],
+[
+"dual use",
+"doble uso"
+],
+[
+"dual-use capabilities",
+"capacidades de doble uso"
+],
+[
+"dual use technology",
+"tecnología de doble uso"
+],
+[
+"Duplicability",
+"duplicabilidad"
+],
+[
+"economics of artificial intelligence",
+"economía de la inteligencia artificial"
+],
+[
+"Editability",
+"editabilidad"
+],
+[
+"effective altruism",
+"altruismo eficaz"
+],
+[
+"effective compute",
+"cómputo efectivo"
+],
+[
+"eliciting latent knowledge",
+"extracción de conocimiento latente"
+],
+[
+"emergent capabilities",
+"capacidades emergentes"
+],
+[
+"empirical AI safety",
+"seguridad empírica de la IA"
+],
+[
+"ensemble methods",
+"métodos de ensamble"
+],
+[
+"ethics of artificial intelligence",
+"ética de la inteligencia artificial"
+],
+[
+"evaluations",
+"evaluaciones"
+],
+[
+"evidential decision theory",
+"teoría de la decisión evidencial"
+],
+[
+"existential risk",
+"riesgo existencial"
+],
+[
+"existential safety",
+"seguridad existencial"
+],
+[
+"explainability",
+"explicabilidad"
+],
+[
+"fast takeoff",
+"despegue rápido"
+],
+[
+"feature visualization",
+"visualización de características"
+],
+[
+"few-shot learning",
+"aprendizaje con pocos ejemplos (few-shot)"
+],
+[
+"few-shot prompting",
+"prompting con pocos ejemplos (few-shot)"
+],
+[
+"fine-tuning",
+"ajuste fino"
+],
+[
+"floating point operation",
+"operación de coma flotante"
+],
+[
+"FOOM",
+"FOOM (despegue explosivo de la IA)"
+],
+[
+"forecasting / AI forecasting",
+"pronóstico / pronóstico de IA / pronosticar"
+],
+[
+"Forecasting Timelines",
+"Líneas de Tiempo de Pronóstico"
+],
+[
+"foundation model",
+"modelo fundacional"
+],
+[
+"friendly AI",
+"IA amigable"
+],
+[
+"frontier AI",
+"IA de frontera"
+],
+[
+"frontier model",
+"modelo de frontera"
+],
+[
+"functional decision theory",
+"teoría de la decisión funcional"
+],
+[
+"gain-of-function",
+"ganancia de función"
+],
+[
+"gain-of-function research",
+"investigación en ganancia de función"
+],
+[
+"game-playing systems",
+"sistemas de juego"
+],
+[
+"Gato",
+"Gato"
+],
+[
+"Gemini",
+"Gemini"
+],
+[
+"general purpose AI",
+"IA de uso general"
+],
+[
+"general-purpose AI model",
+"modelo de IA de uso general"
+],
+[
+"general purpose AI system",
+"sistema de IA de uso general"
+],
+[
+"generality",
+"generalidad"
+],
+[
+"global catastrophic risk",
+"riesgo catastrófico global"
+],
+[
+"goal-directedness",
+"orientación a objetivos"
+],
+[
+"goal-driven system",
+"sistema orientado a objetivos"
+],
+[
+"goal misgeneralization",
+"generalización incorrecta de objetivos"
+],
+[
+"GoFAI",
+"IA Clásica o IA Simbólica (GoFAI)"
+],
+[
+"goodhart's law",
+"ley de Goodhart"
+],
+[
+"governance framework",
+"marco de gobernanza"
+],
+[
+"governance of AI",
+"gobernanza de la IA"
+],
+[
+"governance of artificial intelligence",
+"gobernanza de la inteligencia artificial"
+],
+[
+"GPAI",
+"GPAI (IA de uso general)"
+],
+[
+"GPT-4V",
+"GPT-4V"
+],
+[
+"grandmasters",
+"grandes maestros"
+],
+[
+"grokking",
+"comprensión súbita en el entrenamiento (grokking)"
+],
+[
+"hallucination",
+"alucinación"
+],
+[
+"hard takeoff",
+"despegue abrupto"
+],
+[
+"hedonium",
+"hedonio"
+],
+[
+"high-impact capabilities",
+"capacidades de alto impacto"
+],
+[
+"high-level machine intelligence",
+"inteligencia artificial de alto nivel"
+],
+[
+"higher-order cognitive abilities",
+"habilidades cognitivas de alto nivel"
+],
+[
+"HLAI",
+"HLAI (IA de nivel humano)"
+],
+[
+"HLMI",
+"HLMI (inteligencia de máquina de alto nivel)"
+],
+[
+"homogenization",
+"homogeneización"
+],
+[
+"human-level AI",
+"IA de nivel humano"
+],
+[
+"human-level artificial intelligence",
+"inteligencia artificial de nivel humano"
+],
+[
+"human oversight",
+"supervisión humana"
+],
+[
+"human values",
+"valores humanos"
+],
+[
+"IDA",
+"IDA (destilación y amplificación iteradas)"
+],
+[
+"imitation learning",
+"aprendizaje por imitación"
+],
+[
+"in-context prompting / in-context learning",
+"prompting en contexto / aprendizaje en contexto"
+],
+[
+"infohazard",
+"riesgo de la información"
+],
+[
+"information hazard",
+"riesgo de la información"
+],
+[
+"information security",
+"seguridad de la información"
+],
+[
+"Infra-Bayesianism",
+"infra-bayesianismo"
+],
+[
+"inner alignment",
+"alineación interna"
+],
+[
+"instrumental convergence",
+"convergencia instrumental"
+],
+[
+"instrumental convergence thesis",
+"tesis de la convergencia instrumental"
+],
+[
+"intelligence explosion",
+"explosión de inteligencia"
+],
+[
+"interpretability",
+"interpretabilidad"
+],
+[
+"inverse reinforcement learning",
+"aprendizaje por refuerzo inverso"
+],
+[
+"iterated amplification",
+"amplificación iterada"
+],
+[
+"iterated distillation and amplification",
+"destilación y amplificación iterada"
+],
+[
+"jailbreak",
+"evasión de restricciones (jailbreak)"
+],
+[
+"jailbreaking",
+"evasión de restricciones (jailbreaking)"
+],
+[
+"language model",
+"modelo de lenguaje"
+],
+[
+"large language model (LLM)",
+"modelo de lenguaje de gran tamaño"
+],
+[
+"large language models",
+"modelos de lenguaje de gran tamaño"
+],
+[
+"LMM (large multimodal model)",
+"modelo multimodal de gran escala (LMM)"
+],
+[
+"long reflection",
+"reflexión prolongada"
+],
+[
+"long-term AI ethics",
+"ética de la IA a largo plazo"
+],
+[
+"longtermism",
+"largoplacismo"
+],
+[
+"longtermist AI governance",
+"gobernanza de la IA largoplacista"
+],
+[
+"longtermist AI safety",
+"seguridad de la IA largoplacista"
+],
+[
+"longtermist AI strategy",
+"estrategia de la IA largoplacista"
+],
+[
+"machine intelligence",
+"inteligencia de máquina"
+],
+[
+"machine learning",
+"aprendizaje automático"
+],
+[
+"malignant AI failure mode",
+"modo de fallo maligno de la IA"
+],
+[
+"mechanistic interpretability",
+"interpretabilidad mecanicista"
+],
+[
+"mesa-optimization",
+"mesa-optimización"
+],
+[
+"mesa-optimizer",
+"mesa-optimizador"
+],
+[
+"meta-RL",
+"meta-RL"
+],
+[
+"mind crime",
+"crimen mental"
+],
+[
+"mind uploading",
+"carga mental"
+],
+[
+"misaligned",
+"desalineado"
+],
+[
+"misalignment",
+"desalineación"
+],
+[
+"misgeneralization",
+"generalización incorrecta"
+],
+[
+"misuse",
+"uso indebido"
+],
+[
+"misuse risks",
+"riesgos de uso indebido"
+],
+[
+"mixture-of-experts",
+"mezcla de expertos"
+],
+[
+"ML",
+"AA (aprendizaje automático)"
+],
+[
+"model evaluation",
+"evaluación de modelos"
+],
+[
+"moral patienthood",
+"condición de paciente moral"
+],
+[
+"Moravec's paradox",
+"paradoja de Moravec"
+],
+[
+"motivation selection method",
+"método de selección de motivaciones"
+],
+[
+"multipolar",
+"multipolar"
+],
+[
+"mutual information",
+"información mutua"
+],
+[
+"narrow AI",
+"IA estrecha"
+],
+[
+"near-term AI ethics",
+"ética de la IA a corto plazo"
+],
+[
+"neural language model",
+"modelo neuronal de lenguaje"
+],
+[
+"neural model",
+"modelo neuronal"
+],
+[
+"neural network modularity",
+"modularidad de redes neuronales"
+],
+[
+"neuralese",
+"lenguaje interno de las redes neuronales"
+],
+[
+"no free lunch theorem",
+"teorema de no free lunch"
+],
+[
+"non-embodied cognitive tasks",
+"tareas cognitivas no corporeizadas"
+],
+[
+"object-driven system",
+"sistema orientado a objetos"
+],
+[
+"objective function",
+"función objetivo"
+],
+[
+"on-the-spot reasoning",
+"razonamiento inmediato"
+],
+[
+"optimizer",
+"optimizador"
+],
+[
+"orthogonality thesis",
+"tesis de la ortogonalidad"
+],
+[
+"out-of-distribution",
+"fuera de distribución"
+],
+[
+"outer alignment",
+"alineación externa"
+],
+[
+"overhang",
+"capacidad latente acumulada"
+],
+[
+"paperclip maximizer",
+"maximizador de clips"
+],
+[
+"parallelize",
+"paralelizar"
+],
+[
+"PASTA",
+"proceso para automatizar el avance científico y tecnológico (PASTA)"
+],
+[
+"performance",
+"desempeño"
+],
+[
+"perverse instantiation",
+"instanciación perversa"
+],
+[
+"pivotal act",
+"acto fundamental"
+],
+[
+"planning system",
+"sistema de planificación"
+],
+[
+"policy-gradient",
+"gradiente de políticas"
+],
+[
+"polysemantic neurons",
+"neuronas polisemánticas"
+],
+[
+"polytope",
+"politopo"
+],
+[
+"power centralization / power concentration",
+"centralización / concentración del poder"
+],
+[
+"power-seeking",
+"búsqueda de poder"
+],
+[
+"power-seeking AI",
+"IA que busca acumular poder"
+],
+[
+"power-seeking theorems",
+"teoremas de búsqueda de poder"
+],
+[
+"pre-training",
+"preentrenamiento"
+],
+[
+"prompt injection",
+"inyección de prompts"
+],
+[
+"prompt / prompting",
+"prompt / prompting"
+],
+[
+"prosaic alignment",
+"alineación prosaica"
+],
+[
+"protein folding",
+"plegamiento de proteínas"
+],
+[
+"provably beneficial",
+"beneficioso de forma demostrable"
+],
+[
+"psychometric frameworks",
+"marcos psicométricos"
+],
+[
+"quantilizer",
+"cuantilizador"
+],
+[
+"race dynamics",
+"dinámicas de carrera"
+],
+[
+"reasoning transparency",
+"transparencia del razonamiento"
+],
+[
+"recursive self-improvement",
+"automejora recursiva"
+],
+[
+"red teaming",
+"evaluación mediante equipos rojos"
+],
+[
+"reinforcement learning",
+"aprendizaje por refuerzo"
+],
+[
+"reinforcement learning from AI feedback",
+"aprendizaje por refuerzo con retroalimentación de IA"
+],
+[
+"responsible scaling policy",
+"política de escalamiento responsable"
+],
+[
+"reward function",
+"función de recompensa"
+],
+[
+"reward hacking",
+"manipulación de recompensas"
+],
+[
+"RLHF (Reinforcement Learning from Human Feedback)",
+"aprendizaje por refuerzo con retroalimentación humana (RLHF)"
+],
+[
+"robustness",
+"robustez"
+],
+[
+"rogue AI",
+"IA fuera de control"
+],
+[
+"s-risk",
+"riesgo de sufrimiento (s-risk)"
+],
+[
+"safety case",
+"caso de seguridad"
+],
+[
+"scaffolding",
+"andamiaje"
+],
+[
+"scalable",
+"escalable"
+],
+[
+"scalable learning from human feedback",
+"aprendizaje escalable a partir de retroalimentación humana"
+],
+[
+"scalable oversight",
+"supervisión escalable"
+],
+[
+"scale (scaling up compute/data)",
+"escalar (aumentar cómputo o datos)"
+],
+[
+"scaling hypothesis",
+"hipótesis del escalamiento"
+],
+[
+"scaling law",
+"ley de escalamiento"
+],
+[
+"scaling laws",
+"leyes de escalamiento"
+],
+[
+"scheming",
+"planificación engañosa"
+],
+[
+"schlep",
+"tarea tediosa"
+],
+[
+"selection theorem",
+"teorema de selección"
+],
+[
+"self-directedness",
+"autodirección"
+],
+[
+"self-improvement",
+"automejora"
+],
+[
+"self-supervised learning (SSL)",
+"aprendizaje autosupervisado (SSL)"
+],
+[
+"sharp left turn",
+"giro brusco a la izquierda"
+],
+[
+"shoggoth",
+"shoggoth"
+],
+[
+"simulator",
+"simulador"
+],
+[
+"singleton",
+"singleton (en el contexto de agentes: agente único dominante)"
+],
+[
+"singleton hypothesis",
+"hipótesis del singleton (en el contexto de agentes: hipótesis del agente único dominante)"
+],
+[
+"situational awareness",
+"conciencia situacional"
+],
+[
+"slow takeoff",
+"despegue lento"
+],
+[
+"soft takeoff",
+"despegue gradual"
+],
+[
+"Spaghetti code",
+"código espagueti"
+],
+[
+"sparse autoencoder",
+"autocodificador disperso"
+],
+[
+"species-specific risk",
+"riesgo específico de especie"
+],
+[
+"specification gaming",
+"manipulación de especificaciones"
+],
+[
+"speech recognition",
+"reconocimiento del habla"
+],
+[
+"Stable Diffusion",
+"Stable Diffusion"
+],
+[
+"stochastic gradient descent",
+"descenso de gradiente estocástico"
+],
+[
+"stochastic parrots",
+"loros estocásticos"
+],
+[
+"‘stored’ potential",
+"potencial 'acumulado'"
+],
+[
+"subagent",
+"subagente"
+],
+[
+"superintelligence",
+"superinteligencia"
+],
+[
+"systemic risk",
+"riesgo sistémico"
+],
+[
+"TAI",
+"TAI (IA transformadora)"
+],
+[
+"takeoff / AI takeoff",
+"despegue / despegue de la IA"
+],
+[
+"takeoff continuity",
+"continuidad de despegue"
+],
+[
+"takeoff polarity",
+"polaridad de despegue"
+],
+[
+"takeoff similarity",
+"similitud de despegue"
+],
+[
+"technical AI alignment",
+"alineación técnica de la IA"
+],
+[
+"technical AI safety",
+"seguridad técnica de la IA"
+],
+[
+"technological completion conjecture",
+"conjetura de completitud tecnológica"
+],
+[
+"the bitter lesson",
+"la «lección amarga»"
+],
+[
+"theoretical AI safety",
+"seguridad teórica de la IA"
+],
+[
+"threat modeling",
+"modelado de amenazas"
+],
+[
+"tool AI",
+"IA como herramienta"
+],
+[
+"training run",
+"ejecución de entrenamiento"
+],
+[
+"transfer learning",
+"aprendizaje por transferencia"
+],
+[
+"transformative AI",
+"IA transformadora"
+],
+[
+"transformer",
+"transformer"
+],
+[
+"transparency",
+"transparencia"
+],
+[
+"treacherous turn",
+"giro traicionero"
+],
+[
+"Turing Test",
+"prueba de Turing"
+],
+[
+"unaligned",
+"no alineado"
+],
+[
+"unhobbling",
+"eliminación de limitaciones del modelo"
+],
+[
+"utility function",
+"función de utilidad"
+],
+[
+"value handshake",
+"acuerdo de valores"
+],
+[
+"value learning",
+"aprendizaje de valores"
+],
+[
+"value-loading problem",
+"problema de la carga de valores"
+],
+[
+"value lock-in",
+"bloqueo de valores"
+],
+[
+"verifiability",
+"verificabilidad"
+],
+[
+"versioning tools",
+"herramientas de control de versiones"
+],
+[
+"video",
+"video"
+],
+[
+"Vingean uncertainty",
+"incertidumbre vingeana"
+],
+[
+"vulnerable world hypothesis",
+"hipótesis del mundo vulnerable"
+],
+[
+"Weak AI",
+"IA débil"
+],
+[
+"whole brain emulation",
+"emulación cerebral completa"
+],
+[
+"x-risk",
+"riesgo existencial (x-risk)"
+],
+[
+"zero-shot learning",
+"aprendizaje sin ejemplos (zero-shot)"
+],
+[
+"zero-shot prompting",
+"prompting sin ejemplos (zero-shot)"
+]
+]

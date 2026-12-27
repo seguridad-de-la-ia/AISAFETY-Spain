@@ -210,8 +210,8 @@ export const valenciaEventosDestacados = [
     es: {
       title: 'Sesión de seguridad de la IA',
       meta: '12 de noviembre de 2026 · 19:00–20:30 · Salón de Actos, Edificio 1E, ETSINF (UPV), Camí de Vera, s/n, València',
-      text: 'Alde González, de Plug and Play, y Johanna Angulo, que colidera iaS Valencia, hablan de evaluaciones, alineamiento e interpretabilidad mecanicista y de cómo hacer carrera en el campo, con entrada libre y tiempo para conversar al final.',
-      textPasado: 'Alde González, de Plug and Play, y Johanna Angulo, que colidera iaS Valencia, han hablado de evaluaciones, alineamiento e interpretabilidad mecanicista y de cómo hacer carrera en el campo.',
+      text: 'Alde González, de Plug and Play, y Johanna Angulo, que colidera iaS Valencia, hablan de evaluaciones, alineación e interpretabilidad mecanicista y de cómo hacer carrera en el campo, con entrada libre y tiempo para conversar al final.',
+      textPasado: 'Alde González, de Plug and Play, y Johanna Angulo, que colidera iaS Valencia, han hablado de evaluaciones, alineación e interpretabilidad mecanicista y de cómo hacer carrera en el campo.',
     },
     en: {
       title: 'AI Safety Session',

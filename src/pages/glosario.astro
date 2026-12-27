@@ -1,0 +1,24 @@
+---
+// src/pages/glosario.astro — Glosario inglés-español. Los términos están en src/data/glosario.json. Solo existe en español.
+import Layout from '../layouts/Layout.astro';
+import Glosario from '../components/pages/Glosario.tsx';
+import terminos from '../data/glosario.json';
+
+const canonical = 'https://aisafety.es/glosario';
+const titulo = 'Glosario de seguridad de la IA, inglés-español';
+const entradilla = `Cómo traducimos en iaS ${terminos.length} términos de seguridad de la inteligencia artificial. Es el glosario que usamos para traducir el AI Safety Atlas.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: titulo,
+  description: entradilla,
+  inLanguage: 'es',
+  url: canonical,
+  publisher: { '@type': 'Organization', name: 'iaS', url: 'https://aisafety.es' },
+};
+---
+
+<Layout lang="es" title={`${titulo} | iaS`} description={entradilla} ogTitle={`${titulo} | iaS`} ogDescription={entradilla} canonicalUrl={canonical} soloEspanol>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Glosario terminos={terminos} titulo={titulo} entradilla={entradilla} client:load />
+</Layout>

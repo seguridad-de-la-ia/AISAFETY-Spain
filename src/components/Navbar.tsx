@@ -107,6 +107,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
           { label: "Riesgos de la IA", path: "/riesgos-de-la-ia" },
           { label: "Pausar la IA", path: "/pausar-la-ia" },
           { label: "Mapa conceptual", path: "/mapa-conceptual" },
+          { label: "Glosario inglés-español", path: "/glosario" },
         ] : []),
         { label: t.seminario?.submenu || "Seminario BlueDot", path: "/seminario-bluedot-impact" },
         { label: lang === 'es' ? "Curso Estrategia IAG" : "AGI Strategy Course", path: "/curso-estrategia-agi" },

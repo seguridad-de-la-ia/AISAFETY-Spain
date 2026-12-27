@@ -8,17 +8,17 @@ canonical: https://aisafety.es/riesgos-de-la-ia
 
 ## Cuáles son los riesgos de la IA
 
-Los riesgos de la IA se suelen agrupar en tres tipos: el uso malintencionado, cuando alguien utiliza la IA para hacer daño; los fallos, cuando el sistema se comporta de una forma que nadie quería; y los riesgos sistémicos, que aparecen cuando la IA se extiende por toda la sociedad. Es la clasificación que utiliza el [Informe Internacional sobre la Seguridad de la IA de 2026](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026), dirigido por Yoshua Bengio y elaborado por más de cien expertos, con el respaldo de más de treinta países y organizaciones internacionales.
+Los riesgos de la IA se suelen agrupar en tres tipos: el uso indebido, cuando alguien utiliza la IA para hacer daño; los fallos, cuando el sistema se comporta de una forma que nadie quería; y los riesgos sistémicos, que aparecen cuando la IA se extiende por toda la sociedad. Es la clasificación que utiliza el [Informe Internacional sobre la Seguridad de la IA de 2026](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026), dirigido por Yoshua Bengio y elaborado por más de cien expertos, con el respaldo de más de treinta países y organizaciones internacionales.
 
 El informe se refiere a la IA de uso general, la que está detrás de los asistentes y los agentes que ya utilizan millones de personas. Algunos de estos riesgos ya causan daños documentados, mientras que otros todavía no se han materializado, y conviene no mezclarlos.
 
 | Tipo de riesgo | Ejemplos | Qué se sabe |
 |---|---|---|
-| Uso malintencionado | Fraudes, ciberataques, armas biológicas | Las estafas y los ciberataques con IA ya ocurren |
+| Uso indebido | Fraudes, ciberataques, armas biológicas | Las estafas y los ciberataques con IA ya ocurren |
 | Fallos | Información falsa, pérdida de control | Los errores son habituales; la pérdida de control aún no es posible con los sistemas analizados |
 | Riesgos sistémicos | Empleo, autonomía de las personas | Hay primeros indicios y mucho desacuerdo sobre su alcance |
 
-## Uso malintencionado
+## Uso indebido
 
 ### Estafas, fraudes y contenido falso
 
@@ -148,5 +148,5 @@ Puedes empezar por el [mapa conceptual](/mapa-conceptual), venir al [seminario d
 
 ## Fuentes
 
-- [International AI Safety Report 2026](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026) (en inglés), de donde proceden los datos de las secciones sobre uso malintencionado, fallos, riesgos sistémicos y medidas.
+- [International AI Safety Report 2026](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026) (en inglés), de donde proceden los datos de las secciones sobre uso indebido, fallos, riesgos sistémicos y medidas.
 - [Reglamento de IA, Comisión Europea](https://digital-strategy.ec.europa.eu/es/policies/regulatory-framework-ai), para la clasificación legal y las fechas.
