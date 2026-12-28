@@ -40,7 +40,7 @@ const MapaNoticias: React.FC = () => {
       <div className="mb-6 grid md:grid-cols-[6fr_5fr] gap-6 md:gap-8 items-center rounded-[28px] suave-gris dark:bg-white/5 p-6 md:p-12">
         <div>
           <h2 className="!text-seccion !leading-tight !mt-0 !mb-4 text-balance">Qué está decidiendo cada país sobre la IA</h2>
-          <p className="!mb-5">Las últimas noticias de regulación en español, explicadas en dos frases. Pulsa un país para leer la suya.</p>
+          <p className="!mb-5">Las últimas noticias de regulación en español, explicadas en pocas líneas; pulsa un país para leer la suya.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-3 font-sans text-base md:text-lg">
             <a href="/riesgos-de-la-ia" className={enlaceMapa}>Entiende los riesgos</a>
             <a href="/seguridad-ia-en-espanol" className={enlaceMapa}>Quién trabaja en esto en tu país</a>

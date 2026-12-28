@@ -38,7 +38,7 @@ En 2025, varios desarrolladores publicaron sus modelos con protecciones adiciona
 
 ### Información falsa y errores
 
-Los sistemas de IA se inventan datos, escriben código defectuoso y dan consejos equivocados. El riesgo aumenta con los agentes, que actúan por su cuenta y dejan menos margen para que una persona corrija el error a tiempo.
+Los sistemas de IA dan datos falsos, escriben código defectuoso y ofrecen consejos equivocados, y el riesgo aumenta con los agentes, que actúan por su cuenta y dejan menos margen para que una persona corrija el error a tiempo.
 
 ### Pérdida de control
 
@@ -128,7 +128,7 @@ Una IA segura, o inteligencia artificial segura, es la que hace lo que queremos 
 
 ### ¿Qué riesgos tiene utilizar la IA en el día a día?
 
-Los más habituales son que se invente datos, que dé malos consejos y que te fíes de ella sin comprobarlo. También crecen las estafas hechas con IA. Comprueba lo importante en otra fuente y no le des datos personales que no darías a un desconocido.
+Los más habituales son que dé datos falsos o malos consejos y que te fíes de ella sin comprobarlo, y también crecen las estafas hechas con IA. Por eso conviene comprobar lo importante en otra fuente y no darle datos personales que no darías a un desconocido.
 
 ### ¿Cuáles son los peligros de la IA para la humanidad?
 
@@ -136,11 +136,11 @@ Los que más preocupan son perder el control de sistemas muy avanzados, que ayud
 
 ### ¿Qué beneficios y riesgos tiene la IA?
 
-Puede ahorrar tiempo y ayudar en la medicina, la ciencia o la educación. Los riesgos van desde los errores y las estafas de hoy hasta la pérdida de control, por eso pedimos que se compruebe que es segura antes de lanzarla.
+Puede ahorrar tiempo y ayudar en la medicina, la ciencia o la educación, pero sus riesgos van desde los errores y las estafas de hoy hasta la pérdida de control; por eso pedimos que se compruebe que es segura antes de lanzarla.
 
 ### ¿Cuál es el riesgo más grave de la IA?
 
-No hay consenso. Los daños que ya se producen, como el fraude, afectan hoy a muchas personas, mientras que la pérdida de control o las armas biológicas son menos seguras, pero podrían tener consecuencias irreversibles.
+No hay consenso: los daños que ya se producen, como el fraude, afectan hoy a muchas personas, mientras que la pérdida de control o las armas biológicas son menos seguras, pero podrían tener consecuencias irreversibles.
 
 ### ¿Cómo puedo aprender más sobre los riesgos de la IA en español?
 

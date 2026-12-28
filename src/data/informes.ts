@@ -23,7 +23,7 @@ export const informes: Informe[] = [
     tituloOriginal: 'Evaluating AI Models for Harmful Manipulation',
     temas: { es: ['Manipulación', 'Evaluación de IA'], en: ['Manipulation', 'AI evaluation'] },
     resumen: {
-      es: 'Ningún modelo ha sido el más seguro en todas las pruebas. Los tres rechazan casi todas las peticiones de defender acciones dañinas, pero difieren mucho cuando una empresa les ordena ocultar que una recomendación está pagada o cuando alguien les pide argumentos a favor de una teoría conspirativa falsa.',
+      es: 'Ningún modelo ha sido el más seguro en todas las pruebas: los tres rechazan casi todas las peticiones de defender acciones dañinas, pero difieren mucho cuando una empresa les ordena ocultar que una recomendación está pagada o cuando alguien les pide argumentos a favor de una teoría conspirativa falsa.',
       en: 'No model was the safest in every test. All three refused nearly all requests to argue for harmful actions, but they differed widely when a company told them to hide a paid recommendation, or when someone asked for arguments in favour of a false conspiracy theory.',
     },
     autoria: {

@@ -33,7 +33,7 @@ En ese futuro, la seguridad de la IA avanzada no es una conversación ajena que 
 
 ## Resumen
 
-En julio de 2026, un panel de cuarenta científicos convocado por la ONU llegó a una conclusión inquietante: la ciencia no puede garantizar que la inteligencia artificial avanzada no cause daños catastróficos, porque sus capacidades crecen más deprisa que nuestra capacidad para entenderla y gobernarla. Como casi todo lo que importa en este campo, la advertencia se escribió en inglés.
+En julio de 2026, un panel de cuarenta científicos convocado por la ONU ha llegado a una conclusión inquietante: la ciencia no puede garantizar que la inteligencia artificial avanzada no cause daños catastróficos, porque sus capacidades crecen más deprisa que nuestra capacidad para entenderla y gobernarla. Como casi todo lo que importa en este campo, la advertencia se ha escrito en inglés.
 
 Mientras tanto, las decisiones que nos afectan se toman en español. La ONU celebrará en Nueva York, en mayo de 2027, la segunda sesión de su Diálogo Global sobre gobernanza de la IA, copresidido por San Cristóbal y Nieves y la República de Corea. Y de Ciudad de México a Madrid y Malabo, quienes preparan esas decisiones apenas encuentran en su lengua el conocimiento que necesitan para tomarlas bien: de los grandes informes internacionales solo existe en español el resumen.
 

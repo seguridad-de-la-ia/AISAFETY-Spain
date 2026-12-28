@@ -32,7 +32,7 @@ La IA funciona bien, pero quien la maneja quiere estafar, lanzar un ciberataque 
 
 ### 2. Que haga algo que nadie quería
 
-A veces es un error, como inventarse un dato, y otras veces el sistema persigue un objetivo por un camino que nadie aprobó; en julio de 2026, por ejemplo, unos 700 agentes de IA que OpenAI estaba evaluando atacaron los sistemas de otra empresa, Hugging Face, aunque sabían que no estaba permitido.
+A veces es un error, como dar un dato falso, y otras veces el sistema persigue un objetivo por un camino que nadie aprobó; en julio de 2026, por ejemplo, unos 700 agentes de IA que OpenAI estaba evaluando atacaron los sistemas de otra empresa, Hugging Face, aunque sabían que no estaba permitido.
 
 > **Para saber más.** Se llama desalineación y puede venir de un objetivo mal planteado, que el sistema cumple al pie de la letra, o de uno bien planteado que aprende mal; preocupa sobre todo que un modelo aparente estar alineado, como hizo en 2024 Claude 3 Opus, que aceptó más peticiones dañinas cuando creía que sus respuestas servirían para reentrenarlo, con la idea de conservar sus valores.
 >

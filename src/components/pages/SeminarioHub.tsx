@@ -101,7 +101,7 @@ const SeminarioHub: React.FC<SeminarioHubProps> = ({ lang }) => {
         <section className="max-w-6xl mx-auto mb-16 md:mb-24 rounded-[28px] p-8 md:p-12 suave-naranja dark:border dark:border-white/15 dark:bg-white/5 md:flex md:items-center md:justify-between md:gap-12">
           <div>
             <h2 className="!text-seccion !leading-tight !mt-0 !mb-3 text-balance">{lang === 'es' ? '¿Quieres ir más allá? Haz el curso, en español de principio a fin' : 'Want to go further? Take the course, in Spanish from start to finish'}</h2>
-            <p className="!mb-0">{lang === 'es' ? 'AGI Strategy, de BlueDot Impact: lo lees, lo trabajas y lo debates en tu idioma. Cinco semanas, en línea y gratis.' : 'AGI Strategy, by BlueDot Impact: you read, work and discuss in Spanish. Five weeks, online and free.'}</p>
+            <p className="!mb-0">{lang === 'es' ? 'AGI Strategy, de BlueDot Impact, dura cinco semanas, es gratuito y en línea, y las lecturas, los ejercicios y los debates son en español.' : 'AGI Strategy, by BlueDot Impact: you read, work and discuss in Spanish. Five weeks, online and free.'}</p>
           </div>
           <a href={lang === 'es' ? '/curso-estrategia-agi' : '/en/curso-estrategia-agi'} className="mt-6 md:mt-0 inline-flex shrink-0 items-center rounded-2xl bg-principal px-6 py-3 font-sans text-[1.1875rem] font-bold text-white no-underline hover:opacity-90">{lang === 'es' ? 'Ver el curso' : 'See the course'}</a>
         </section>

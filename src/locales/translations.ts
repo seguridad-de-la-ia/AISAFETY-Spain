@@ -129,7 +129,7 @@ export const translations = {
     },
     collaborators: {
       title: "Red iaS",
-      text: "Conectamos a personas que trabajan en seguridad de la IA en todo el mundo hispanohablante. Aquí encontrarás grupos locales donde conocer gente, aprender y empezar a contribuir, en tu idioma.",
+      text: "Conectamos a personas que trabajan en seguridad de la IA en todo el mundo hispanohablante. Aquí encontrarás grupos locales donde conocer a otras personas, aprender y empezar a contribuir, en tu idioma.",
       mapAlt: "Mapa del mundo que colorea el español como lengua oficial en España, Hispanoamérica y Guinea Ecuatorial, y como minoría importante o significativa en países como Estados Unidos, Canadá, Brasil, Marruecos y Australia.",
       mapLegend: {
         official: "Lengua oficial",
@@ -142,7 +142,7 @@ export const translations = {
       spanishSpeaking: "Nodos en español",
       spanishSpeakingText: "Junto a iaS, grupos locales donde conocer, en español, a personas que investigan, estudian o trabajan en seguridad de la IA.",
       international: "Nodos y redes en el resto del mundo",
-      internationalText: "Redes de otros países que te ponen en contacto con investigadores, profesionales de políticas públicas y gente que acaba de empezar.",
+      internationalText: "Redes de otros países que te ponen en contacto con investigadores, profesionales de políticas públicas y personas que acaban de empezar.",
       cta: "Conoce la red",
     },
     speakersOrgs: {

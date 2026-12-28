@@ -33,7 +33,7 @@ Estas normas se aplican desde el 2 de agosto de 2026. Los sistemas generativos q
 
 ## Qué es una IA de alto riesgo
 
-Una IA de alto riesgo es la que influye en la salud, la seguridad o los derechos de las personas. Está permitida, pero con condiciones. Entran en este nivel, entre otros, los sistemas que se utilizan para:
+Una IA de alto riesgo es la que influye en la salud, la seguridad o los derechos de las personas. Está permitida, pero con condiciones, y en este nivel entran, entre otros, los sistemas que se utilizan para:
 
 - **Empleo:** clasificar currículos o gestionar a los trabajadores.
 - **Educación:** calificar exámenes.
@@ -69,7 +69,7 @@ Depende de para qué la utilizas, no de qué programa sea. El mismo asistente es
 
 ### ¿Afecta la IA de alto riesgo a las pymes?
 
-Sí. Las obligaciones dependen del uso, no del tamaño de la empresa. Una pyme que utiliza IA para descartar currículos o decidir un crédito está en alto riesgo, igual que una multinacional. La diferencia es que las pymes tienen una documentación más sencilla y multas más bajas.
+Sí, porque las obligaciones dependen del uso, no del tamaño de la empresa. Una pyme que utiliza IA para descartar currículos o decidir un crédito está en alto riesgo, igual que una multinacional, aunque las pymes tienen una documentación más sencilla y multas más bajas.
 
 ### ¿Cuál es la multa por incumplir las normas de la IA de alto riesgo?
 
@@ -77,7 +77,7 @@ Hasta 15 millones de euros o el 3 % de la facturación mundial. A una gran empre
 
 ### ¿Riesgo mínimo significa IA segura?
 
-No exactamente. El nivel indica qué exige la ley para un uso concreto, no si el sistema es fiable. Los modelos de IA de uso general tienen además sus propias obligaciones, y sus riesgos más graves los explicamos en [riesgos de la IA](/riesgos-de-la-ia).
+No exactamente, porque el nivel indica qué exige la ley para un uso concreto, no si el sistema es fiable. Los modelos de IA de uso general tienen además sus propias obligaciones, y sus riesgos más graves los explicamos en [riesgos de la IA](/riesgos-de-la-ia).
 
 ## Fuentes
 

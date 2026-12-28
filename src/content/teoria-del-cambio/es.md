@@ -74,7 +74,7 @@ Lo que todavía no hemos demostrado es que ese conocimiento cambie decisiones. L
 - las personas de nuestra red que pasan a puestos donde se decide sobre IA;
 - el uso de la biblioteca desde la administración.
 
-Esta teoría se apoya en supuestos que ponemos a prueba, no que damos por hechos: que el idioma sea una barrera real, que informar sirva, que las exigencias de seguridad reduzcan el riesgo en lugar de llevar el desarrollo a países con menos exigencias y que todavía haya tiempo. Si alguno resulta falso, cambiaremos de camino. Haremos un balance interno en marzo y lo contaremos en público en octubre de 2027.
+Esta teoría se apoya en supuestos que ponemos a prueba, no que damos por hechos: que el idioma sea una barrera real, que informar sirva, que las exigencias de seguridad reduzcan el riesgo en lugar de llevar el desarrollo a países con menos exigencias y que todavía haya tiempo. Si alguno resulta falso, cambiaremos de camino; para saberlo, haremos un balance interno en marzo y lo contaremos en público en octubre de 2027.
 
 ---
 
