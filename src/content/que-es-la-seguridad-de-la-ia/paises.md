@@ -22,7 +22,7 @@ iaS tiene sedes en [Madrid](/delegaciones/madrid), [Valencia](/delegaciones/vale
 
 ### México
 
-[AI Safety México](https://www.aismx.org/) investiga, forma y crea comunidad en torno a la seguridad y la gobernanza de la IA, con cursos en español y hackatones.
+[AI Safety México](https://www.aismx.org/) investiga, forma y conecta a personas interesadas en la seguridad y la gobernanza de la IA, con cursos en español y hackatones.
 
 ### Costa Rica, Cuba, El Salvador, Guatemala, Honduras, Nicaragua, Panamá, Puerto Rico y República Dominicana
 
@@ -32,13 +32,13 @@ Todavía no conocemos ninguna organización dedicada a la seguridad de la IA en 
 
 ### Argentina
 
-[BAISH](https://www.baish.com.ar/es), el Buenos Aires AI Safety Hub, ofrece cursos presenciales, un laboratorio de investigación y una comunidad de más de 400 personas. Las [becas AISAR](https://scholarship.aisafety.ar/) financian investigación en seguridad de la IA hecha en Argentina.
+[BAISH](https://www.baish.com.ar/es), el Buenos Aires AI Safety Hub, ofrece cursos presenciales, un laboratorio de investigación y una red de más de 400 personas, y las [becas AISAR](https://scholarship.aisafety.ar/) financian investigación en seguridad de la IA hecha en Argentina.
 
 ### Chile
 
 [CHAIS](https://chais.cl/) impulsa la seguridad de la IA en Chile, y [AI Safety Initiative @ UC Chile](https://aisuc.dev/) reúne a estudiantes de la Universidad Católica.
 
-**La ley de IA avanza, pero falta lo más importante (diciembre de 2026).** El Senado aprobó el 22 de diciembre, con 34 votos a favor y cuatro abstenciones, la idea de regular la IA. Todavía no es una ley. El proyecto que llegó de la Cámara de Diputados clasifica los sistemas en [cuatro niveles de riesgo](/niveles-de-riesgo-ia), como la ley europea; el Gobierno propone otro texto que elimina esos niveles y las obligaciones especiales para los sistemas de alto riesgo, y sobre él trabajará ahora la comisión. Los cambios se pueden presentar hasta el 8 de enero de 2027. Fuentes: [Diario Financiero](https://www.df.cl/df-lab/tech-empresas/senado-aprueba-idea-de-legislar-el-proyecto-de-ley-que-regula-los-sistemas) y [Poder y Liderazgo](https://www.poderyliderazgo.cl/regulacion-de-inteligencia-artificial-enfrenta-diferencias-entre-el-gobierno-y-el-congreso/).
+**La ley de IA avanza, pero falta lo más importante (diciembre de 2026).** El Senado aprobó el 22 de diciembre, con 34 votos a favor y cuatro abstenciones, la idea de regular la IA, pero todavía no es una ley. El proyecto que llegó de la Cámara de Diputados clasifica los sistemas en [cuatro niveles de riesgo](/niveles-de-riesgo-ia), como la ley europea; el Gobierno propone otro texto que elimina esos niveles y las obligaciones especiales para los sistemas de alto riesgo, y sobre él trabajará ahora la comisión. Los cambios se pueden presentar hasta el 8 de enero de 2027. Fuentes: [Diario Financiero](https://www.df.cl/df-lab/tech-empresas/senado-aprueba-idea-de-legislar-el-proyecto-de-ley-que-regula-los-sistemas) y [Poder y Liderazgo](https://www.poderyliderazgo.cl/regulacion-de-inteligencia-artificial-enfrenta-diferencias-entre-el-gobierno-y-el-congreso/).
 
 ### Colombia
 
@@ -46,11 +46,11 @@ Todavía no conocemos ninguna organización dedicada a la seguridad de la IA en 
 
 ### Ecuador
 
-Hay un grupo local, AI Safety Ecuador, y otro de estudiantes en la Universidad San Francisco de Quito. Ambos figuran en el [directorio de AISafety.com](https://www.aisafety.com/communities).
+Hay un grupo local, AI Safety Ecuador, y otro de estudiantes en la Universidad San Francisco de Quito, y ambos figuran en el [directorio de AISafety.com](https://www.aisafety.com/communities).
 
 ### Perú
 
-[PAIS](https://aisafety.pe/), Perú AI Safety, es una comunidad en formación para estudiantes y profesionales interesados en la seguridad y la gobernanza de la IA.
+[PAIS](https://aisafety.pe/), Perú AI Safety, es una red en formación para estudiantes y profesionales interesados en la seguridad y la gobernanza de la IA.
 
 ### Bolivia, Paraguay, Uruguay y Venezuela
 
@@ -60,7 +60,7 @@ Todavía no conocemos ninguna organización dedicada a la seguridad de la IA en 
 
 ### Guinea Ecuatorial
 
-Es el único país africano donde el español es lengua oficial. Todavía no conocemos ninguna organización de seguridad de la IA allí, y nos gustaría que la primera naciera con iaS: [así se crea una delegación](/delegaciones/crear-una-delegacion).
+Es el único país africano donde el español es lengua oficial y todavía no conocemos allí ninguna organización de seguridad de la IA, así que nos gustaría que la primera naciera con iaS: [así se crea una delegación](/delegaciones/crear-una-delegacion).
 
 ## Redes para toda América Latina
 

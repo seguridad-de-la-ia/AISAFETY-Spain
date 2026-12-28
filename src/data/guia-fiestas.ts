@@ -173,7 +173,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
       },
       {
         q: 'Eso es cosa de Estados Unidos y China',
-        a: 'La IA más avanzada se hace allí, pero se usa aquí: en el colegio, en el trabajo y en la consulta del médico. Si los países hispanohablantes no participan, otros decidirán por ellos. España, Costa Rica, Perú y Uruguay ya respaldan el Llamamiento para el control de los modelos de IA de frontera; México, Argentina, Colombia y Chile todavía no.{14}',
+        a: 'La IA más avanzada se hace allí, pero se usa aquí: en el colegio, en el trabajo y en la consulta del médico. Si los países hispanohablantes no participan, otros decidirán por ellos; España, Costa Rica, Perú y Uruguay ya respaldan el Llamamiento para el control de los modelos de IA de frontera; México, Argentina, Colombia y Chile todavía no.{14}',
         foto: 'onu',
       },
       {
@@ -214,7 +214,7 @@ export const guiaFiestasContent: Record<'es' | 'en', GuiaFiestasContent> = {
     ],
     discord: {
       titulo: 'La conversación sigue en Discord',
-      texto: 'Hay mucha más gente que se hace estas mismas preguntas. En el Discord de iaS puedes seguir hablando de seguridad de la IA en español, contar qué salió en tu sobremesa y enterarte de los próximos encuentros. Es gratis y no hace falta saber de tecnología.',
+      texto: 'Hay mucha más gente que se hace estas mismas preguntas. En el Discord de iaS puedes seguir hablando de seguridad de la IA en español, contar qué salió en tu sobremesa y enterarte de los próximos encuentros, gratis y sin necesidad de saber de tecnología.',
       boton: 'Únete al Discord de iaS',
       alt: 'Público en el primer encuentro de iaS en Madrid',
       compartir: 'Comparte la guía por WhatsApp',

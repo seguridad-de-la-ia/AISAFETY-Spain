@@ -77,7 +77,7 @@ const textos = {
     horaDe: (ciudad: string) => `hora de ${ciudad}`,
     todos: 'Todos',
     presencial: 'Presencial',
-    vacio: 'Ahora mismo no hay eventos anunciados. Sigue el calendario y te avisamos del próximo.',
+    vacio: 'Ahora mismo no hay eventos anunciados; sigue el calendario y te avisaremos del próximo.',
     seguir: 'Seguir el calendario en Luma',
     aviso: 'Los eventos en línea aparecen en tu hora local; los presenciales, en la hora del lugar.',
     filtro: 'Filtrar eventos',

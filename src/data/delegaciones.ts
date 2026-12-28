@@ -156,7 +156,7 @@ export const delegacionValenciaContent = {
     joinIntro: 'Entra en la red de iaS, sigue nuestras novedades o escríbenos.',
     // Declaración de misión de Valencia: va bajo el título de la cabecera.
     missionStatement:
-      'Valencia ya forma a quienes construyen la IA. Nuestra misión es que también la hagan segura: en inglés, en castellano y en valenciano.',
+      'Valencia ya forma a quienes construyen la IA, y nuestra misión es que también la hagan segura: en inglés, en castellano y en valenciano.',
     contactCardTitle: 'Escríbenos',
   },
   en: {

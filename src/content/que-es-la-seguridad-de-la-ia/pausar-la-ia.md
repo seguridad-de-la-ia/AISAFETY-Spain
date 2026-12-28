@@ -16,12 +16,12 @@ En **iaS** pedimos justo eso, y apoyamos los pasos verificables que lleven a ell
 
 En julio de 2026, un panel de cuarenta científicos convocado por la ONU concluyó que la ciencia no puede garantizar que la IA avanzada no cause daños catastróficos, porque sus capacidades crecen más deprisa que nuestra comprensión de ella.
 
-Con un medicamento o un avión se comprueba primero y se utiliza después. Con la IA más avanzada pedimos lo mismo. Los daños que preocupan están explicados en [riesgos de la IA](/riesgos-de-la-ia).
+Un medicamento o un avión se comprueban antes de utilizarse, y pedimos lo mismo para la IA más avanzada; los daños que preocupan están explicados en [riesgos de la IA](/riesgos-de-la-ia).
 
 ## Quién lo pide
 
 - **Marzo de 2023.** El Future of Life Institute publica una [carta abierta](https://futureoflife.org/es/open-letter/pause-giant-ai-experiments/) que pide parar al menos seis meses el entrenamiento de los sistemas más potentes que GPT-4.
-- **Octubre de 2025.** La [Declaración sobre la Superinteligencia](https://superintelligence-statement.org/es) pide prohibir su desarrollo hasta que haya consenso científico y respaldo de la ciudadanía. La firman Geoffrey Hinton y Yoshua Bengio.
+- **Octubre de 2025.** La [Declaración sobre la Superinteligencia](https://superintelligence-statement.org/es) pide prohibir su desarrollo hasta que haya consenso científico y respaldo de la ciudadanía, y la firman, entre otros, Geoffrey Hinton y Yoshua Bengio.
 - **Septiembre de 2026.** España firma el Llamamiento para el control de los modelos de IA de frontera y, el 15 de diciembre, lo respalda ante la Asamblea General de la ONU junto a otros 35 países.
 
 También trabajan en ello otras organizaciones, como [PauseAI España](https://pauseai.es), que organiza peticiones y campañas ciudadanas. iaS informa, forma y lleva propuestas a las instituciones, en español.
@@ -29,7 +29,7 @@ También trabajan en ello otras organizaciones, como [PauseAI España](https://p
 ## Qué se dice en contra
 
 - **«Si paramos aquí, seguirán otros».** Por eso la propuesta es un acuerdo internacional que se pueda verificar, no una pausa de un solo país.
-- **«Perderemos los beneficios de la IA».** Una pausa los retrasaría en los sistemas más avanzados. Los que ya se utilizan seguirían funcionando.
+- **«Perderemos los beneficios de la IA».** Una pausa los retrasaría en los sistemas más avanzados, pero los que ya se utilizan seguirían funcionando.
 - **«No se puede comprobar».** Es una dificultad real: todavía no hay un sistema de verificación internacional en marcha, y ponerlo a punto es parte de lo que se pide.
 
 No hay consenso entre los especialistas: algunos creen que una pausa es el instrumento equivocado o que no se podría hacer cumplir.
@@ -48,15 +48,15 @@ En nuestra biblioteca hay dos fichas sobre este debate: [¿podremos detener el d
 
 ### ¿Se puede pausar la IA?
 
-Un país solo no puede. Haría falta un acuerdo entre los Estados donde se desarrolla la IA más avanzada y una forma de comprobar que se cumple.
+Un país solo no puede: haría falta un acuerdo entre los Estados donde se desarrolla la IA más avanzada y una forma de comprobar que se cumple.
 
 ### ¿Es lo mismo pausar que prohibir la IA?
 
-No. Se pide frenar los sistemas más avanzados hasta que se demuestre que son seguros, no prohibir la inteligencia artificial.
+No, porque lo que se pide es frenar los sistemas más avanzados hasta que se demuestre que son seguros, no prohibir la inteligencia artificial.
 
 ### ¿Cómo desactivo la IA de mi móvil o de mi buscador?
 
-Es otra cosa: se hace en los ajustes de cada aplicación. Esta página trata de frenar el desarrollo de la IA más avanzada.
+Eso se hace en los ajustes de cada aplicación; esta página trata de otra cosa, frenar el desarrollo de la IA más avanzada.
 
 ## Fuentes
 

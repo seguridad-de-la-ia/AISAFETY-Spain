@@ -98,12 +98,12 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
     imageAlt: 'Personas de iaS en un encuentro en Madrid',
     titulo: 'Buscamos voluntariado',
     bajada:
-      'Ahora mismo hay {n} vacantes. Revisamos las solicitudes según llegan, así que puedes apuntarte cuando quieras.',
+      'Ahora mismo hay {n} vacantes, y revisamos las solicitudes según llegan, así que puedes apuntarte cuando quieras.',
     botonFormulario: 'Formulario de voluntariado',
     puestosAbiertos: 'Vacantes',
     funcionaTitulo: 'Funcionamos con voluntariado',
     funcionaTexto: [
-      'Todos los puestos de esta página son voluntarios, por ahora. Los ocupan personas a las que les importa que la IA avanzada sea segura y que pueden dedicarle entre 2 y 4 horas a la semana, además de sus estudios o su trabajo.',
+      'Todos los puestos de esta página son voluntarios, por ahora, y los ocupan personas a las que les importa que la IA avanzada sea segura y que pueden dedicarle entre 2 y 4 horas a la semana, además de sus estudios o su trabajo.',
       `iaS es el primer espacio de seguridad de la IA en español: organizamos [seminarios en línea](${L.seminarios}) el primer y el tercer miércoles de cada mes, impartimos en español el [Curso de Estrategia ante la IAG](${L.curso}), con el currículo de [BlueDot Impact](${L.bluedot}), cuya próxima cohorte empieza después del 1 de marzo de 2027, y coordinamos [REDiaS](${L.red}), la red de grupos de seguridad de la IA del mundo hispanohablante.`,
     ],
     formularioTitulo: 'Un único formulario para todos los puestos',
@@ -157,12 +157,12 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
           `Incorporar las indicaciones de [Eduardo](${L.eduardo}) sobre estilo y prioridades.`,
         ],
         perfil: [
-          { etiqueta: 'Campo', texto: 'abierto. Ayuda venir de diseño gráfico, diseño de producto, bellas artes o comunicación visual.' },
+          { etiqueta: 'Campo', texto: 'abierto, aunque ayuda venir de diseño gráfico, diseño de producto, bellas artes o comunicación visual.' },
           { etiqueta: 'Nivel', texto: 'no importa; pesa más el portafolio que los títulos.' },
           {
             etiqueta: 'Experiencia',
             texto:
-              'diseño gráfico e identidad visual, con portafolio. Manejo de Figma y Adobe Photoshop. Se valora haber diseñado páginas web o piezas para redes.',
+              'diseño gráfico e identidad visual, con portafolio, y manejo de Figma y Adobe Photoshop; se valora haber diseñado páginas web o piezas para redes.',
           },
           {
             etiqueta: 'Habilidades',
@@ -175,8 +175,9 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
       },
       {
         id: 'comunidades',
+        // La opción del formulario sigue siendo «Responsable de comunidades (REDiaS)» hasta que se renombre en Airtable
         opcionFormulario: 'Responsable de comunidades (REDiaS)',
-        titulo: 'Responsable de comunidades (REDiaS)',
+        titulo: 'Responsable de red (REDiaS)',
         dedicacion: 'De 2 a 4 horas a la semana, en remoto',
         responde: `Depende de [Arantxa (Operaciones)](${L.arantxa})`,
         descripcion: `Mantener vivos y ordenados los grupos de iaS en [Discord](${L.discord}), WhatsApp y Signal, y coordinar [REDiaS](${L.red}), la red de grupos de seguridad de la IA en español.`,
@@ -187,15 +188,15 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
           `Publicar en [Discord](${L.discord}) un recurso a la semana: un curso, un artículo, una traducción o una convocatoria.`,
           `Mantener al día el [calendario de REDiaS](${L.calendarioRedias}) con los eventos de iaS y de las organizaciones amigas, y pedir los suyos a quien no los comparta.`,
           'Coordinarte con los responsables de cada grupo y derivar a cada persona al grupo de su país.',
-          'Proponer actividades para la red, como grupos de lectura o hackatones pequeñas.',
+          'Proponer actividades para la red, como grupos de lectura o hackatones pequeños.',
         ],
         perfil: [
-          { etiqueta: 'Campo', texto: 'abierto. Ayuda venir de la dinamización de grupos, educación, organización de eventos o altruismo eficaz.' },
+          { etiqueta: 'Campo', texto: 'abierto, aunque ayuda venir de la dinamización de grupos, educación, organización de eventos o altruismo eficaz.' },
           { etiqueta: 'Nivel', texto: 'no importa.' },
           {
             etiqueta: 'Experiencia',
             texto:
-              'haber moderado o dinamizado un grupo en línea (Discord, WhatsApp, Slack o similares). Se valora conocer el ecosistema de seguridad de la IA o del altruismo eficaz.',
+              'haber moderado o dinamizado un grupo en línea (Discord, WhatsApp, Slack o similares); se valora conocer el ecosistema de seguridad de la IA o del altruismo eficaz.',
           },
           {
             etiqueta: 'Habilidades',
@@ -203,7 +204,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
           },
         ],
         conQuien: `[Arantxa (Operaciones)](${L.arantxa}), [Eduardo (Comunicación)](${L.eduardo}) y los responsables de los grupos de [REDiaS](${L.red}) internacionales.`,
-        comoApuntarte: `en el [formulario](${L.formulario}), en «¿A qué puesto te apuntas?», elige «Responsable de comunidades (REDiaS)».`,
+        comoApuntarte: `en el [formulario](${L.formulario}), en «¿A qué puesto te apuntas?», elige la opción de REDiaS.`,
       },
     ],
   },
@@ -290,7 +291,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
       {
         id: 'comunidades',
         opcionFormulario: 'Responsable de comunidades (REDiaS)',
-        titulo: 'Community lead (REDiaS)',
+        titulo: 'Network lead (REDiaS)',
         dedicacion: '2 to 4 hours a week, remote',
         responde: `Reports to [Arantxa (Operations)](${L.arantxa})`,
         descripcion: `Keep iaS's groups on [Discord](${L.discord}), WhatsApp and Signal lively and well organised, and coordinate [REDiaS](${L.red}), the network of AI safety groups in Spanish.`,
@@ -317,7 +318,7 @@ export const voluntariadoContent: Record<'es' | 'en', VoluntariadoContent> = {
           },
         ],
         conQuien: `[Arantxa (Operations)](${L.arantxa}), [Eduardo (Communications)](${L.eduardo}) and the organisers of the international [REDiaS](${L.red}) groups.`,
-        comoApuntarte: `on the [form](${L.formulario}), under “¿A qué puesto te apuntas?”, choose “Responsable de comunidades (REDiaS)”.`,
+        comoApuntarte: `on the [form](${L.formulario}), under “¿A qué puesto te apuntas?”, choose the REDiaS option.`,
       },
     ],
   },

@@ -26,8 +26,8 @@ const tipos = [
   {
     id: 'fallos', titulo: 'Fallos de la IA', Icono: Bug, tono: 'suave-morado', frase: 'El sistema hace algo que nadie quería.', estado: 'Los errores, a diario; perder el control, todavía no',
     riesgos: [
-      { t: 'Información falsa y errores', c: 'Se inventa datos y da malos consejos. Con los agentes, que actúan solos, es más difícil corregirla a tiempo.' },
-      { t: 'Pérdida de control', c: 'Que una IA actúe sin que nadie pueda pararla. En febrero de 2026 no tenían capacidad para ello, pero mejoraban.', p: ['cot-red-handed-monitorizar-pensamientos-ia', 'ai-safety-via-debate-capacidades-asimetricas'] },
+      { t: 'Información falsa y errores', c: 'La IA da datos falsos y consejos equivocados, y con los agentes, que ejecutan tareas por su cuenta, es más difícil corregir el error a tiempo.' },
+      { t: 'Pérdida de control', c: 'Sería que una IA actuara sin que nadie pudiera pararla, algo que los sistemas de febrero de 2026 todavía no podían provocar, aunque iban mejorando.', p: ['cot-red-handed-monitorizar-pensamientos-ia', 'ai-safety-via-debate-capacidades-asimetricas'] },
     ],
   },
   {
@@ -35,8 +35,8 @@ const tipos = [
     riesgos: [
       { t: 'Empleo', c: 'Hay indicios de menos trabajo para quien empieza en ocupaciones como la escritura.' },
       { t: 'Autonomía de las personas', c: 'Depender de la IA puede debilitar el pensamiento crítico.' },
-      { t: 'Dependencia de unos pocos países y empresas', c: 'Si está en pocas manos, los demás países no pueden decir «no».', p: ['europa-2031-dependencia-ia-soberania-tecnologica-lucia-kubusch'] },
-      { t: 'Una IA que entiende peor el español', c: 'Aprende sobre todo en inglés, y eso afecta a más de 650 millones de personas.', p: ['sesgo-linguistico-digital-gobernanza-ia', 'detectando-sesgos-contextuales-en-modelos-de-lenguaje'] },
+      { t: 'Dependencia de unos pocos países y empresas', c: 'Si la IA más avanzada está en pocas manos, los demás países pierden capacidad de decidir.', p: ['europa-2031-dependencia-ia-soberania-tecnologica-lucia-kubusch'] },
+      { t: 'Una IA que entiende peor el español', c: 'Se entrena sobre todo con textos en inglés, y eso afecta a más de 650 millones de personas.', p: ['sesgo-linguistico-digital-gobernanza-ia', 'detectando-sesgos-contextuales-en-modelos-de-lenguaje'] },
     ],
   },
 ];
@@ -78,7 +78,7 @@ const Riesgos: React.FC<Props> = ({ textos, ponentes }) => {
         <header className="mx-auto max-w-[1100px] px-6 md:px-8 grid lg:grid-cols-[6fr_5fr] gap-8 lg:gap-12 items-center">
           <div>
             <h1 className="como-h2 !mb-5">Riesgos de la IA</h1>
-            <p className="bajada !mb-6">Unos ya hacen daño. Otros aún no han llegado. Aquí tienes cada uno en dos frases.</p>
+            <p className="bajada !mb-6">Algunos riesgos de la IA ya causan daños y otros todavía no se han producido; aquí te explicamos, uno por uno, qué se sabe de ellos.</p>
             <a href="#uso-indebido" className={boton}>Ver los riesgos <ArrowRight size={20} aria-hidden="true" /></a>
           </div>
           <img src={foto.src} width={foto.width} height={foto.height} alt="Charla de iaS sobre los riesgos de la IA, con el público delante" fetchPriority="high" className="w-full aspect-[3/2] rounded-[28px] object-cover" />

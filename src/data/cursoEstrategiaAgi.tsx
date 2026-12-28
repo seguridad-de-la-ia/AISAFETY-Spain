@@ -208,7 +208,7 @@ export const cursoEstrategiaAgiContent = {
     // La única cita fija es la reunión semanal de 2 h; las lecturas se hacen cuando cada cual quiera (no poner «5 h a la semana»: suena a 5 h fijas)
     chips: ['Gratis', 'En línea', 'En español', '5 semanas', 'Una reunión de 2 h a la semana', 'Lecturas a tu ritmo', 'Sin requisitos técnicos'],
     // Tarjeta de la portada, junto al título
-    heroCard: 'El curso AGI Strategy de BlueDot Impact, en español de principio a fin: lo lees, lo trabajas y lo debates en tu idioma. Cinco semanas, en línea y gratis.',
+    heroCard: 'El curso AGI Strategy de BlueDot Impact, en español de principio a fin, con lecturas, ejercicios y debates durante cinco semanas, en línea y gratis.',
     // Mientras no haya fechas ni inscripción abierta, la página solo anuncia la próxima cohorte
     proximaCohorte: 'La próxima cohorte empezará después del 1 de marzo de 2027.',
     avisame: 'Avísame cuando abra la inscripción',
