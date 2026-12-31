@@ -21,6 +21,7 @@ import FranjaPonentes from '@components/FranjaPonentes';
 import PreguntasPortada, { preguntasPortada } from '@components/PreguntasPortada';
 import MapaHispanohablante from '@components/MapaHispanohablante';
 import { voluntariadoContent, rutaPuesto } from '@data/voluntariado';
+import EventoPresencial, { hastaEventoPresencial } from '@components/EventoPresencial';
 import ProximosEventos, { eventos, vigentes, inscripcionAbierta, nombreDe, conUtm, claseDistintivo } from '@components/ProximosEventos';
 
 // --- Import assets (logo de BlueDot; los de la red están en src/data/red.ts) ---
@@ -141,6 +142,8 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                 className="relative flex-1 flex items-center justify-center pt-[clamp(5.5rem,3.5rem+5vw,6.5rem)] md:pt-[clamp(5.5rem,3.5rem+5vw,6.5rem)] pb-[clamp(1.5rem,0.5rem+1.5vw,2.5rem)] md:pb-[clamp(1.5rem,0.5rem+1.5vw,2.5rem)] bajo:pt-[clamp(5.5rem,2rem+8vh,7rem)] bajo:pb-[clamp(1rem,2vh,1.5rem)] overflow-hidden"
             >
                 <div className="text-center z-10 animate-fade-in-up w-full">
+                    {/* Lo primero de la portada hasta el 21 de enero: dejar el correo para el encuentro presencial */}
+                    <EventoPresencial lang={lang} generado={generado} className="mb-5 md:mb-7 bajo:mb-4" />
                     {/* Última entrega de Semana iaS, con fecha: que se vea que iaS publica cada semana */}
                     <UltimoBoletin lang={lang} />
                     {/* Como BAISH: etiqueta (qué es iaS), promesa (qué consigue) y una frase con datos (cómo y cuánto) */}
@@ -156,7 +159,8 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                     <div className="flex flex-col md:flex-row gap-3 md:gap-4 pt-[clamp(0.75rem,-0.25rem+3.5vw,2rem)] bajo:pt-[clamp(0.5rem,3vh,3rem)]">
                         {/* Solo dos llamadas: la principal (Luma) y la secundaria (alta). «Léenos» ya está en el menú y «¿Qué es…?» en «¿Por dónde empiezas?» */}
                         {/* Con evento próximo: abre su página de Luma (inscripción). Sin eventos: baja a la sección, que invita a seguir el calendario */}
-                        <a
+                        {/* Sin evento en Luma pero con el encuentro presencial anunciado arriba, este botón sobra: bajaría a una lista sin él */}
+                        {(proximo || ahora >= hastaEventoPresencial) && <a
                             {...(proximo
                                 ? { href: conUtm(proximo.url, 'portada-hero'), target: '_blank', rel: 'noopener noreferrer' }
                                 : { href: '#proximos-eventos' })}
@@ -171,7 +175,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
                                     </span>
                                 </>
                             ) : t.hero.ctaEvents}
-                        </a>
+                        </a>}
                         {/* Secundario: borde en el naranja de la marca; texto en un naranja más oscuro (claro) o más claro (oscuro) para llegar a 4,5:1 */}
                         {/* Abre la misma ventana de alta que el resto de botones «¡Quiero formar parte!»; no es el formulario de la red (REDiaS) */}
                         <button type="button" data-alta onClick={() => openModal('subscribe')} className="flex-1 flex items-center justify-center text-center py-[clamp(0.75rem,0.5rem+0.6vw,1rem)] text-[1.1875rem] rounded-2xl border-2 border-principal bg-transparent text-[#c23500] dark:text-[#ff7a45] font-bold no-underline hover:bg-principal/10 dark:hover:bg-principal/15 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2 focus-visible:ring-offset-secundarios-light dark:focus-visible:ring-offset-secundarios-dark">

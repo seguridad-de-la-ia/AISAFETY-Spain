@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import Navbar from '@components/Navbar';
 import Footer from '@components/Footer';
 import JoinModal from '@components/JoinModal';
+import EventoPresencial from '@components/EventoPresencial';
 import ProximosEventos, { CALENDARIO_LUMA, conUtm } from '@components/ProximosEventos';
 import { translations } from '@locales/translations';
 
@@ -56,6 +57,7 @@ const Eventos: React.FC<{ lang: Language; charlas: CharlaVista[] }> = ({ lang, c
 
       <main className="pt-36 md:pt-44 px-6 md:px-20 lg:px-24 pb-20 md:pb-32 bg-secundarios-light dark:bg-secundarios-dark min-h-screen transition-colors duration-300 text-secundarios-dark dark:text-secundarios-light">
         <div className="max-w-[1100px] mx-auto">
+          <EventoPresencial lang={lang} className="mb-10 md:mb-14" />
           <header className="mb-10 md:mb-14 grid lg:grid-cols-[6fr_5fr] items-center gap-8 lg:gap-12">
             <div>
               <h1 className="como-h2 text-secundarios-dark dark:text-white !mb-3">{c.titulo}</h1>
