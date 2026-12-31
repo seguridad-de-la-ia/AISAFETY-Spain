@@ -23,12 +23,12 @@ export function rutaEnOtroIdioma(pathname: string, lang: 'es' | 'en'): string {
   const limpia = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
   if (lang === 'es') {
-    if (soloEnEspanol.has(limpia)) return '/en/';
+    if (soloEnEspanol.has(limpia)) return '/en';
     // Las fichas informativas solo existen en español: se lleva a la biblioteca en inglés, que las enlaza
     if (limpia.startsWith('/biblioteca/ficha-informativa-')) return '/en/biblioteca';
     const traducida = rutasEsEn[limpia] ?? traducirPrefijo(limpia, rutasEsEn);
     if (traducida) return traducida + barraFinal;
-    return pathname === '/' ? '/en/' : `/en${pathname}`;
+    return pathname === '/' ? '/en' : `/en${pathname}`;
   }
 
   const traducida = rutasEnEs[limpia] ?? traducirPrefijo(limpia, rutasEnEs);
