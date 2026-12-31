@@ -97,7 +97,7 @@ const GuiaFiestas: React.FC<{ lang: Language }> = ({ lang }) => {
 
   // Pasada la fecha, aunque la web no se haya vuelto a publicar, la página lleva a la portada
   useEffect(() => {
-    if (!guiaFiestasVigente()) window.location.replace(lang === 'es' ? '/' : '/en/');
+    if (!guiaFiestasVigente()) window.location.replace(lang === 'es' ? '/' : '/en');
   }, [lang]);
 
   return (

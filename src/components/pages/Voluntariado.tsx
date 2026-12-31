@@ -19,7 +19,7 @@ export const localizar = (href: string, lang: Language): string => {
   if (!href.startsWith('/') || lang === 'es') return href;
   const [ruta, ancla] = href.split('#');
   const base = Object.keys(rutasEsEn).find((r) => ruta === r || ruta.startsWith(`${r}/`));
-  const traducida = base ? rutasEsEn[base] + ruta.slice(base.length) : ruta === '/' ? '/en/' : `/en${ruta}`;
+  const traducida = base ? rutasEsEn[base] + ruta.slice(base.length) : ruta === '/' ? '/en' : `/en${ruta}`;
   return ancla ? `${traducida}#${ancla}` : traducida;
 };
 

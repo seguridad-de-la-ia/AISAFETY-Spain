@@ -5,7 +5,7 @@ import GuiaFiestas from '../../components/pages/GuiaFiestas.tsx';
 import { guiaFiestasContent, guiaFiestasVigente, FIN_GUIA_FIESTAS } from '../../data/guia-fiestas';
 
 // Si la web se publica después de la fecha, la ruta ya no existe: lleva a la portada
-if (!guiaFiestasVigente()) return Astro.redirect('/en/');
+if (!guiaFiestasVigente()) return Astro.redirect('/en');
 
 const c = guiaFiestasContent.en;
 const alternates = { es: guiaFiestasContent.es.canonical, en: guiaFiestasContent.en.canonical };
@@ -24,7 +24,7 @@ const fin = Date.parse(FIN_GUIA_FIESTAS);
   alternates={alternates}
 >
   <!-- Pasada la fecha, aunque la web no se haya vuelto a publicar, se va a la portada antes de pintar nada -->
-  <script is:inline slot="head" define:vars={{ fin, inicio: '/en/' }}>
+  <script is:inline slot="head" define:vars={{ fin, inicio: '/en' }}>
     if (Date.now() >= fin) window.location.replace(inicio);
   </script>
   <GuiaFiestas lang="en" client:load />

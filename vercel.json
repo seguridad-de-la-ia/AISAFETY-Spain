@@ -91,6 +91,106 @@
       "permanent": true
     },
     {
+      "source": "/biblioteca-papers/sesgo-linguistico-y-diversidad-cultural-",
+      "destination": "/biblioteca/sesgo-linguistico-y-diversidad-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/biblioteca-papers/sesgo-linguistico-y-diversidad-cultural-/",
+      "destination": "/biblioteca/sesgo-linguistico-y-diversidad-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/biblioteca/sesgo-linguistico-y-diversidad-cultural-",
+      "destination": "/biblioteca/sesgo-linguistico-y-diversidad-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/biblioteca/sesgo-linguistico-y-diversidad-cultural-/",
+      "destination": "/biblioteca/sesgo-linguistico-y-diversidad-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/en/biblioteca-papers/sesgo-linguistico-y-diversidad-cultural-",
+      "destination": "/en/biblioteca/sesgo-linguistico-y-diversidad-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/en/biblioteca-papers/sesgo-linguistico-y-diversidad-cultural-/",
+      "destination": "/en/biblioteca/sesgo-linguistico-y-diversidad-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/en/biblioteca/sesgo-linguistico-y-diversidad-cultural-",
+      "destination": "/en/biblioteca/sesgo-linguistico-y-diversidad-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/en/biblioteca/sesgo-linguistico-y-diversidad-cultural-/",
+      "destination": "/en/biblioteca/sesgo-linguistico-y-diversidad-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/en/red",
+      "destination": "/en/network",
+      "permanent": true
+    },
+    {
+      "source": "/en/teoria-del-cambio",
+      "destination": "/en/theory-of-change",
+      "permanent": true
+    },
+    {
+      "source": "/en/vacantes",
+      "destination": "/en/open-positions",
+      "permanent": true
+    },
+    {
+      "source": "/en/vacantes/:puesto",
+      "destination": "/en/open-positions/:puesto",
+      "permanent": true
+    },
+    {
+      "source": "/en/glosario",
+      "destination": "/glosario",
+      "permanent": true
+    },
+    {
+      "source": "/en/mapa-conceptual",
+      "destination": "/mapa-conceptual",
+      "permanent": true
+    },
+    {
+      "source": "/en/niveles-de-riesgo-ia",
+      "destination": "/niveles-de-riesgo-ia",
+      "permanent": true
+    },
+    {
+      "source": "/en/pausar-la-ia",
+      "destination": "/pausar-la-ia",
+      "permanent": true
+    },
+    {
+      "source": "/en/que-es-la-seguridad-de-la-ia",
+      "destination": "/que-es-la-seguridad-de-la-ia",
+      "permanent": true
+    },
+    {
+      "source": "/en/riesgos-de-la-ia",
+      "destination": "/riesgos-de-la-ia",
+      "permanent": true
+    },
+    {
+      "source": "/en/seguridad-ia-en-espanol",
+      "destination": "/seguridad-ia-en-espanol",
+      "permanent": true
+    },
+    {
+      "source": "/en/biblioteca/:ficha(ficha-informativa-.*)",
+      "destination": "/biblioteca/:ficha",
+      "permanent": true
+    },
+    {
       "source": "/biblioteca-papers",
       "destination": "/biblioteca",
       "statusCode": 301

@@ -88,4 +88,4 @@ This theory rests on assumptions that we test rather than take for granted: that
 - **October 2027.** Our first public review of what we have achieved.
 - **Before the end of 2027.** These risks are known in Spanish and inform the decisions of at least one institution.
 
-**Join us.** What is decided in the coming years will affect us all, and there is room for everyone: as a reader, translator, speaker or funder. You can [subscribe to Semana iaS](https://seguridaddelaia.substack.com/) (in Spanish), [volunteer with us](/en/voluntariado) or, if you would like to fund this work or give a talk, [write to us](mailto:hola@aisafety.es).
+**Join us.** What is decided in the coming years will affect us all, and there is room for everyone: as a reader, translator, speaker or funder. You can [subscribe to Semana iaS](https://seguridaddelaia.substack.com/) (in Spanish), [volunteer with us](/en/open-positions) or, if you would like to fund this work or give a talk, [write to us](mailto:hola@aisafety.es).

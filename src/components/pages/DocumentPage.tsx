@@ -51,7 +51,7 @@ const DocumentPage: React.FC<DocumentPageProps> = ({ lang, header: content, subj
                 aria-label="breadcrumb"
                 className="mb-6 flex items-center gap-2 font-sans text-sm font-semibold text-secundarios-dark/75 dark:text-secundarios-light/75"
               >
-                <a href={`${langPrefix}${content.breadcrumbParentHref ?? '/que-hacemos'}`} className="hover:text-principal transition-colors">
+                <a href={`${langPrefix}${content.breadcrumbParentHref ?? '/que-hacemos'}`.replace(/(.)\/$/, '$1')} className="hover:text-principal transition-colors">
                   {content.breadcrumbParent}
                 </a>
                 <ChevronRight size={14} aria-hidden="true" className="shrink-0 opacity-60" />

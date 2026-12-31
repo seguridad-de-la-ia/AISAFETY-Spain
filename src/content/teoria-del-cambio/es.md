@@ -88,4 +88,4 @@ Esta teoría se apoya en supuestos que ponemos a prueba, no que damos por hechos
 - **Octubre de 2027.** Primer balance público de lo conseguido.
 - **Antes de que acabe 2027.** Que estos riesgos se conozcan en español y entren en las decisiones de al menos una institución.
 
-**Súmate.** Lo que se decida en los próximos años nos afectará a todos, y hay sitio para cada cual: como lector, como traductor, como ponente o como financiador. Puedes [suscribirte a Semana iaS](https://seguridaddelaia.substack.com/), [colaborar como voluntario](/voluntariado) o, si quieres financiar este trabajo o dar una charla, [escribirnos](mailto:hola@aisafety.es).
+**Súmate.** Lo que se decida en los próximos años nos afectará a todos, y hay sitio para cada cual: como lector, como traductor, como ponente o como financiador. Puedes [suscribirte a Semana iaS](https://seguridaddelaia.substack.com/), [colaborar como voluntario](/vacantes) o, si quieres financiar este trabajo o dar una charla, [escribirnos](mailto:hola@aisafety.es).

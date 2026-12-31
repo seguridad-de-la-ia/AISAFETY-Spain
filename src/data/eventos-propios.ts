@@ -55,7 +55,7 @@ export const eventosPropios: Evento[] = [
     visibleHasta: '2027-03-01T00:00:00+01:00',
     inscripcionHasta: '2026-12-14T12:00:00Z', // = CIERRE_INSCRIPCION_CURSO (AvisoUltimoDia.tsx)
     trasCierre: {
-      url: { es: '/curso-estrategia-agi/', en: '/en/curso-estrategia-agi/' },
+      url: { es: '/curso-estrategia-agi', en: '/en/curso-estrategia-agi' },
       texto: { es: 'Ver el curso', en: 'See the course' },
     },
     porFechas: true,

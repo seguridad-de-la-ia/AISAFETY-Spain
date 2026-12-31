@@ -143,7 +143,7 @@ const Navbar: React.FC<NavbarProps> = ({ lang, sinBoletin = false }) => {
       <div className={`max-w-[1400px] mx-auto px-4 md:px-12 lg:px-8 xl:px-12 grid grid-cols-[auto_minmax(0,1fr)_auto] lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] gap-x-2 sm:gap-x-6 items-center relative z-50 transition-all duration-500 ease-in-out ${scrolled ? 'py-3 md:py-4' : 'py-4 md:py-8 bajo:py-5'}`}>
         {/* Logo */}
         <a 
-          href={lang === 'es' ? "/" : "/en/"}
+          href={lang === 'es' ? "/" : "/en"}
           onClick={() => {
             setIsOpen(false);
             setOpenSubmenu(null);
