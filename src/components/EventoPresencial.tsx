@@ -24,12 +24,11 @@ const enviarAHoja = async (etiqueta: string, email: string, lang: string) => {
   }
 };
 
-// Es un «reserva la fecha»: primero qué gana quien viene y, debajo, cuándo y dónde. La hora es aproximada hasta que salga la invitación
+// Solo lo imprescindible: qué es, cuándo y dónde. La hora es aproximada hasta que salga la invitación
 const textos = {
   es: {
-    aviso: 'Reserva la fecha', titulo: '¿Y si la IA se nos va de las manos?',
-    que: 'De evitarlo se ocupa la seguridad de la IA: te contamos en persona qué riesgos hay y qué puedes hacer tú, aunque partas de cero.',
-    fecha: 'Jueves 21 de enero', lugar: 'Celonis, Madrid', hora: 'de 19:00 a 21:30 (aprox.)',
+    aviso: 'Encuentro presencial en Madrid', titulo: '¿Y si la IA se nos va de las manos?',
+    fecha: 'Jueves 21 de enero', lugar: 'En Celonis', hora: 'hacia las 19:00',
     alt: 'Osmani Redondo y parte del público en un encuentro anterior',
     etiqueta: '¿Te vienes?', campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
     listo: '¡Hecho! Te enviaremos la invitación a',
@@ -39,9 +38,8 @@ const textos = {
     uso: 'Te enviaremos la invitación.', privacidad: 'Privacidad', ruta: '/privacidad',
   },
   en: {
-    aviso: 'Save the date', titulo: 'What if AI gets out of hand?',
-    que: 'Preventing that is what AI safety is about: join us to find out what the risks are and what you can do, even if you are new to it.',
-    fecha: 'Thursday 21 January', lugar: 'Celonis, Madrid', hora: 'around 19:00 to 21:30',
+    aviso: 'In-person meetup in Madrid', titulo: 'What if AI gets out of hand?',
+    fecha: 'Thursday 21 January', lugar: 'At Celonis', hora: 'around 19:00',
     alt: 'Osmani Redondo and part of the audience at a previous meetup',
     etiqueta: 'Are you coming?', campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
     listo: 'Done! We will send your invitation to',
@@ -77,7 +75,7 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
     setAlta((await enviarAHoja(ETIQUETA_ALTA, correo, lang)) ? 'listo' : 'error');
   };
 
-  // Texto, formulario y foto, en ese orden: la foto va a la derecha para que la mirada lleve al formulario.
+  // En el móvil, la foto va arriba y a lo ancho: en una columna estrecha se cortaba la cara. Desde 768 px, a la derecha.
   // Fondo blanco y un solo bloque naranja, el botón.
   return (
     <section
@@ -85,15 +83,14 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
       aria-labelledby={`${id}-titulo`}
       className={`scroll-mt-28 relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-secundarios-dark/15 dark:border-secundarios-light/20 bg-white dark:bg-white/10 shadow-anthro-card text-left font-sans text-secundarios-dark dark:text-secundarios-light ${className}`}
     >
-      <div className="grid grid-cols-[1fr_6rem] md:grid-cols-[1fr_14rem] lg:grid-cols-[1fr_20.5rem_9rem] xl:grid-cols-[1fr_20.5rem_11rem] items-center">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_14rem] lg:grid-cols-[1fr_20.5rem_13rem] items-center">
         <div className="min-w-0 px-3.5 py-3 md:p-4 max-lg:md:pb-0 md:pl-6 lg:pr-0">
           <div className="text-sm leading-snug font-bold text-principal-texto">{t.aviso}</div>
           <div id={`${id}-titulo`} className="text-[1.25rem] md:text-[1.375rem] leading-tight font-extrabold text-balance">{t.titulo}</div>
-          <div className="mt-1 text-base leading-snug text-pretty">{t.que}</div>
-          <div className="mt-2 text-base leading-snug"><strong>{t.fecha}</strong>, <span className="whitespace-nowrap">{t.hora}</span><br /><strong>{t.lugar}</strong></div>
+          <div className="mt-2 text-base leading-snug"><strong>{t.fecha}</strong>, <span className="whitespace-nowrap">{t.hora}</span><br />{t.lugar}</div>
         </div>
-        <img src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className="self-stretch w-full h-full min-h-24 md:row-span-2 lg:row-span-1 lg:order-last object-cover object-[52%_30%]" />
-        <div role="status" className="min-w-0 max-md:col-span-2 px-3.5 py-3 md:p-4 max-md:border-t border-secundarios-dark/10 dark:border-secundarios-light/15 md:pl-6 lg:px-6">
+        <img src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className="max-md:order-first self-stretch w-full h-40 md:h-full md:row-span-2 lg:row-span-1 lg:order-last object-cover object-[52%_10%]" />
+        <div role="status" className="min-w-0 px-3.5 py-3 md:p-4 max-md:border-t border-secundarios-dark/10 dark:border-secundarios-light/15 md:pl-6 lg:px-6">
           {estado === 'listo' ? (
             <div ref={mensaje} tabIndex={-1} className="text-base leading-snug focus:outline-none">
               <strong className="block [overflow-wrap:anywhere]">{t.listo} {correo}.</strong>
