@@ -9,27 +9,25 @@ export const hastaEventoPresencial = Date.parse('2027-01-21T12:00:00+01:00');
 const HOJA_ALTAS = 'https://script.google.com/macros/s/AKfycbwYyiRXPZdeFNO1ybtrnd5xa9ndfNvIfXr-e7rF0HsfKcz4eWckOsswSD9yoEO_87w63g/exec';
 const ETIQUETA = 'Evento presencial 21-1-2027';
 
-// Ciudad (y local, si se quiere) del encuentro; vacío = no se muestra
-const LUGAR = { es: '', en: '' };
-
+// El lugar y la hora se guardan a propósito para la invitación: se cuenta el motivo y el día, y el resto se descubre al recibirla
 const textos = {
   es: {
-    titulo: 'Jueves 21 de enero', tipo: 'Evento presencial',
+    titulo: 'Propósito de 2027: una IA segura',
+    antes: 'Lo celebramos en persona el ', fecha: 'jueves 21 de enero', despues: '. ¿Dónde? Lo desvela tu invitación.',
     alt: 'Osmani Redondo y parte del público en un encuentro anterior',
-    texto: 'Te mandamos la invitación por correo.',
-    campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
-    listo: '¡Hecho! Te mandaremos la invitación a',
+    etiqueta: '¿Te vienes?', campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
+    listo: '¡Qué ganas de verte! La invitación llegará a',
     error: 'No se ha podido enviar. Inténtalo otra vez o escríbenos a hola@aisafety.es.',
-    privacidad: 'Privacidad', ruta: '/privacidad',
+    uso: 'Te escribimos en cuanto salga.', privacidad: 'Privacidad', ruta: '/privacidad',
   },
   en: {
-    titulo: 'Thursday 21 January', tipo: 'In-person event',
+    titulo: '2027 resolution: safe AI',
+    antes: 'We are celebrating in person on ', fecha: 'Thursday 21 January', despues: '. Where? Your invitation will reveal it.',
     alt: 'Osmani Redondo and part of the audience at a previous meetup',
-    texto: 'We will email you the invitation.',
-    campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
-    listo: 'Done! We will send your invitation to',
+    etiqueta: 'Are you coming?', campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
+    listo: 'We cannot wait to see you! Your invitation will go to',
     error: 'It could not be sent. Please try again or write to hola@aisafety.es.',
-    privacidad: 'Privacy', ruta: '/en/privacidad',
+    uso: 'We will write as soon as it is out.', privacidad: 'Privacy', ruta: '/en/privacidad',
   },
 } as const;
 
@@ -57,39 +55,42 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
     }
   };
 
+  // Texto, formulario y foto, en ese orden: la foto va a la derecha para que la mirada lleve al formulario.
+  // Fondo blanco y un solo bloque naranja, el botón.
   return (
     <section
       aria-labelledby={`${id}-titulo`}
-      className={`suave-naranja dark:bg-white/10 mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border-2 border-principal text-left font-sans text-secundarios-dark dark:text-secundarios-light ${className}`}
+      className={`relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-secundarios-dark/15 dark:border-secundarios-light/20 bg-white dark:bg-white/10 shadow-anthro-card text-left font-sans text-secundarios-dark dark:text-secundarios-light ${className}`}
     >
-      <div className="grid grid-cols-[7rem_1fr] md:grid-cols-[13rem_1fr] lg:grid-cols-[12rem_1fr_auto] items-center">
-        <img src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className="w-full h-full min-h-24 max-lg:md:row-span-2 object-cover object-[72%_50%] md:object-center" />
-          <div className="min-w-0 px-3 py-2.5 md:px-4">
-            <div id={`${id}-titulo`} className="text-[1.25rem] leading-tight font-extrabold">{t.titulo}</div>
-            <div className="text-base leading-snug font-bold text-principal-texto">
-              {t.tipo}{LUGAR[lang] && (lang === 'es' ? ` en ${LUGAR.es}` : ` in ${LUGAR.en}`)}
-            </div>
-            <div role="status" className="mt-0.5 text-sm leading-snug break-words">
-              {estado === 'listo'
-                ? <strong>{t.listo} {correo}.</strong>
-                : <>{t.texto} <a href={t.ruta} className="font-semibold underline underline-offset-2">{t.privacidad}</a></>}
-            </div>
-          </div>
-        {estado !== 'listo' && (
-          <form onSubmit={enviar} className="flex gap-2 p-3 max-md:col-span-2 md:px-4 max-lg:md:pt-0 lg:w-[23rem]">
-            <label htmlFor={`${id}-correo`} className="sr-only">{t.campo}</label>
-            <input
-              id={`${id}-correo`} type="email" name="email" required autoComplete="email" placeholder={t.campo}
-              value={correo} onChange={(e) => setCorreo(e.target.value)}
-              className="min-w-0 flex-1 px-3 py-2 rounded-xl bg-white dark:bg-secundarios-dark border-2 border-[#5f6673] dark:border-[#b4b9c2] text-black dark:text-white placeholder:text-[#5f6673] dark:placeholder:text-[#b4b9c2] text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2"
-            />
-            <button type="submit" disabled={estado === 'enviando'} className="shrink-0 px-4 py-2 rounded-xl bg-principal text-white font-bold text-[1.1875rem] cursor-pointer hover:bg-principal/90 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2">
-              {estado === 'enviando' ? t.enviando : t.boton}
-            </button>
-          </form>
-        )}
+      <div className="grid grid-cols-[1fr_6rem] md:grid-cols-[1fr_14rem] lg:grid-cols-[1fr_20.5rem_9rem] xl:grid-cols-[1fr_20.5rem_11rem] items-center">
+        <div className="min-w-0 px-3.5 py-3 md:p-4 max-lg:md:pb-0 md:pl-6 lg:pr-0">
+          <div id={`${id}-titulo`} className="text-[1.25rem] md:text-[1.375rem] leading-tight font-extrabold text-balance">{t.titulo}</div>
+          <div className="mt-1.5 text-base leading-snug text-pretty">{t.antes}<strong className="whitespace-nowrap">{t.fecha}</strong>{t.despues}</div>
+        </div>
+        <img src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className="self-stretch w-full h-full min-h-24 md:row-span-2 lg:row-span-1 lg:order-last object-cover object-[52%_30%]" />
+        <div role="status" className="min-w-0 max-md:col-span-2 px-3.5 py-3 md:p-4 max-md:border-t border-secundarios-dark/10 dark:border-secundarios-light/15 md:pl-6 lg:px-6">
+          {estado === 'listo' ? (
+            <strong className="text-base leading-snug break-words">{t.listo} {correo}.</strong>
+          ) : (
+            <form onSubmit={enviar}>
+              <label htmlFor={`${id}-correo`} className="block mb-1.5 text-[1.1875rem] leading-snug font-bold">{t.etiqueta}</label>
+              <div className="flex gap-2">
+                <input
+                  id={`${id}-correo`} type="email" name="email" required autoComplete="email" placeholder={t.campo}
+                  value={correo} onChange={(e) => setCorreo(e.target.value)}
+                  className="min-w-0 flex-1 px-3 py-2 rounded-xl bg-white dark:bg-secundarios-dark border border-[#5f6673] dark:border-[#b4b9c2] text-black dark:text-white placeholder:text-[#5f6673] dark:placeholder:text-[#b4b9c2] text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2"
+                />
+                <button type="submit" disabled={estado === 'enviando'} className="shrink-0 px-4 py-2 rounded-xl bg-principal text-white font-bold text-[1.1875rem] cursor-pointer hover:bg-principal/90 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2">
+                  {estado === 'enviando' ? t.enviando : t.boton}
+                </button>
+              </div>
+              {estado === 'error'
+                ? <div role="alert" className="mt-1.5 text-sm leading-snug font-bold text-principal-texto">{t.error}</div>
+                : <div className="mt-1.5 text-sm leading-snug">{t.uso} <a href={t.ruta} className="inline-block py-0.5 underline underline-offset-2">{t.privacidad}</a></div>}
+            </form>
+          )}
+        </div>
       </div>
-      {estado === 'error' && <div role="alert" className="px-4 pb-3 text-sm font-bold text-principal-texto">{t.error}</div>}
     </section>
   );
 };
