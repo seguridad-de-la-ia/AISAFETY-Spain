@@ -12,6 +12,24 @@ import { empezarYaCurso } from '@data/cursoEstrategiaAgi';
 //   y el botón principal de la portada ya no lo ofrece.
 // - `sinDatosEstructurados`: no se publica como `Event` de schema.org (el curso ya tiene su `Course` en su página).
 export const eventosPropios: Evento[] = [
+  // Encuentro presencial del 21 de enero: aún sin página en Luma. La tarjeta lleva al aviso con el formulario (EventoPresencial.tsx).
+  // Cuando se cree en Luma, quitar esto y el aviso
+  {
+    id: 'presencial-2027-01-21',
+    nombre: '¿Y si la IA se nos va de las manos?',
+    nombreEn: 'What if AI gets out of hand?',
+    url: 'https://aisafety.es/eventos#evento-21-enero',
+    enLaWeb: { es: '/eventos#evento-21-enero', en: '/en/eventos#evento-21-enero' },
+    inicio: '2027-01-21T19:00:00+01:00',
+    fin: '2027-01-21T21:30:00+01:00',
+    visibleHasta: '2027-01-21T12:00:00+01:00', // = hastaEventoPresencial
+    zona: 'Europe/Madrid',
+    modalidad: 'presencial',
+    ciudad: 'Madrid',
+    lugar: 'Celonis',
+    direccion: 'Celonis SL, Pl. de Manuel Gómez-Moreno, 2, Tetuán, 28020 Madrid, España',
+    imagen: null,
+  },
   // Preguntas y respuestas del curso AGI Strategy: lo presentan Osmani y Dani, pero está en el calendario de BlueDot Impact
   {
     id: 'evt-ioU95fxGqRjA9gd',

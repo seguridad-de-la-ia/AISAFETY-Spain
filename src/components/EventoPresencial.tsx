@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import foto from '@assets/madrid/aviso-evento-presencial.webp';
 
 // Aviso del encuentro presencial del 21 de enero de 2027: se deja el correo y la invitación se manda a mano.
@@ -8,6 +8,21 @@ export const hastaEventoPresencial = Date.parse('2027-01-21T12:00:00+01:00');
 // La misma hoja que el resto de altas; `name` lleva el evento para distinguir estas filas de las demás
 const HOJA_ALTAS = 'https://script.google.com/macros/s/AKfycbwYyiRXPZdeFNO1ybtrnd5xa9ndfNvIfXr-e7rF0HsfKcz4eWckOsswSD9yoEO_87w63g/exec';
 const ETIQUETA = 'Evento presencial 21-1-2027';
+// Alta en iaS de quien acaba de apuntarse. La automatización de Airtable distingue las dos etiquetas: no cambiar una sin la otra
+const ETIQUETA_ALTA = 'Alta desde el evento 21-1-2027';
+
+// El script responde { result: 'success' }; cualquier otra cosa es un fallo y hay que decirlo
+const enviarAHoja = async (etiqueta: string, email: string, lang: string) => {
+  try {
+    const r = await fetch(HOJA_ALTAS, {
+      method: 'POST',
+      body: new URLSearchParams({ name: etiqueta, email, linkedin: '', _subject: etiqueta, evento_detalles: `${etiqueta} (${lang})` }),
+    });
+    return (await r.json()).result === 'success';
+  } catch {
+    return false;
+  }
+};
 
 // Es un «reserva la fecha»: primero qué gana quien viene y, debajo, cuándo y dónde. La hora es aproximada hasta que salga la invitación
 const textos = {
@@ -19,6 +34,8 @@ const textos = {
     etiqueta: '¿Te vienes?', campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
     listo: '¡Hecho! Te enviaremos la invitación a',
     error: 'No se ha podido enviar. Inténtalo otra vez o escríbenos a hola@aisafety.es.',
+    pregunta: '¿Quieres también formar parte de iaS? Te escribiremos con eventos, cursos y formas de colaborar.',
+    botonAlta: 'Sí, quiero formar parte', listoAlta: '¡Gracias por sumarte! Ya formas parte de iaS.',
     uso: 'Te enviaremos la invitación.', privacidad: 'Privacidad', ruta: '/privacidad',
   },
   en: {
@@ -29,6 +46,8 @@ const textos = {
     etiqueta: 'Are you coming?', campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
     listo: 'Done! We will send your invitation to',
     error: 'It could not be sent. Please try again or write to hola@aisafety.es.',
+    pregunta: 'Would you also like to join iaS? We will write to you about events, courses and ways to get involved.',
+    botonAlta: 'Yes, I want to join', listoAlta: 'Thanks for joining! You are now part of iaS.',
     uso: 'We will email you the invitation.', privacidad: 'Privacy', ruta: '/en/privacidad',
   },
 } as const;
@@ -38,31 +57,33 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
   const id = useId();
   const [ahora, setAhora] = useState(generado);
   const [estado, setEstado] = useState<'inicio' | 'enviando' | 'listo' | 'error'>('inicio');
+  const [alta, setAlta] = useState<'inicio' | 'enviando' | 'listo' | 'error'>('inicio');
   const [correo, setCorreo] = useState('');
+  // Al cambiar el formulario por la respuesta, el foco se perdería: pasa al mensaje
+  const mensaje = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (estado === 'listo') mensaje.current?.focus(); }, [estado, alta === 'listo']);
   useEffect(() => { setAhora(Date.now()); }, []);
   if (ahora >= hastaEventoPresencial) return null;
 
   const enviar = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setEstado('enviando');
-    try {
-      const r = await fetch(HOJA_ALTAS, {
-        method: 'POST',
-        body: new URLSearchParams({ name: ETIQUETA, email: correo, linkedin: '', _subject: ETIQUETA, evento_detalles: `${ETIQUETA} (${lang})` }),
-      });
-      const { result } = await r.json();
-      setEstado(result === 'success' ? 'listo' : 'error');
-    } catch {
-      setEstado('error');
-    }
+    setEstado((await enviarAHoja(ETIQUETA, correo, lang)) ? 'listo' : 'error');
+  };
+
+  // Segundo paso, opcional y después de apuntarse: quien solo quiere ir ya ha terminado
+  const sumarse = async () => {
+    setAlta('enviando');
+    setAlta((await enviarAHoja(ETIQUETA_ALTA, correo, lang)) ? 'listo' : 'error');
   };
 
   // Texto, formulario y foto, en ese orden: la foto va a la derecha para que la mirada lleve al formulario.
   // Fondo blanco y un solo bloque naranja, el botón.
   return (
     <section
+      id="evento-21-enero"
       aria-labelledby={`${id}-titulo`}
-      className={`relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-secundarios-dark/15 dark:border-secundarios-light/20 bg-white dark:bg-white/10 shadow-anthro-card text-left font-sans text-secundarios-dark dark:text-secundarios-light ${className}`}
+      className={`scroll-mt-28 relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-secundarios-dark/15 dark:border-secundarios-light/20 bg-white dark:bg-white/10 shadow-anthro-card text-left font-sans text-secundarios-dark dark:text-secundarios-light ${className}`}
     >
       <div className="grid grid-cols-[1fr_6rem] md:grid-cols-[1fr_14rem] lg:grid-cols-[1fr_20.5rem_9rem] xl:grid-cols-[1fr_20.5rem_11rem] items-center">
         <div className="min-w-0 px-3.5 py-3 md:p-4 max-lg:md:pb-0 md:pl-6 lg:pr-0">
@@ -74,7 +95,20 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
         <img src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className="self-stretch w-full h-full min-h-24 md:row-span-2 lg:row-span-1 lg:order-last object-cover object-[52%_30%]" />
         <div role="status" className="min-w-0 max-md:col-span-2 px-3.5 py-3 md:p-4 max-md:border-t border-secundarios-dark/10 dark:border-secundarios-light/15 md:pl-6 lg:px-6">
           {estado === 'listo' ? (
-            <strong className="text-base leading-snug break-words">{t.listo} {correo}.</strong>
+            <div ref={mensaje} tabIndex={-1} className="text-base leading-snug focus:outline-none">
+              <strong className="block [overflow-wrap:anywhere]">{t.listo} {correo}.</strong>
+              {alta === 'listo' ? (
+                <div className="mt-2">{t.listoAlta}</div>
+              ) : (
+                <>
+                  <div className="mt-2 text-pretty">{t.pregunta}</div>
+                  <button type="button" onClick={sumarse} disabled={alta === 'enviando'} className="mt-2 px-4 py-2 rounded-xl border-2 border-principal text-principal-texto font-bold text-base cursor-pointer hover:bg-principal/10 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-principal focus-visible:ring-offset-2">
+                    {alta === 'enviando' ? t.enviando : t.botonAlta}
+                  </button>
+                  {alta === 'error' && <div role="alert" className="mt-1.5 text-sm font-bold text-principal-texto">{t.error}</div>}
+                </>
+              )}
+            </div>
           ) : (
             <form onSubmit={enviar}>
               <label htmlFor={`${id}-correo`} className="max-md:sr-only block mb-1.5 text-[1.1875rem] leading-snug font-bold">{t.etiqueta}</label>

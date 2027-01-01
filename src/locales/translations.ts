@@ -182,8 +182,8 @@ export const translations = {
       name: "Nombre",
       email: "Email",
       linkedin: "LinkedIn (opcional)",
-      button: "Cuenten conmigo!",
-      success: "¡Gracias sumarte!",
+      button: "¡Contad conmigo!",
+      success: "¡Gracias por sumarte!",
     },
     footer: {
       tagline: "Parte del ecosistema global de seguridad de la IA. Currículo de BlueDot Impact.",

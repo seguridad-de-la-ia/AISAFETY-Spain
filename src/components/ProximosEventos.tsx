@@ -36,6 +36,8 @@ export type Evento = {
   // Fin de la inscripción (p. ej., la de un curso). Desde entonces el evento se sigue anunciando hasta `visibleHasta`,
   // pero ya no se invita a apuntarse: la tarjeta lleva a `trasCierre` y el botón principal de la portada lo salta
   inscripcionHasta?: string;
+  // Inscripción en la propia web, sin página en Luma: la tarjeta lleva aquí y la portada no lo repite en su botón principal
+  enLaWeb?: { es: string; en: string };
   trasCierre?: { url: { es: string; en: string }; texto: { es: string; en: string } };
 };
 
@@ -163,7 +165,8 @@ const ProximosEventos: React.FC<{
 
   // Adónde lleva la tarjeta y qué dice su botón: la inscripción o, si ya cerró, la página del evento
   const enlaceDe = (e: Evento) =>
-    inscripcionAbierta(e, ahora) || !e.trasCierre
+    e.enLaWeb ? { href: e.enLaWeb[lang], externo: false, texto: tx.apuntate as string }
+    : inscripcionAbierta(e, ahora) || !e.trasCierre
       ? { href: conUtm(e.url, campana), externo: true, texto: tx.apuntate as string }
       : { href: e.trasCierre.url[lang], externo: false, texto: e.trasCierre.texto[lang] };
 

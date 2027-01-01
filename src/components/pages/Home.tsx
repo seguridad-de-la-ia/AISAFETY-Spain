@@ -82,7 +82,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
     const [ahora, setAhora] = useState(generado);
     useEffect(() => { setAhora(Date.now()); }, []);
     // Solo eventos a los que aún se puede uno apuntar: el curso con la inscripción cerrada sale en la lista, pero no aquí
-    const proximo = vigentes(eventos, ahora).filter((e) => inscripcionAbierta(e, ahora))[0];
+    const proximo = vigentes(eventos, ahora).filter((e) => inscripcionAbierta(e, ahora) && !e.enLaWeb)[0];
     const fechaProximo = proximo
         ? new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { timeZone: proximo.zona, weekday: 'short', day: 'numeric', month: 'short' })
             .format(new Date(proximo.inicio)).replace(/\./g, '').replace(',', '').replace(/^./, (c) => c.toUpperCase())
