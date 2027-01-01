@@ -9,25 +9,27 @@ export const hastaEventoPresencial = Date.parse('2027-01-21T12:00:00+01:00');
 const HOJA_ALTAS = 'https://script.google.com/macros/s/AKfycbwYyiRXPZdeFNO1ybtrnd5xa9ndfNvIfXr-e7rF0HsfKcz4eWckOsswSD9yoEO_87w63g/exec';
 const ETIQUETA = 'Evento presencial 21-1-2027';
 
-// Es un «reserva la fecha»: qué, cuándo y dónde, a la vista. La hora es aproximada hasta que salga la invitación
+// Es un «reserva la fecha»: primero qué gana quien viene y, debajo, cuándo y dónde. La hora es aproximada hasta que salga la invitación
 const textos = {
   es: {
-    titulo: 'Reserva la fecha: jueves 21 de enero',
-    que: 'Encuentro presencial de iaS', lugar: 'Celonis, Madrid', hora: 'De 19:00 a 21:30 (aprox.)',
+    aviso: 'Reserva la fecha', titulo: '¿Y si la IA se nos va de las manos?',
+    que: 'De evitarlo se ocupa la seguridad de la IA: te contamos en persona qué riesgos hay y qué puedes hacer tú, aunque partas de cero.',
+    fecha: 'Jueves 21 de enero', lugar: 'Celonis, Madrid', hora: 'de 19:00 a 21:30 (aprox.)',
     alt: 'Osmani Redondo y parte del público en un encuentro anterior',
-    etiqueta: 'Te enviamos la invitación', campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
+    etiqueta: '¿Te vienes?', campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
     listo: '¡Hecho! Te enviaremos la invitación a',
     error: 'No se ha podido enviar. Inténtalo otra vez o escríbenos a hola@aisafety.es.',
-    uso: 'Solo para la invitación.', privacidad: 'Privacidad', ruta: '/privacidad',
+    uso: 'Te enviaremos la invitación.', privacidad: 'Privacidad', ruta: '/privacidad',
   },
   en: {
-    titulo: 'Save the date: Thursday 21 January',
-    que: 'iaS in‑person meetup', lugar: 'Celonis, Madrid', hora: 'Around 19:00 to 21:30',
+    aviso: 'Save the date', titulo: 'What if AI gets out of hand?',
+    que: 'Preventing that is what AI safety is about: join us to find out what the risks are and what you can do, even if you are new to it.',
+    fecha: 'Thursday 21 January', lugar: 'Celonis, Madrid', hora: 'around 19:00 to 21:30',
     alt: 'Osmani Redondo and part of the audience at a previous meetup',
-    etiqueta: 'We will send you the invitation', campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
+    etiqueta: 'Are you coming?', campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
     listo: 'Done! We will send your invitation to',
     error: 'It could not be sent. Please try again or write to hola@aisafety.es.',
-    uso: 'Only for the invitation.', privacidad: 'Privacy', ruta: '/en/privacidad',
+    uso: 'We will email you the invitation.', privacidad: 'Privacy', ruta: '/en/privacidad',
   },
 } as const;
 
@@ -64,10 +66,10 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
     >
       <div className="grid grid-cols-[1fr_6rem] md:grid-cols-[1fr_14rem] lg:grid-cols-[1fr_20.5rem_9rem] xl:grid-cols-[1fr_20.5rem_11rem] items-center">
         <div className="min-w-0 px-3.5 py-3 md:p-4 max-lg:md:pb-0 md:pl-6 lg:pr-0">
+          <div className="text-sm leading-snug font-bold text-principal-texto">{t.aviso}</div>
           <div id={`${id}-titulo`} className="text-[1.25rem] md:text-[1.375rem] leading-tight font-extrabold text-balance">{t.titulo}</div>
-          <div className="mt-1.5 text-base leading-snug">
-            {t.que}<br /><strong>{t.lugar}</strong><br />{t.hora}
-          </div>
+          <div className="mt-1 text-base leading-snug text-pretty">{t.que}</div>
+          <div className="mt-2 text-base leading-snug"><strong>{t.fecha}</strong>, <span className="whitespace-nowrap">{t.hora}</span><br /><strong>{t.lugar}</strong></div>
         </div>
         <img src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className="self-stretch w-full h-full min-h-24 md:row-span-2 lg:row-span-1 lg:order-last object-cover object-[52%_30%]" />
         <div role="status" className="min-w-0 max-md:col-span-2 px-3.5 py-3 md:p-4 max-md:border-t border-secundarios-dark/10 dark:border-secundarios-light/15 md:pl-6 lg:px-6">
@@ -75,7 +77,7 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
             <strong className="text-base leading-snug break-words">{t.listo} {correo}.</strong>
           ) : (
             <form onSubmit={enviar}>
-              <label htmlFor={`${id}-correo`} className="block mb-1.5 text-[1.1875rem] leading-snug font-bold">{t.etiqueta}</label>
+              <label htmlFor={`${id}-correo`} className="max-md:sr-only block mb-1.5 text-[1.1875rem] leading-snug font-bold">{t.etiqueta}</label>
               <div className="flex gap-2">
                 <input
                   id={`${id}-correo`} type="email" name="email" required autoComplete="email" placeholder={t.campo}
