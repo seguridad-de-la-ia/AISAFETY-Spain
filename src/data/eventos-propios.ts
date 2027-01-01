@@ -16,8 +16,8 @@ export const eventosPropios: Evento[] = [
   // Cuando se cree en Luma, quitar esto y el aviso
   {
     id: 'presencial-2027-01-21',
-    nombre: '¿Y si la IA se nos va de las manos?',
-    nombreEn: 'What if AI gets out of hand?',
+    nombre: 'Qué riesgos tiene la IA avanzada y qué puedes hacer tú',
+    nombreEn: 'The risks of advanced AI and what you can do about them',
     url: 'https://aisafety.es/eventos#evento-21-enero',
     enLaWeb: { es: '/eventos#evento-21-enero', en: '/en/eventos#evento-21-enero' },
     inicio: '2027-01-21T19:00:00+01:00',
