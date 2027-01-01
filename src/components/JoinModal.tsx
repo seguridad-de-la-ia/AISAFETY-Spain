@@ -35,6 +35,7 @@ const JoinModal: React.FC<JoinModalProps> = ({
   const t = translations[lang];
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isError, setIsError] = useState(false);
 
   if (!isOpen) {
     return null;
@@ -43,6 +44,7 @@ const JoinModal: React.FC<JoinModalProps> = ({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setIsError(false);
 
     try {
       const formData = new FormData(e.currentTarget);
@@ -51,18 +53,17 @@ const JoinModal: React.FC<JoinModalProps> = ({
         searchParams.append(key, value.toString());
       });
 
-      await fetch(action, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: searchParams.toString(),
-      });
-
-      setIsSuccess(true);
+      // Sin `no-cors`, para leer la respuesta: antes se daba las gracias aunque el alta no se hubiera guardado.
+      // Apps Script responde { result: 'success' }; FormSubmit, solo con el código de estado
+      const respuesta = await fetch(action, { method: 'POST', body: searchParams });
+      const guardado = /script\.google\.com/.test(action)
+        ? (await respuesta.json()).result === 'success'
+        : respuesta.ok;
+      if (guardado) setIsSuccess(true);
+      else setIsError(true);
     } catch (error) {
       console.error('Error al enviar el formulario:', error);
+      setIsError(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -121,6 +122,14 @@ const JoinModal: React.FC<JoinModalProps> = ({
               <button type="submit" disabled={isSubmitting} className="w-full py-5 rounded-2xl bg-principal text-white font-sans font-black text-[1.1875rem] transition-all duration-300 hover:-translate-y-1 hover:shadow-anthro-elevated active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                 {isSubmitting ? (lang === 'es' ? 'Enviando...' : 'Sending...') : t.subscribe.button}
               </button>
+
+              {isError && (
+                <p role="alert" className="!mb-0 !text-base !leading-snug font-sans font-bold text-principal-texto text-center">
+                  {lang === 'es'
+                    ? 'No se ha podido enviar. Inténtalo otra vez o escríbenos a hola@aisafety.es.'
+                    : 'It could not be sent. Please try again or write to hola@aisafety.es.'}
+                </p>
+              )}
 
               {/* Primera capa informativa de protección de datos; el detalle está en la política de privacidad */}
               <p className="!mb-0 !text-sm !leading-relaxed text-secundarios-dark/60 dark:text-secundarios-light/60 font-sans text-center text-balance">
