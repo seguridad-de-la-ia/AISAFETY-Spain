@@ -9,25 +9,25 @@ export const hastaEventoPresencial = Date.parse('2027-01-21T12:00:00+01:00');
 const HOJA_ALTAS = 'https://script.google.com/macros/s/AKfycbwYyiRXPZdeFNO1ybtrnd5xa9ndfNvIfXr-e7rF0HsfKcz4eWckOsswSD9yoEO_87w63g/exec';
 const ETIQUETA = 'Evento presencial 21-1-2027';
 
-// El lugar y la hora se guardan a propósito para la invitación: se cuenta el motivo y el día, y el resto se descubre al recibirla
+// Es un «reserva la fecha»: qué, cuándo y dónde, a la vista. La hora es aproximada hasta que salga la invitación
 const textos = {
   es: {
-    titulo: 'Propósito de 2027: una IA segura',
-    antes: 'Lo celebramos en persona el ', fecha: 'jueves 21 de enero', despues: '. ¿Dónde? Lo desvela tu invitación.',
+    titulo: 'Reserva la fecha: jueves 21 de enero',
+    que: 'Encuentro presencial de iaS', lugar: 'Celonis, Madrid', hora: 'De 19:00 a 21:30 (aprox.)',
     alt: 'Osmani Redondo y parte del público en un encuentro anterior',
-    etiqueta: '¿Te vienes?', campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
-    listo: '¡Qué ganas de verte! La invitación llegará a',
+    etiqueta: 'Te enviamos la invitación', campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
+    listo: '¡Hecho! Te enviaremos la invitación a',
     error: 'No se ha podido enviar. Inténtalo otra vez o escríbenos a hola@aisafety.es.',
-    uso: 'Te escribimos en cuanto salga.', privacidad: 'Privacidad', ruta: '/privacidad',
+    uso: 'Solo para la invitación.', privacidad: 'Privacidad', ruta: '/privacidad',
   },
   en: {
-    titulo: '2027 resolution: safe AI',
-    antes: 'We are celebrating in person on ', fecha: 'Thursday 21 January', despues: '. Where? Your invitation will reveal it.',
+    titulo: 'Save the date: Thursday 21 January',
+    que: 'iaS in‑person meetup', lugar: 'Celonis, Madrid', hora: 'Around 19:00 to 21:30',
     alt: 'Osmani Redondo and part of the audience at a previous meetup',
-    etiqueta: 'Are you coming?', campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
-    listo: 'We cannot wait to see you! Your invitation will go to',
+    etiqueta: 'We will send you the invitation', campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
+    listo: 'Done! We will send your invitation to',
     error: 'It could not be sent. Please try again or write to hola@aisafety.es.',
-    uso: 'We will write as soon as it is out.', privacidad: 'Privacy', ruta: '/en/privacidad',
+    uso: 'Only for the invitation.', privacidad: 'Privacy', ruta: '/en/privacidad',
   },
 } as const;
 
@@ -65,7 +65,9 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
       <div className="grid grid-cols-[1fr_6rem] md:grid-cols-[1fr_14rem] lg:grid-cols-[1fr_20.5rem_9rem] xl:grid-cols-[1fr_20.5rem_11rem] items-center">
         <div className="min-w-0 px-3.5 py-3 md:p-4 max-lg:md:pb-0 md:pl-6 lg:pr-0">
           <div id={`${id}-titulo`} className="text-[1.25rem] md:text-[1.375rem] leading-tight font-extrabold text-balance">{t.titulo}</div>
-          <div className="mt-1.5 text-base leading-snug text-pretty">{t.antes}<strong className="whitespace-nowrap">{t.fecha}</strong>{t.despues}</div>
+          <div className="mt-1.5 text-base leading-snug">
+            {t.que}<br /><strong>{t.lugar}</strong><br />{t.hora}
+          </div>
         </div>
         <img src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className="self-stretch w-full h-full min-h-24 md:row-span-2 lg:row-span-1 lg:order-last object-cover object-[52%_30%]" />
         <div role="status" className="min-w-0 max-md:col-span-2 px-3.5 py-3 md:p-4 max-md:border-t border-secundarios-dark/10 dark:border-secundarios-light/15 md:pl-6 lg:px-6">
