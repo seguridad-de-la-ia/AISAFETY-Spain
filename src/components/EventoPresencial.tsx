@@ -1,5 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import foto from '@assets/madrid/aviso-evento-presencial.webp';
+import fotoMovil from '@assets/madrid/aviso-evento-movil.webp';
+import logoMetro from '@assets/logo-metro-madrid.svg?url';
 
 // Aviso del encuentro presencial del 21 de enero de 2027: se deja el correo y la invitación se manda a mano.
 // Se apaga solo en `hasta`. Cuando el evento tenga página en Luma, quitar este bloque: ya saldrá en la lista de eventos.
@@ -50,7 +52,7 @@ const textos = {
   },
 } as const;
 
-const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; className?: string }> = ({ lang, generado = 0, className = '' }) => {
+const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; sinFotoEnMovil?: boolean; className?: string }> = ({ lang, generado = 0, sinFotoEnMovil = false, className = '' }) => {
   const t = textos[lang];
   const id = useId();
   const [ahora, setAhora] = useState(generado);
@@ -75,7 +77,8 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
     setAlta((await enviarAHoja(ETIQUETA_ALTA, correo, lang)) ? 'listo' : 'error');
   };
 
-  // En el móvil, la foto va arriba y a lo ancho: en una columna estrecha se cortaba la cara. Desde 768 px, a la derecha.
+  // En el móvil, la foto va arriba y a lo ancho: en una columna estrecha se cortaba la cara. Es la de la sala llena;
+  // en /eventos no se pone porque ya sale justo debajo. Desde 768 px, la foto de cerca, a la derecha.
   // Fondo blanco y un solo bloque naranja, el botón.
   return (
     <section
@@ -87,9 +90,16 @@ const EventoPresencial: React.FC<{ lang: 'es' | 'en'; generado?: number; classNa
         <div className="min-w-0 px-3.5 py-3 md:p-4 max-lg:md:pb-0 md:pl-6 lg:pr-0">
           <div className="text-sm leading-snug font-bold text-principal-texto">{t.aviso}</div>
           <div id={`${id}-titulo`} className="text-[1.25rem] md:text-[1.375rem] leading-tight font-extrabold text-balance">{t.titulo}</div>
-          <div className="mt-2 text-base leading-snug"><strong>{t.fecha}</strong>, <span className="whitespace-nowrap">{t.hora}</span><br />{t.lugar}</div>
+          <div className="mt-2 text-base leading-snug"><strong>{t.fecha}</strong>, <span className="whitespace-nowrap">{t.hora}</span></div>
+          <div className="text-base leading-snug flex flex-wrap items-center gap-x-3">
+            <span>{t.lugar}</span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><img src={logoMetro} width={37} height={22} alt="Metro" className="h-[22px] w-auto" />Nuevos Ministerios</span>
+          </div>
         </div>
-        <img src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className="max-md:order-first self-stretch w-full h-40 md:h-full md:row-span-2 lg:row-span-1 lg:order-last object-cover object-[52%_10%]" />
+        <picture className="contents">
+          {!sinFotoEnMovil && <source className="hidden" media="(max-width: 767.98px)" srcSet={fotoMovil.src} width={fotoMovil.width} height={fotoMovil.height} />}
+          <img loading={sinFotoEnMovil ? 'lazy' : undefined} src={foto.src} width={foto.width} height={foto.height} alt={t.alt} className={`${sinFotoEnMovil ? 'max-md:hidden' : 'max-md:order-first'} self-stretch w-full h-40 md:h-full md:row-span-2 lg:row-span-1 lg:order-last object-cover object-[50%_60%] md:object-[52%_10%]`} />
+        </picture>
         <div role="status" className="min-w-0 px-3.5 py-3 md:p-4 max-md:border-t border-secundarios-dark/10 dark:border-secundarios-light/15 md:pl-6 lg:px-6">
           {estado === 'listo' ? (
             <div ref={mensaje} tabIndex={-1} className="text-base leading-snug focus:outline-none">
