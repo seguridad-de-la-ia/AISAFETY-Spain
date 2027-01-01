@@ -29,7 +29,7 @@ const enviarAHoja = async (etiqueta: string, email: string, lang: string) => {
 // Solo lo imprescindible: qué es, cuándo y dónde. La hora es aproximada hasta que salga la invitación
 const textos = {
   es: {
-    aviso: 'Encuentro presencial en Madrid', titulo: '¿Y si la IA se nos va de las manos?',
+    aviso: 'Encuentro presencial en Madrid', titulo: 'Qué riesgos tiene la IA avanzada y qué puedes hacer tú',
     fecha: 'Jueves 21 de enero', lugar: 'En Celonis', hora: 'hacia las 19:00',
     alt: 'Osmani Redondo y parte del público en un encuentro anterior',
     etiqueta: '¿Te vienes?', campo: 'Tu correo', boton: 'Quiero ir', enviando: 'Enviando…',
@@ -40,7 +40,7 @@ const textos = {
     uso: 'Te enviaremos la invitación.', privacidad: 'Privacidad', ruta: '/privacidad',
   },
   en: {
-    aviso: 'In-person meetup in Madrid', titulo: 'What if AI gets out of hand?',
+    aviso: 'In-person meetup in Madrid', titulo: 'The risks of advanced AI and what you can do about them',
     fecha: 'Thursday 21 January', lugar: 'At Celonis', hora: 'around 19:00',
     alt: 'Osmani Redondo and part of the audience at a previous meetup',
     etiqueta: 'Are you coming?', campo: 'Your email', boton: 'Count me in', enviando: 'Sending…',
