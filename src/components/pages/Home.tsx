@@ -143,7 +143,7 @@ export default function Home({ lang, generado = 0 }: HomeProps) {
             >
                 <div className="text-center z-10 animate-fade-in-up w-full">
                     {/* Lo primero de la portada hasta el 21 de enero: dejar el correo para el encuentro presencial */}
-                    <EventoPresencial lang={lang} generado={generado} className="mb-5 md:mb-7 bajo:mb-4" />
+                    <EventoPresencial lang={lang} generado={generado} className="mb-5 md:mb-7 bajo:mb-5" />
                     {/* Última entrega de Semana iaS, con fecha: que se vea que iaS publica cada semana */}
                     <UltimoBoletin lang={lang} />
                     {/* Como BAISH: etiqueta (qué es iaS), promesa (qué consigue) y una frase con datos (cómo y cuánto) */}
